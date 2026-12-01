@@ -1,0 +1,820 @@
+%================================================
+% Informations générales
+%================================================
+\def\Faculte{Faculté des sciences et de génie}
+\def\Departement{Département de mathématiques et de statistique}
+
+%================================================
+% Informations sur le cours
+%================================================
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\Session{Hiver 2026}
+
+%================================================
+% Informations sur l'évaluation
+%================================================
+\def\NomEvaluation{Examen 3}
+\def\DateEvaluation{27 avril 2026 (8\,h\,30 à 10\,h\,20)}
+\def\Ponderation{35}
+
+%================================================
+% Sections (cours à sections multiples)
+% Écrire le nom des enseignants ou des identifiants de sections
+%================================================
+\def\SectionA{}
+\def\SectionB{}
+\def\SectionC{}
+\def\SectionD{}
+\def\SectionE{}
+\def\SectionF{}
+\def\SectionG{}
+
+%================================================
+% Enseignant(e) (cours sans sections multiples)
+% Laisser vide si le cours est à sections multiples
+%================================================
+\def\Enseignante{}
+\def\Enseignant{}
+
+%================================================
+% Coordination du cours
+% Laisser vide s'il n'y a pas de coordonnateur
+%================================================
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+%================================================
+% Informations de l'étudiant (copie personnalisée)
+% À remplir seulement pour une copie personnalisée
+%================================================
+\def\NomEtudiant{}
+\def\MatriculeEtudiant{}
+\def\InitialesEtudiant{}
+
+%================================================
+% Directives de l'évaluation
+%================================================
+\def\Directives{%
+  \begin{enumerate}
+    \item Veuillez signer ci-dessous pour attester que les nom et prénom indiqués plus haut sont les vôtres.
+    \begin{center}
+    \boite[]{10}{1.5}
+    \end{center}
+    
+    \item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur 
+          \numpages~pages, incluant la page couverture. Cette évaluation sera notée sur 
+          \numpoints~points et vaut pour \Ponderation\,\% de votre note de session.
+    
+    \item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+    
+    \item Ne surlignez pas vos réponses ou d'autres éléments pertinents de votre démarche.
+    
+    \item Si vous manquez d'espace pour rédiger la réponse d'une question, vous devez utiliser 
+          le verso de la feuille où se trouve la question concernée. Le cas échéant, assurez-vous 
+          d'indiquer au recto que la suite de la réponse se trouve au verso. Dans le cas contraire, 
+          nous ne corrigerons pas le verso.
+    
+    \item Aucune page de cet examen ne doit être dégrafée.
+    
+    \item N'insérez aucune feuille dans l'examen.
+    
+    %\item Vous avez droit à un aide-mémoire \textbf{manuscrit} d'une feuille de format lettre 
+    %      (8"1/2 par 11") recto-verso. Les documents imprimés (par exemple ceux produits à l'aide 
+    %      d'une tablette) ne sont pas autorisés. Une feuille de formules vous sera distribuée avec 
+    %      l'examen.
+    
+    \item Sauf indication contraire, vous devez justifier chacune des étapes du raisonnement qui 
+          mène à la réponse que vous avez obtenue.
+    
+    \item Sauf indication contraire, vous devez écrire la valeur exacte et non une valeur numérique 
+          approchée (par exemple, vous devez écrire $\sfrac{4}{3}$ plutôt que $1{,}33$ et $\sqrt{2}$ 
+          plutôt que $1{,}414$).
+    \item Avant de débuter l'examen, vous devez laisser tout ce qui ne servira pas durant l'examen à l'endroit indiqué par les surveillant·e·s.
+    \item À l'exception d'une calculatrice autorisée par la FSG, \textbf{il est interdit d'avoir un appareil électronique en sa possession durant l'examen}. Si vous ne respectez pas cette consigne, une pénalité de 10\,\% des \numpoints~points de l'examen vous sera imposée. Seulement les modèles de calculatrice suivants sont autorisés: \modele{HP 20S}, \modele{HP 30S}, \modele{HP 32S2}, \modele{HP 33S}, 
+          \modele{HP 35S}, \modele{TI-30Xa}, \modele{TI-30XIIB}, \modele{TI-30XIIS}, 
+          \modele{TI-36X*}, \modele{TI-30X MultiView (XS ou XB)}, \modele{BA35}, \modele{EL-510*}, 
+          \modele{EL-520*}, \modele{EL-516}, \modele{EL-W516*}, \modele{EL-531*}, \modele{EL-535}, 
+          \modele{W535}, \modele{EL-W535*}, \modele{EL-546*}, \modele{FX-260}, \modele{FX-300*}, 
+          \modele{FX-350 MS}, \modele{FX-92*}, \modele{FX-991 MS}, \modele{FX-991ES*}, 
+          \modele{FX-991ES PLUS}, \modele{FX-991ES PLUS C}, \modele{FX-991ES PLUS 2}, 
+          \modele{FX-991EX}. N'importe quelle lettre peut remplacer l'astérisque.
+  \end{enumerate}%
+}
+
+%================================================
+% Chargement de la classe
+%================================================
+% Options disponibles pour la classe examenGS :
+%
+% [answers]     - Affiche les solutions dans des boîtes vertes
+%                 Masque les directives, remarques, boîtes de nom/matricule/initiales
+%
+% [question]    - Mode questions seulement (sans solutions)
+%                 Force l'option noanswers de la classe exam
+%
+% [verso]       - Insère une page blanche après chaque page impaire
+%                 Utile pour l'impression recto-verso avec pages blanches au verso
+%
+% [legalpaper]  - Format papier légal (8,5" × 14")
+%                 Par défaut : format lettre (8,5" × 11")
+%
+% Exemples d'utilisation :
+%   \documentclass{examenGS}                    % Examen standard
+%   \documentclass[answers]{examenGS}           % Corrigé avec solutions
+%   \documentclass[verso]{examenGS}             % Examen avec pages blanches
+%   \documentclass[answers,legalpaper]{examenGS}% Corrigé en format légal
+
+\documentclass[answers]{examenGS}
+
+%================================================
+% Packages et commandes personnalisées
+%================================================
+% Si vous avez des commandes personnalisées, vous pouvez les mettre 
+% dans un fichier .sty et l'inclure avec \usepackage
+%\usepackage{commandesJS}
+
+\usepackage{amsfonts}
+\usepackage{commandesJS}
+\usepackage{diffcoeff}
+\usepackage{xfrac}
+\usepackage{interval}
+\usepackage{xstring}
+%\usepackage{physics}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{positioning, arrows.meta}
+% Define gamma function
+\pgfmathdeclarefunction{gamma}{1}{%
+	\pgfmathparse{2.506628274631*sqrt(1/#1)+ 0.20888568*(1/#1)^(1.5)+ 0.00870357*(1/#1)^(2.5)- (174.2106599*(1/#1)^(3.5))/25920- (715.6423511*(1/#1)^(4.5))/1244160)*exp((-ln(1/#1)-1)*#1}%
+}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\begin{questions}
+\question
+\begin{parts}
+    \part[3] On lance un dé régulier à 6 faces deux fois. On note $X$ le nombre d'apparitions de la face 1 et $Y$ le nombre d'apparitions de la face 2. Complétez le tableau ci-dessous, qui représente la fonction de masse conjointe de $X$ et $Y$. \questiononly{Donnez les valeurs exactes sous forme de fractions irréductibles.\\
+    \begin{center}
+    \begin{tabular}{|
+    >{\columncolor[HTML]{C0C0C0}}c |c|c|c|}
+    \hline
+      & \cellcolor[HTML]{C0C0C0}$Y=0$ & \cellcolor[HTML]{C0C0C0}$Y=1$ & \cellcolor[HTML]{C0C0C0}$Y=2$ \\ \hline
+    $X=0$ &             &                 &                           \\ \hline
+    $X=1$  &               &                            &      0          \\ \hline
+    $X=2$  &          &     0          &        0        \\ \hline
+    \end{tabular}
+\end{center}}
+
+\begin{solution}
+    \begin{center}
+    \begin{tabular}{|
+    >{\columncolor[HTML]{C0C0C0}}c |c|c|c|}
+    \hline
+      & \cellcolor[HTML]{C0C0C0}$Y=0$ & \cellcolor[HTML]{C0C0C0}$Y=1$ & \cellcolor[HTML]{C0C0C0}$Y=2$ \\ \hline
+    $X=0$ &     $\sfrac{4}{9}$        &        $\sfrac{2}{9}$         &                 $\sfrac{1}{36}$          \\ \hline
+    $X=1$  &      $\sfrac{2}{9}$         &              $\sfrac{1}{18}$              &      0          \\ \hline
+    $X=2$  &   $\sfrac{1}{36}$       &     0          &        0        \\ \hline
+    \end{tabular}
+\end{center}
+\end{solution}
+\part[3] Soit $X$ et $Y$ des variables aléatoires i.i.d. dont la loi est une exponentielle de paramètre $\lambda$. Quelle est la loi de $X+Y$ ? \questiononly{Cochez la bonne réponse, aucune justification requise.\\
+\begin{checkboxes}
+    \choice $\loiexponentielle{\lambda}$
+    \choice $\loiexponentielle{2\lambda}$
+    \choice $\loiexponentielle{\lambda^{-2}}$
+    \choice $\loigamma{2}{\lambda}$
+    \choice $\loigamma{2}{2\lambda}$
+    \choice $\loigamma{1}{\lambda}$
+    \choice $\loinormale{\lambda^{-1}}{\lambda^{-2}}$
+    \choice Aucun des choix proposés
+\end{checkboxes}}
+\begin{solution}
+    C'est une $\loigamma{2}{\lambda}$. Nous avons en effet vu que la somme de $n$ variables exponentielles de paramètre $\lambda$ suit une loi $\loigamma{n}{\lambda}$. Si l'on ne se souvient pas de ce résultat, on peut le retrouver en élevant au carré la fonction génératrice des moments (fgm) d'une exponentielle de paramètre $\lambda$ et en constatant qu'on obtient ainsi la fgm d'une $\loigamma{2}{\lambda}$.
+\end{solution}
+\part[3] Soit $X$ et $Y$ des variables aléatoires i.i.d. telles que $X\sim N(20,8)$ et $Y\sim N(5,2)$. Quelle est la loi de $2X-3Y$ ? \questiononly{Cochez la bonne réponse, aucune justification requise.\\
+\begin{checkboxes}
+    \choice $\loinormale{0}{1}$
+    \choice $\loinormale{20}{8}$
+    \choice $\loinormale{25}{8}$
+    \choice $\loinormale{25}{10}$
+    \choice $\loinormale{25}{50}$
+    \choice $\loinormale{25}{22}$
+    \choice $\loinormale{25}{8}$
+\end{checkboxes}}
+\begin{solution}
+    La loi d'une somme de variables aléatoires dont la loi est une normale est aussi une normale. Pour identifier ses paramètres, il nous suffit de connaître son espérance et sa variance. Nous avons que
+    \[\Es{2X-3Y}=2\Es{X}-3\Es{Y}=2\cdot 20-3\cdot 5=25.\]
+    De même,
+    \begin{align*}
+        \Var{2X-3Y}&=\Var{2X+(-3Y)}\\
+        &=\Var{2X}+\Var{-3Y}\qquad(\text{car $2X$ et$-3Y$ sont indépendantes})\\
+        &=2^2\Var{X}+(-3)^2\Var{Y}\qquad(\text{propriétés de la variance})\\
+        &=4\cdot 8+9\cdot 2\\
+        &=50.
+    \end{align*}
+    Ainsi, $2X-3Y\sim \loinormale{25}{50}$.
+\end{solution}
+\newpage
+    \part[3] Soit $X$ et $Y$ des variables aléatoires absolument continues dont la densité conjointe est donnée par $f(x,y)$ pour $(x,y)\in\R^2$. On pose $Z=\min\{X,Y\}$. Quelle est la fonction de répartition de $Z$? \questiononly{Cochez la bonne réponse, aucune justification requise.\\
+    \begin{checkboxes}
+    \choice $\displaystyle\int_{z}^{\infty}\int_{z}^{\infty}f(x,y)\dl{x}\dl{y}$
+    \choice $\displaystyle\int_{-\infty}^{z}\int_{-\infty}^{z}f(x,y)\dl{x}\dl{y}$
+    \choice $\displaystyle1-\int_{z}^{\infty}\int_{z}^{\infty}f(x,y)\dl{x}\dl{y}$
+    \choice $\displaystyle1-\int_{-\infty}^{z}\int_{-\infty}^{z}f(x,y)\dl{x}\dl{y}$
+    \choice $\displaystyle\diffp[1,1]{f}{x,y}\Big\vert_{x=z,y=z}$
+    \choice Aucun des choix proposés
+\end{checkboxes}}
+\begin{solution}
+    Nous avons que
+    \begin{align*}
+        F(z)&=\P{Z\leq z}\\
+        &=1-\P{Z>z}\\
+        &=1-\P{\left\{X>z\right\}\cap\left\{Y>z\right\}}\\
+        &=\displaystyle1-\int_{z}^{\infty}\int_{z}^{\infty}f(x,y)\dl{x}\dl{y}.
+    \end{align*}
+\end{solution}
+\part[3] Soit $(X,Y)$ un vecteur aléatoire de fonction de répartition conjointe
+\[
+  F(x,y) = \frac{1}{(1+e^{-x})(1+e^{-y})}, \quad (x,y)\in\mathbb{R}^2.
+\]
+Quelle est la fonction de densité conjointe $(X,Y)$~? \questiononly{Cochez la bonne réponse, aucune justification requise.\\
+
+\begin{checkboxes}
+  \choice $\displaystyle f(x,y) = \frac{1}{(1+e^{-x})(1+e^{-y})}$
+  \choice $\displaystyle f(x,y) = \frac{e^{-(x+y)}}{(1+e^{-x})^2(1+e^{-y})^2}$
+  \choice $\displaystyle f(x,y) = \frac{e^{-(x+y)}}{(1+e^{-x})(1+e^{-y})}$
+  \choice $\displaystyle f(x,y) = \frac{e^{x+y}}{(1+e^{x})^2(1+e^{y})^2}$
+  \choice $\displaystyle f(x,y) = \frac{1}{(1+e^{-x})^2(1+e^{-y})^2}$
+  \choice $\displaystyle f(x,y) = \frac{e^{-(x+y)}}{(1+e^{-(x+y)})^2}$
+\end{checkboxes}}
+\begin{solution}
+On obtient la densité conjointe en dérivant $F$ par rapport à $x$, puis par rapport à $y$ :
+\[
+  f(x,y)
+  = \frac{\partial^2 F}{\partial x \, \partial y}(x,y)
+  = \frac{\partial^2}{\partial x \, \partial y}
+    \left[\frac{1}{1+e^{-x}}\cdot\frac{1}{1+e^{-y}}\right].
+\]
+Comme $F$ se factorise en un produit d'une fonction de $x$ et d'une fonction de $y$, on dérive chaque facteur séparément :
+\[
+  f(x,y)
+  = \underbrace{\frac{d}{dx}\!\left(\frac{1}{1+e^{-x}}\right)}_{f_X(x)}
+    \cdot
+    \underbrace{\frac{d}{dy}\!\left(\frac{1}{1+e^{-y}}\right)}_{f_Y(y)}.
+\]
+Or,
+\[
+  \frac{d}{dx}\!\left(\frac{1}{1+e^{-x}}\right)
+  = \frac{e^{-x}}{(1+e^{-x})^2},
+  \qquad
+  \frac{d}{dy}\!\left(\frac{1}{1+e^{-y}}\right)
+  = \frac{e^{-y}}{(1+e^{-y})^2}.
+\]
+On obtient donc
+\[
+  f(x,y)
+  = \frac{e^{-x}}{(1+e^{-x})^2}\cdot\frac{e^{-y}}{(1+e^{-y})^2}=\frac{e^{-(x+y)}}{(1+e^{-x})^2(1+e^{-y})^2},
+  \qquad (x,y)\in\mathbb{R}^2.
+\]
+Notons que l'ordre dans lequel nous dérivons n'est pas important d'après le théorème de Schwarz.
+\end{solution}
+\part[3] Soit $X$ une variable aléatoire dont la loi est une Bernoulli de paramètre $p$. Trouvez le $2026^{\text{e}}$ moment par rapport à l'origine de $X$. \questiononly{Inscrivez votre réponse dans l'encadré, aucune justification requise.\\
+\boite{2}{1}}
+\begin{solution}
+    Puisque $X\sim\loiBernoulli{p}$, $\P{X=1}=p$ et $\P{X=0}=1-p$. Ainsi, $\P{X^{2026}=1}=p$ et $\P{X^{2026}=0}=1-p$. La variable $X^{2026}$ peut donc prendre seulement deux valeurs : 0 et 1. Ainsi,
+    \[\Es{X^{2026}}=0\cdot\P{X^{2026}=0}+1\cdot \P{X^{2026}=1}=p.\]
+\end{solution}
+\end{parts}
+\newpage
+\question
+\begin{parts}
+    \part[2] Donnez les deux conditions que doit vérifier une fonction $f:\R^2\rightarrow\R$ pour être une fonction de densité conjointe d'un vecteur aléatoire $(X,Y)$.\\
+    \questiononly{\vspace{2.5cm}}
+    \begin{solution}
+        \begin{enumerate}
+            \item On doit avoir que $f(x,y)\geq 0~\forall~(x,y)\in\mathbb{R}^2;$
+            \item On doit avoir que $\int\int_{\R^2}f(x,y)\dl{x}\dl{y}=1.$
+        \end{enumerate}
+    \end{solution}
+\part[6] Trouvez l'unique valeur de $a>0$ telle que la fonction ci-dessous soit une fonction de densité conjointe d'un vecteur aléatoire $(X,Y)$. Après l'avoir justifiée, indiquez la valeur de $a$ dans l'encadré au bas de cette page.
+\[f(x,y)=\begin{cases}
+a-x-y&\text{si $(x,y)\in T$,}\\
+0&\text{sinon}.
+\end{cases}\]
+Ici, $T$ désigne le triangle formé des points satisfaisant simultanément $0<y<a-x$ et $0<x<a$.
+\begin{solution}
+% Sur $T$, on a $x+y<a$, ce qui implique $a-x-y>0$, donc $f(x,y)>0$ sur $T$. 
+% Puisque $f(x,y)=0$ en dehors de $T$, on conclut que $f(x,y)\geq 0$ 
+% pour tout $(x,y)\in\mathbb{R}^2$.
+    \usetikzlibrary{patterns}
+\begin{minipage}{0.5\textwidth}
+\begin{tikzpicture}[scale=2]
+\tdplotsetmaincoords{60}{130}
+\begin{scope}[tdplot_main_coords]
+
+  % Faces verticales
+  \fill[blue!10, opacity=0.5]
+    (0,0,0) -- (0,0,1) -- (1,0,0) -- cycle;
+  \fill[blue!10, opacity=0.5]
+    (0,0,0) -- (0,0,1) -- (0,1,0) -- cycle;
+
+  % Triangle de base hachuré
+  \fill[blue!10, opacity=0.5]
+    (0,0,0) -- (1,0,0) -- (0,1,0) -- cycle;
+  \draw[pattern=north east lines, pattern color=blue]
+    (0,0,0) -- (1,0,0) -- (0,1,0) -- cycle;
+
+  % Étiquette T orientée : barre du haut parallèle à l'axe y
+  % (ajuster rotate selon le rendu)
+  \node[rotate=-30, black, font=\bfseries] at (0.22, 0.32, 0) {$T$};
+
+  % Surface
+  \fill[blue!30, opacity=0.3]
+    (0,0,1) -- (1,0,0) -- (0,1,0) -- cycle;
+
+  % Axes
+  \draw[->] (0,0,0) -- (1.6,0,0) node[anchor=north east] {$x$};
+  \draw[->] (0,0,0) -- (0,1.6,0) node[anchor=north west] {$y$};
+  \draw[->] (0,0,0) -- (0,0,1.6) node[anchor=south]      {$z$};
+  \draw (-0.5,1,1) node[above]      {$f(x,y)=a-x-y$};
+
+  % Arêtes de la surface
+  \draw[thick] (0,0,1) -- (1,0,0) -- (0,1,0) -- cycle;
+
+  % Arêtes de la base
+  \draw[dashed] (0,0,0) -- (0,0,1);
+  \draw[dashed] (0,0,0) -- (1,0,0);
+  \draw[dashed] (0,0,0) -- (0,1,0);
+
+  % Étiquettes des sommets
+  \node[below right] at (1,0,0) {$a$};
+  \node[below left]  at (0,1,0) {$a$};
+  \node[left]        at (0,0,1) {$a$};
+
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+    Il faut que $\int\int_Tf(x,y)\dl{x}\dl{y}=1$. C'est équivalent à exiger que le volume sous le plan soit de $1$. Le volume d'une pyramide correspond à l'aire de la base multipliée par la hauteur, le tout divisé par trois. Ainsi, $\frac{a^3}{6}=1$, d'où $a=\sqrt[3]{6}$.
+\end{minipage}
+\begin{align*}
+    1&=\int_{0}^a\int_0^{a-x}(a-x-y)\dl{y}\dl{x}\\
+    &=\int_{0}^a\left[(a-x)y-\frac{y^2}{2}\right]_{y=0}^{a-x}\dl{x}\\
+    &=\frac{1}{2}\int_{0}^a(a-x)^2\dl{x}\\
+    &=-\frac{1}{2}\int_{a}^0u^2\dl{u}\\
+    &=\frac{a^3}{6}\\
+\end{align*}
+On en déduit que $a=\sqrt[3]{6}$.
+\end{solution}
+\vfill
+\boite[$a=$]{3}{1}
+\end{parts}
+\newpage
+\question Ci-dessous est représentée la fonction de masse conjointe de deux variables aléatoires $X$ et $Y$.
+
+    \begin{center}
+    \begin{tabular}{|
+    >{\columncolor[HTML]{C0C0C0}}c |l|l|}
+    \hline
+      & \cellcolor[HTML]{C0C0C0}$Y=0$ & \cellcolor[HTML]{C0C0C0}$Y=1$ \\ \hline
+    $X=0$ & $\sfrac{4}{9}$  & $\sfrac{9}{36}$ \\ \hline
+    $X=1$ & $\sfrac{2}{9}$  & $\sfrac{1}{18}$ \\ \hline
+    $X=2$ & $\sfrac{1}{36}$ & $0$             \\ \hline
+    \end{tabular}
+\end{center}
+
+\begin{parts}
+\part[3] Donnez la fonction de masse marginale de $X$. Elle peut être représentée sous forme de tableau ou de diagramme en bâtons.
+\begin{solution}
+    \centering
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tabular}{|>{\columncolor[HTML]{C0C0C0}}c|l|l|l|}
+\hline
+$x$      & \cellcolor[HTML]{C0C0C0}$0$ 
+         & \cellcolor[HTML]{C0C0C0}$1$ 
+         & \cellcolor[HTML]{C0C0C0}$2$ \\ \hline
+$p_X(x)$ & $\sfrac{25}{36}$ & $\sfrac{10}{36}$ & $\sfrac{1}{36}$ \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=2]
+  % Axes
+  \draw[->] (-0.3, 0) -- (3.2, 0) node[right] {$x$};
+  \draw[->] (0, -0.1) -- (0, 1.2)  node[above] {$p_X(x)$};
+
+  % Bâtons
+  \draw[very thick, blue] (1, 0) -- (1, {25/36});
+  \draw[very thick, blue] (2, 0) -- (2, {10/36});
+  \draw[very thick, blue] (3, 0) -- (3, {1/36});
+
+  % Points
+  \filldraw[blue] (1, {25/36}) circle (1pt);
+  \filldraw[blue] (2, {10/36}) circle (1pt);
+  \filldraw[blue] (3, {1/36})  circle (1pt);
+
+  % Étiquettes axe x
+  \node[below] at (1, 0) {$0$};
+  \node[below] at (2, 0) {$1$};
+  \node[below] at (3, 0) {$2$};
+
+  % Étiquettes probabilités
+  \node[above] at (1, {25/36}) {$\sfrac{25}{36}$};
+  \node[above] at (2, {10/36}) {$\sfrac{10}{36}$};
+  \node[above] at (3, {1/36})  {$\sfrac{1}{36}$};
+
+  % Graduations axe y
+  \foreach \y in {{1/36}, {10/36}, {25/36}} {
+    \draw (0.05, \y) -- (-0.05, \y);
+  }
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+\questiononly{\vspace{4cm}}
+
+\part[3] Donnez la fonction de masse marginale de $X\mid Y=1$. Elle peut être représentée sous forme de tableau ou de diagramme en bâtons.
+\questiononly{\vspace{4cm}}
+\begin{solution}
+\centering
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tabular}{|>{\columncolor[HTML]{C0C0C0}}c|l|l|}
+\hline
+$x$ & \cellcolor[HTML]{C0C0C0}$0$
+    & \cellcolor[HTML]{C0C0C0}$1$ \\ \hline
+$p_{X\mid Y=1}(x)$ & $\sfrac{9}{11}$ & $\sfrac{2}{11}$ \\ \hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=2]
+  % Axes
+  \draw[->] (-0.3, 0) -- (3.2, 0) node[right] {$x$};
+  \draw[->] (0, -0.1) -- (0, 1.2)  node[above] {$p_{X\mid Y=1}(x)$};
+  % Bâtons
+  \draw[very thick, blue] (1, 0) -- (1, {9/11});
+  \draw[very thick, blue] (2, 0) -- (2, {2/11});
+  % Points pleins
+  \filldraw[blue] (1, {9/11}) circle (1pt);
+  \filldraw[blue] (2, {2/11}) circle (1pt);
+  % Étiquettes axe x
+  \node[below] at (1, 0) {$0$};
+  \node[below] at (2, 0) {$1$};
+  % Étiquettes probabilités
+  \node[above] at (1, {9/11}) {$\sfrac{9}{11}$};
+  \node[above] at (2, {2/11}) {$\sfrac{2}{11}$};
+  % Graduations axe y
+  \foreach \y in {{2/11}, {9/11}} {
+    \draw (0.05, \y) -- (-0.05, \y);
+  }
+\end{tikzpicture}
+\end{minipage}
+\end{solution}
+\part[3] Soit $F(x,y)$ la fonction de répartition conjointe de $X$ et $Y$. Calculez $F(1,2026)$. \questiononly{Inscrivez votre réponse finale dans l'encadré au bas de cette page après l'avoir justifiée.
+\questiononly{\vfill
+\boite[$F(1,2026)=$]{3}{1}}}\\
+\begin{solution}
+    \begin{align*}
+        F(1,2026)&=\P{\{X\leq 1\}\cap\{Y\leq 2026\}}\\
+        &=\P{\{X\in\{0,1\}\}\cap\{Y\in\{0,1\}\}}\\
+        &=p(0,0)+p(0,1)+p(1,0)+p(1,1)\\
+        &=\sfrac{4}{9}+\sfrac{9}{36}+\sfrac{2}{9}+\sfrac{1}{18}\\
+        &=\sfrac{35}{36}.
+    \end{align*}
+    On peut aussi observer que $F(1,2026)=1-\P{\{X> 1\}\cup\{Y> 2026\}}=1-p(2,0)=\sfrac{35}{36}$.
+\end{solution}
+\newpage
+\part[6] Calculez $\Cov{X,Y}$. \questiononly{Inscrivez votre réponse dans l'encadré après l'avoir justifiée.
+\vfill
+\boite[$\Cov{X,Y}=$]{3}{1}}
+\begin{solution}
+On utilise $\cov{X,Y}=\Es{XY}-\Es{X}\Es{Y}$. On utilise la travail fait en (a) pour le calcul de l'espérance de $X$.
+\[
+  \Es{X} = 0\cdot\frac{25}{36}+1\cdot\frac{10}{36}+2\cdot\frac{1}{36}
+        = \frac{10}{36}+\frac{2}{36}
+        = \frac{12}{36}=\frac{1}{3}.
+\]
+On calcule ensuite la fonction de masse marginale de $Y$ en sommant chaque colonne :
+\begin{align*}
+  P(Y=0) &= \frac{4}{9}+\frac{2}{9}+\frac{1}{36}
+           = \frac{16}{36}+\frac{8}{36}+\frac{1}{36}
+           = \frac{25}{36},\\
+  P(Y=1) &= \frac{9}{36}+\frac{1}{18}+0
+           = \frac{9}{36}+\frac{2}{36}
+           = \frac{11}{36}.
+\end{align*}
+On vérifie : $\frac{25}{36}+\frac{11}{36}=1$. Alors,
+\[
+  \Es{Y} = 0\cdot\frac{25}{36}+1\cdot\frac{11}{36} = \frac{11}{36}.
+\]
+Finalement, comme $xy=0$ dès que $x=0$ ou $y=0$, le seul terme
+non nul dans la somme définissant $E[XY]$ est celui où $x=1$ et $y=1$ :
+\[
+  \Es{XY} = \sum_{x}\sum_{y} xy\cdot p_{X,Y}(x,y)
+        = 1\cdot 1\cdot\frac{1}{18} = \frac{1}{18}.
+\]
+Ainsi,
+\[
+  \Cov{X,Y}=\Es{XY}-\Es{X}\Es{Y}
+  =\frac{1}{18}-\frac{1}{3}\cdot\frac{11}{36}
+  =\frac{6}{108}-\frac{11}{108}
+  =-\frac{5}{108}.
+\]
+\end{solution}
+\part[3] Est-ce que $X$ et $Y$ sont indépendantes?\questiononly{ Justifiez.
+\vspace{3cm}}
+\begin{solution}
+Il suffit de trouver un couple $(x,y)$ pour lequel
+$p_{X,Y}(x,y)\neq p_X(x)\cdot p_Y(y)$.
+
+Prenons $(x,y)=(2,1)$. D'une part, $p_{X,Y}(2,1)=0$. D'autre part,
+\[
+  p_X(2)\cdot p_Y(1) = \frac{1}{36}\cdot\frac{11}{36} = \frac{11}{1296} \neq 0.
+\]
+Puisque $p_{X,Y}(2,1)\neq p_X(2)\cdot p_Y(1)$, les variables $X$ et $Y$
+ne sont pas indépendantes.
+
+On peut aussi simplement observer que $\cov{X,Y}\neq 0$ d'après le travail fait en (d), ce qui implique que $X$ et $Y$ ne sont pas indépendantes. En effet, deux variables aléatoires indépendantes ont forcément une covariance nulle. Attention cependant, ce n'est pas parce que la covariance est nulle que les variables aléatoires sont indépendantes.
+\end{solution}
+\end{parts}
+\newpage
+\question Soit $X$ une variable aléatoire dont la fonction génératrice des moments est
+\[
+  M_X(t) =
+  \begin{cases}
+    \left(e^t+e^{-t}- 2\right)t^{-2} & \text{si } t \neq 0, \\[10pt]
+    1 & \text{si } t = 0.
+  \end{cases}
+\]
+On peut montrer que
+\[M_X'(t) =
+  \begin{cases}
+    \dfrac{\left(e^t - e^{-t}\right)t - 2\left(e^t + e^{-t} - 2\right)}{t^3} & \text{si } t \neq 0, \\[10pt]
+    0 & \text{si } t = 0,
+  \end{cases}\]
+  et que
+  \[M_X''(t) =
+  \begin{cases}
+    \dfrac{\left(e^t + e^{-t}\right)t^2 - 4\left(e^t - e^{-t}\right)t 
+    + 6\left(e^t + e^{-t} - 2\right)}{t^4} & \text{si } t \neq 0, \\[10pt]
+    \dfrac{1}{6} & \text{si } t = 0.
+  \end{cases}\]
+  \begin{parts}
+\part[3] Calculez la variance de $X$. \questiononly{Donnez uniquement la réponse dans l'encadré.
+\boite[$\Var{X}=$]{3}{1}}
+\begin{solution}
+$$\Var{X}=\Es{X^2}-\Es{X}^2=M_X''(0)-\left(M_X'(0)\right)^2=\frac{1}{6}$$
+\end{solution}
+\part[3] Soit $X_1, X_2, \ldots, X_n$ des variables aléatoires indépendantes,
+        chacune ayant la même loi que $X$.
+        Posons $S_n = X_1 + X_2 + \cdots + X_n$.
+        Déterminez la fonction génératrice des moments de $S_n$.
+        \begin{solution}
+            Comme les $X_i$ sont indépendantes, la fgm de leur somme est simplement le produit des fgm des $X_i$. Ainsi:
+            \[
+  M_{S_n}(t) =
+  \begin{cases}
+    \left(e^t+e^{-t}- 2\right)^nt^{-2n} & \text{si } t \neq 0, \\[10pt]
+    1 & \text{si } t = 0.
+  \end{cases}
+\]
+        \end{solution}
+  \newpage
+  \part[6] On peut montrer que la loi de $S_{100}$ est approximativement $\loinormale{0}{\sfrac{50}{3}}$. En utilisant ce résultat, estimez $\P{0<S_{100}\leq 5}$. \questiononly{Après l'avoir justifiée, inscrivez votre réponse finale dans l'encadré au bas de cette page. Donnez une réponse arrondie à 4 décimales.
+  \vfill
+  \boite[$\P{0<S_{100}\leq 5}\approx$]{3}{1}}
+  \begin{solution}
+On a $S_{100}\sim\loinormale{0}{\sfrac{50}{3}}$, donc on standardise avec
+$\sigma=\sqrt{\sfrac{50}{3}}$ :
+\begin{align*}
+  \P{0<S_{100}\leq 5}
+  &= \P{S_{100}\leq 5}-\P{S_{100}\leq 0}\\[6pt]
+  &= \Phi\!\left(\frac{5}{\sqrt{50/3}}\right)-\Phi(0)\\[6pt]
+  &= \Phi\!\left(\frac{5\sqrt{3}}{\sqrt{50}}\right)-\frac{1}{2}\\[6pt]
+  &= \Phi\!\left(\frac{5\sqrt{3}}{5\sqrt{2}}\right)-\frac{1}{2}\\[6pt]
+  &= \Phi\!\left(\sqrt{\frac{3}{2}}\right)-\frac{1}{2}\\[6pt]
+  &= \Phi\!\left(\frac{\sqrt{6}}{2}\right)-\frac{1}{2}\\[6pt]
+  &\approx 0{,}8897 - 0{,}5000\\[6pt]
+  &\approx 0{,}3897.
+\end{align*}
+\end{solution}
+  \end{parts}
+\newpage
+
+\question Thierry a devant lui le tableau suivant:
+\begin{center}\begin{tikzpicture}[scale=0.7]
+  \foreach \i in {1,...,6} {
+    \draw({(\i-1)*1}, 0) rectangle ({(\i)*1}, 1);
+    \node at ({(\i-0.5)*1}, 0.5) {\i};
+  }
+\end{tikzpicture}
+\end{center}
+À chaque jour, il lance deux dés réguliers à 6 faces. S'il obtient le même nombre sur les deux dés, il biffe le nombre obtenu sur son tableau (s'il n'est pas déjà biffé). Désignons par $N$ le nombre de jours nécessaires pour que les 6 nombres du tableau soit biffés.
+\begin{parts}
+    \part[2] Trouvez le support de $N$, soit l'ensemble des valeurs que peut prendre la variable aléatoire $N$. Seule la réponse sera considérée. Écrivez-la dans l'encadré.\\
+    \boite{6}{1}
+    \begin{solution}
+        Nous avons que $\supp{N}=\{6,7,8,\ldots\}$. En effet, il faudra minimalement 6 journées pour biffer les 6 nombres et si nous sommes malchanceux cela pourrait prendre un nombre de journées arbitrairement grand.
+    \end{solution}
+    % \part[4] Calculez $\P{N=6}$. \questiononly{Après l'avoir justifiée, écrivez votre réponse finale dans l'encadré au bas de cette page.\\
+    % \vfill
+    % \boite[$\P{N=6}=$]{3}{1}}
+    % \begin{solution}
+    % \noindent\textbf{Solution 1}\\
+    %     Pour que l'événement $N=6$ se réalise, il faut biffer un nombre lors des 6 premiers jours. Désignons par $E_i$ l'événement << un nombre est biffé au jour $i$ >>. On cherche alors $\P{\cap_{i=1}^6E_i}$. Nous avons que
+    %     \begin{align*}
+    %     \P{\cap_{i=1}^6E_i}&=\P{E_1}\cdot\P{E_2|E_1}\cdot\ldots\cdot\P{E_6|\cap_{i=1}^5E_i}\\
+    %     &=\frac{6}{6}\cdot\frac{1}{6}\cdot\frac{5}{6}\cdot\frac{1}{6}\cdot\frac{4}{6}\cdot\frac{1}{6}\cdot\frac{3}{6}\cdot\frac{1}{6}\cdot\frac{2}{6}\cdot\frac{1}{6}\cdot\frac{1}{6}\cdot\frac{1}{6}\\
+    %     &=\frac{6!}{6^{12}}.
+    %     \end{align*}
+    %     \noindent\textbf{Solution 2}\\
+    %     On peut aussi raisonner de la manière suivante : lorsque nous lançons deux dés, il y a 36 résultats possibles. Parmi ces 36 résultats, les 6 qui correspondent à obtenir deux fois le même nombre doivent être obtenu lors de 6 premiers lancers. Cela se produit de $6!$ manières. La probabilité cherchée est donc $\frac{6!}{36^6}=\frac{6!}{6^{12}}=\frac{5!}{6^{11}}$.
+    % \end{solution}
+    %\newpage
+    \part[6] Calculez $\Es{N}$. \questiononly{Suggestion (mais pas une obligation): écrivez $N$ comme une somme de variables aléatoires dont l'espérance est plus facile à calculer. Assurez-vous de bien définir les variables aléatoires que vous introduisez. Inscrivez votre réponse finale dans l'encadré au bas de cette page après l'avoir justifiée.\\
+    \vfill
+    \boite[$\Es{N}=$]{3}{1}}
+\begin{solution}
+    \textbf{Solution 1 (semblable à celle du problème du collectionneur)}\\
+    Soit $X_k$ le nombre de lancers nécessaires pour biffer le $k$\ieme{} numéro après avec biffé le $(k-1)$\ieme{} numéro, de sorte que $N=\sum_{k=1}^6 X_k$.
+
+    Déterminons la loi de chaque $X_k$. Parmi les 36 issues équiprobables du lancer 
+    de deux dés, exactement 6 correspondent à un doublé, si bien que 
+    $X_1\sim\loigeometrique{6/36}$. Pour biffer un deuxième numéro, il faut obtenir 
+    un doublé différent du premier : il reste 5 doublés favorables sur 36, donc 
+    $X_2\sim\loigeometrique{5/36}$. En poursuivant ce raisonnement, on obtient, 
+    pour $k\in\{1,2,3,4,5,6\}$ :
+    \[
+        X_k\sim\loigeometrique{\frac{7-k}{36}}.
+    \]
+
+    Par linéarité de l'espérance et par la formule $\Es{X_k}=\frac{36}{7-k}$ 
+    (l'espérance d'une loi géométrique de paramètre $p$ étant $1/p$), on obtient :
+    \[
+        \Es{N}=\sum_{k=1}^6\Es{X_k}=\sum_{k=1}^6\frac{36}{7-k}
+        =36\left(\frac{1}{6}+\frac{1}{5}+\frac{1}{4}+\frac{1}{3}+\frac{1}{2}+1\right)
+        =\frac{441}{5}=\num{88,2}.
+    \]
+
+    Remarquons enfin que cette question est un cas particulier du problème 
+    du collectionneur étudié en classe : les « objets à collectionner » sont ici 
+    les six doublés possibles. Le contexte est certes moins évocateur que celui des 
+    cartes de hockey à collectionner dans les pains Diana Durivage du début des années 90, mais l'analogie structurelle est exactement la même et vous devez être en mesure de la reconnaître.\\
+
+    \textbf{Solution 2 (basée sur le principe d'inclusion-exclusion)}\\
+    Posons $Y_k$ le nombre de doublés distincts obtenus après $k$ lancers. Puisque
+    $N > k$ si et seulement si les six numéros ne sont pas encore tous biffés après
+    $k$ jours, l'événement $N > k$ se réalise si et seulement si l'événement $Y_k < 6$ se réalise, d'où
+    \[
+        \Es{N} = \sum_{k=0}^{\infty} \P{N > k} = \sum_{k=0}^{\infty} \P{Y_k < 6}
+               = \sum_{k=0}^{\infty} \bigl[1 - \P{Y_k = 6}\bigr].
+    \]
+
+    Calculons $\P{Y_k = 6}$. On souhaite que chacun des six doublés
+    apparaisse au moins une fois en $k$ lancers. Notons $A_j$ l'événement « le
+    doublé $j$ n'apparaît pas parmi les $k$ lancers ». Par inclusion-exclusion :
+    \begin{align*}
+        \P{Y_k = 6}
+        &= \P{\bigcap_{j=1}^6 A_j^c}
+         = \sum_{i=0}^{6}(-1)^i\binom{6}{i}
+           \left(\frac{36-i}{36}\right)^{\!k}.
+    \end{align*}
+    En effet, parmi les 36 issues de chaque lancer, $i$ doublés sont exclus, ce
+    qui laisse $36 - i$ issues compatibles avec l'événement
+    $A_{j_1}\cap\cdots\cap A_{j_i}$, et ces $\binom{6}{i}$ événements ont la même
+    probabilité par symétrie.
+
+    Retournons au calcul de l'espérance. En simplifiant le terme correspondant à $i=0$ (qui vaut 1) :
+    \[
+        1 - \P{Y_k = 6}
+        = -\sum_{i=1}^{6}(-1)^i\binom{6}{i}\left(\frac{36-i}{36}\right)^{\!k}
+        = \sum_{i=1}^{6}(-1)^{i+1}\binom{6}{i}\left(\frac{36-i}{36}\right)^{\!k}.
+    \]
+    On intervertit les deux sommations (tout est positif terme à terme après
+    regroupement) et on reconnaît une série géométrique de raison $(36-i)/36 < 1$ :
+    \begin{align*}
+        \Es{N}
+        &= \sum_{k=0}^{\infty}\sum_{i=1}^{6}(-1)^{i+1}\binom{6}{i}
+           \left(\frac{36-i}{36}\right)^{\!k}
+         = \sum_{i=1}^{6}(-1)^{i+1}\binom{6}{i}
+           \sum_{k=0}^{\infty}\left(\frac{36-i}{36}\right)^{\!k}\\
+        &= \sum_{i=1}^{6}(-1)^{i+1}\binom{6}{i}\cdot\frac{36}{i}
+         = 36\sum_{i=1}^{6}\frac{(-1)^{i+1}}{i}\binom{6}{i}.
+    \end{align*}
+    En développant terme à terme :
+    \[
+        \Es{N}
+        = 36\left(\frac{6}{1} - \frac{15}{2} + \frac{20}{3}
+          - \frac{15}{4} + \frac{6}{5} - \frac{1}{6}\right)
+        = 36\cdot\frac{49}{20}
+        = \frac{441}{5} = \num{88,2}.
+    \]
+    \textbf{Solution 3 (vers les processus aléatoires)}\\
+    À tout moment, la situation est entièrement décrite par le nombre
+    $i \in \{0,1,2,3,4,5,6\}$ de doublés distincts déjà biffés : peu importe
+    lesquels ont été obtenus, seul leur nombre détermine les
+    probabilités futures. On obtient ainsi sept situations possibles, illustrées
+    dans le diagramme ci-dessous.
+
+    \begin{center}
+    \begin{tikzpicture}[
+        ->,
+        >=Stealth,
+        node distance=2cm,
+        on grid,
+        mystate/.style={draw, circle, minimum size=1cm, inner sep=0pt},
+        font=\small
+    ]
+        \node[mystate] (0) {$0$};
+        \node[mystate] (1) [right=of 0] {$1$};
+        \node[mystate] (2) [right=of 1] {$2$};
+        \node[mystate] (3) [right=of 2] {$3$};
+        \node[mystate] (4) [right=of 3] {$4$};
+        \node[mystate] (5) [right=of 4] {$5$};
+        \node[mystate] (6) [right=of 5] {$6$};
+
+        \path (0) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{30}{36}$} (0);
+        \path (1) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{31}{36}$} (1);
+        \path (2) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{32}{36}$} (2);
+        \path (3) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{33}{36}$} (3);
+        \path (4) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{34}{36}$} (4);
+        \path (5) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{35}{36}$} (5);
+        \path (6) edge[out=120,in=60,looseness=5] node[above] {$\tfrac{36}{36}$} (6);
+
+        \path (0) edge node[below] {$\tfrac{6}{36}$} (1);
+        \path (1) edge node[below] {$\tfrac{5}{36}$} (2);
+        \path (2) edge node[below] {$\tfrac{4}{36}$} (3);
+        \path (3) edge node[below] {$\tfrac{3}{36}$} (4);
+        \path (4) edge node[below] {$\tfrac{2}{36}$} (5);
+        \path (5) edge node[below] {$\tfrac{1}{36}$} (6);
+    \end{tikzpicture}
+    \end{center}
+
+    Examinons les transitions d'une situation à l'autre. Depuis la situation $i$
+    (avec $i < 6$), deux issues sont possibles à chaque jour :
+    \begin{itemize}
+        \item avec probabilité $\dfrac{6-i}{36}$, on obtient un doublé non
+              encore biffé et on passe à la situation $i+1$ ;
+        \item avec probabilité $\dfrac{30+i}{36}$, on n'obtient aucun nouveau
+              doublé et on demeure en situation $i$.
+    \end{itemize}
+    En situation $6$, tous les numéros sont biffés : on recommence à lancer
+    les dés indéfiniment, mais aucun nouveau numéro ne peut être biffé, d'où
+    la boucle de probabilité $\tfrac{36}{36} = 1$.
+
+    Mettons en place une relation de récurrence. Notons $m_i$ le nombre moyen de
+    jours supplémentaires nécessaires pour atteindre la situation $6$ à partir
+    de la situation $i$. On a $m_6 = 0$, et pour $i < 6$, en tenant compte de
+    l'issue du prochain jour :
+    \[
+        m_i = \underbrace{1}_{\text{jour écoulé}}
+            + \frac{30+i}{36}\,m_i
+            + \frac{6-i}{36}\,m_{i+1}.
+    \]
+    En isolant $m_i$ dans cette équation :
+    \[
+        \frac{6-i}{36}\,m_i = 1 + \frac{6-i}{36}\,m_{i+1}
+        \quad\Longrightarrow\quad
+        m_i = \frac{36}{6-i} + m_{i+1}.
+    \]
+
+    \textbf{Calcul de $\Es{N} = m_0$.} La récurrence se déroule de proche en
+    proche à partir de $m_6 = 0$ :
+    \[
+        \Es{N} = m_0
+        = \sum_{i=0}^{5}\frac{36}{6-i}
+        = \frac{36}{6}+\frac{36}{5}+\frac{36}{4}+\frac{36}{3}
+          +\frac{36}{2}+\frac{36}{1}
+        = 36\!\left(\frac{1}{6}+\frac{1}{5}+\frac{1}{4}
+          +\frac{1}{3}+\frac{1}{2}+1\right)
+        = \frac{441}{5} = \num{88,2}.
+    \]
+
+    Soulignons pour terminer que l'approche adoptée dans cette solution revient
+    à modéliser le problème comme une chaîne de Markov : un processus
+    aléatoire dont l'évolution future ne dépend, à chaque instant, que de la
+    situation présente et non de l'historique complet des lancers. Ces
+    processus constituent un outil fondamental en probabilités appliquées et
+    seront étudiés de manière détaillée dans le cours \textit{STT-4700 : Processus
+    aléatoires}.
+\end{solution}
+    \end{parts}
+    % \part[6] La journée passe, et Julien a expliqué à Maxime comment faire des
+    % simulations avec le logiciel R. Pour leur pause café de l'après-midi, c'est
+    % Maxime qui génère d'abord un nombre $X$ selon une loi uniforme sur
+    % l'intervalle $\interval[open]{0}{6}$. Ensuite, Julien génère des nombres
+    % $Y_1, Y_2, \ldots$ indépendants, suivant eux aussi une loi uniforme sur
+    % $\interval[open]{0}{6}$, jusqu'à ce qu'il obtienne pour la première fois un
+    % nombre $Y_N$ tel que $Y_N > X$. Si $N$ est impair, Julien est déclaré
+    % gagnant de la pause café de l'après-midi. Quelle est la probabilité que cet
+    % événement se réalise ?
+\end{questions}
+\end{document}

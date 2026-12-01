@@ -1,0 +1,167 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{28 avril 2025 de 8\,h\,30 à 10\,h\,20}
+\def\Session{Hiver 2025}
+\def\NomEvaluation{Examen 3}
+\def\Ponderation{30}
+
+% Pour faire apparaître les informations d'identification d'un étudiant lors d'une reprise (préférable pour les reprises de la FSG).
+\def\NomEtudiant{}
+\def\MatriculeEtudiant{}
+\def\InitialesEtudiant{}
+
+% Lorsque le cours n'est pas à section multiple, indiquez le nom de l'enseignante ou de l'enseignant.
+\def\Enseignante{}
+\def\Enseignant{Jérôme Soucy}       
+
+% Ne rien mettre entre les accolades s'il n'y a pas de coordonnateur (ou coordonnatrice) pour le cours.
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+% Ne rien mettre entre les accolades s'il s'agit d'un cours à section unique. Mettre le nom de chacun des enseignants et enseignantes entre les accolades. Une case à cocher sera générée pour chacune des sections (dès qu'il y en a au moins 2).
+\def\SectionA{}
+\def\SectionB{}
+\def\SectionC{}
+\def\SectionD{}
+\def\SectionE{}
+\def\SectionF{}
+\def\SectionG{}
+
+\def\Directives{
+	\begin{enumerate}
+            \ifdefempty{\SectionA}{}{\item Cochez la case qui correspond à votre section.}
+            \item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur \numpages~pages, incluant la page couverture. Cette évaluation sera notée sur \numpoints~points et vaut pour \Ponderation\,\% de votre note de session.
+            \item Inscrivez votre prénom suivi de votre nom, dans l'encadré prévu à cet effet. Inscrivez aussi vos initiales au bas de chacune des pages 2 à~\numpages.
+            \item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+            \item Ne surlignez pas vos réponses ou d'autres éléments pertinents de votre démarche.
+            \item \textbf{Si vous manquez d'espace pour rédiger la réponse d'une question, vous devez utiliser le verso de la feuille où se trouve la question concernée. Le cas échéant, assurez-vous d'indiquer au recto que la suite de la réponse se trouve au verso. Dans le cas contraire, nous ne corrigerons pas le verso}.
+            \item Aucune page de cet examen ne doit être dégrafée. \textbf{N'insérez aucune feuille dans l'examen.}
+            \item {\bf Sauf indication contraire, vous devez justifier chacune des étapes du raisonnement qui mène à la réponse que vous avez obtenue}.
+            %\item Vous avez droit à un aide-mémoire \textbf{manuscrit} d'une feuille de format lettre (8"1/2 par 11") recto-verso. Les documents imprimés (par exemple ceux produits à l'aide d'une tablette) ne sont pas autorisés.
+            \item Un aide-mémoire vous sera distribué avec l'examen.
+            \item Une calculatrice autorisée par la Faculté des sciences et génie est permise. Elle doit figurer parmi les modèles suivants : HP 20S, HP 30S, HP 32S2, HP 33S, HP 35S, TI-30Xa, TI-30XIIB, TI-30XIIS, TI-36X*, TI-30X MultiView (XS ou XB), BA35, EL-531*, EL-535, W535, EL-W535*, EL-546**, EL-510*, EL-520*, FX-260, FX-300 ES Plus, FX-300 MS, FX-300 W Plus, FX-350 MS, FX-991 MS, FX-991ES et FX-991ES PLUS, FX-991ES PLUS C, FX-991ES PLUS 2. N'importe quelles lettres peut remplacer l'astérisque.
+ %           \item Lorsque la réponse est une probabilité, donnez la valeur exacte ou arrondissez la réponse finale à quatre chiffre après le séparateur décimal.
+ \item Lorsqu'on demande une valeur exacte, donnez une expression simplifiée sans approximer les nombres irrationnels comme $\sqrt{2},\pi, e$, etc.
+	\end{enumerate}
+	}
+
+% L'option "verso" permet d'avoir une page blanche après chaque page de l'examen original. Cela est nécessaire si on souhaite numériser l'examen recto-verso. Pour activer cette option, écrivez [verso] devant {examenGS}.
+% L'option legalpaper permet de générer un document en format légal. Le formal légal n'est pas recommandé pour les cours suppotés par le SSE. Parfois les surveillants n'ont pas accès à ce format de papier. Pour activer cette option, écrivez [legalpaper] devant {examenGS}.
+% Pour activer les deux options mentionnées ci-haut, écrivez [legalpaper, verso] devant {examenGS}.
+
+\documentclass[verso]{examenGS}
+
+% Si vous avez des commandes personnalisées, vous pouvez les mettre dans un fichier .sty et l'inclure à l'aide de la commande \usepackage.
+%\usepackage{commandesJS}
+
+\usepackage{booktabs}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+\usepackage{commandesJS}
+\usepackage{pgfplots}
+\usepackage{xstring}
+\usepackage{diffcoeff}
+\usepackage{siunitx}
+\sisetup{locale = FR} % Active la virgule comme séparateur décimal
+\begin{document}
+ \couverture
+\begin{questions}
+
+
+\question Pour toutes les sous-questions, seule la réponse sera considérée. \textbf{Aucune justification n'est demandée pour toutes les sous-questions.}
+\begin{parts}
+\part[5] Pour chaque entier \( i \in \{1, 2, \ldots, 10\} \), on suppose que \( X_i \sim \loiPoisson{i} \) et que les variables aléatoires \( X_1, X_2, \ldots, X_{10} \) sont indépendantes.
+
+On définit la variable aléatoire $S$ par la somme suivante :
+\[
+S = \sum_{i=1}^{10} X_i.
+\]
+
+Soit \( M_S(t) \) la fonction génératrice des moments de la variable aléatoire \( S \). Déterminez la valeur exacte de \( M_S'(0) \), puis inscrivez-la dans l'encadré ci-dessous.
+\newline
+\boite{3}{1}\newline
+\part[5] Supposons que $X$ et $Y$ sont des variables aléatoires indépendantes telles que
+\begin{align*}
+X &\sim \loigamma{2}{3},\\
+Y &\sim \loigamma{4}{3}.
+\end{align*}
+Posons $Z=X+Y$. Quelle est la loi de $Z$?
+\begin{checkboxes}
+ \choice $Z\sim\loigamma{3}{3}$
+ \choice $Z\sim\loigamma{6}{6}$
+ \choice $Z\sim\loigamma{6}{3}$
+ \choice $Z\sim\loigamma{3}{6}$
+ \choice $Z\sim\loinormale{3}{3}$
+ \choice $Z\sim\loinormale{6}{6}$
+ \choice $Z\sim\loinormale{6}{3}$
+ \choice $Z\sim\loinormale{3}{6}$
+ \choice Aucune des distributions proposées
+\end{checkboxes}
+\part[5] Soit \( T \) la variable aléatoire représentant le temps de jeu (en minutes) pour une partie donnée du défenseur des Canadiens de Montréal Lane Hudson. On suppose que
+\[
+T \sim \mathcal{N}(23,\, 9).
+\]
+Quelle est la probabilité que, lors d’un match donné, son temps de jeu dépasse 25 minutes ? Inscrivez votre réponse (arrondie à trois chiffres après la virgule) dans l'encadré ci-dessous.
+\newline
+\boite{3}{1}\newline
+\part[5] Soit $X$ et $Y$ des variables aléatoires indépendantes telles que
+\begin{align*}
+X &\sim\loiexponentielle{2},\\
+Y &\sim\loiuniforme{0}{4}.
+\end{align*}
+On pose $Z=2X+3Y$. Calculez $\var{Z}$. Inscrivez la valeur exacte dans l'encadré ci-dessous.\\
+\boite{3}{1}
+\end{parts}
+\newpage
+\question Vous lancez deux fois un dé équilibré à six faces, numérotées de 1 à 6.  
+On définit les variables aléatoires \( X \) et \( Y \) comme suit :
+\begin{align*}
+X &= \text{nombre de fois que le nombre 3 est obtenu parmi les deux lancers}, \\
+Y &= \text{nombre de fois qu’un nombre impair est obtenu parmi les deux lancers}.
+\end{align*}
+\begin{parts}
+\part[5] Présentez, sous forme d'un tableau, la fonction de masse conjointe des variables aléatoires $X$ et $Y$.\vfill
+\part[3] Est-ce que $X$ et $Y$ sont indépendantes? Justifiez votre réponse.	
+	\vspace{8cm}
+	\begin{center}
+	\footnotesize{Cette question se poursuit à la page suivante.}
+\end{center}
+	\newpage
+	\part[10] Calculez le coefficient de corrélation entre \( X \) et \( Y \).  
+Après l'avoir justifiée, inscrivez votre réponse dans l’encadré prévu à cet effet au bas de cette page.
+\vfill
+Réponse:\boite{3}{1}
+\end{parts}
+\newpage
+\question Soit $X$ et $Y$ des variables aléatoires indépendantes telles que
+\begin{align*}
+X &\sim\loiuniforme{0}{1},\\
+Y &\sim\loiuniforme{0}{2}.
+\end{align*}
+On pose $Z=\dfrac{X}{Y^2}$.
+\begin{parts}
+\part[10] Calculez $\P{Z\leq 1}$. Inscrivez votre réponse (on veut la valeur exacte) dans l'encadré au bas de cette page après l'avoir justifiée.
+\vfill
+Réponse:\boite{3}{1}\\
+\begin{center}
+	\footnotesize{Cette question se poursuit à la page suivante.}
+\end{center}
+\newpage
+\part[6] On définit la variable aléatoire $W$ en posant $$W=\eu^{X+Y}.$$
+Trouvez l'espérance de $W$. Assurez-vous de justifier chacune des étapes de votre raisonnement et inscrivez une réponse arrondie à trois chiffres après la virgule dans l'encadré au bas de cette page.
+\vfill
+Réponse:\boite{3}{1}
+\end{parts}
+\newpage
+    \question Ziggy lance une pièce de monnaie. S’il obtient face, la variable aléatoire $N$ prend la valeur $1$ ; s’il obtient pile, $N$ prend la valeur $2$.  
+Il choisit ensuite un nombre aléatoire $Z$ selon une loi $\loinormale{0}{1}$, puis il calcule $Z^N$.  
+
+\begin{parts}
+\part[10] Quelle est la probabilité que $Z^N > 1$ ? Inscrivez votre réponse finale arrondie à trois chiffres après la virgule dans l'encadré après l'avoir justifiée.
+\vfill
+Réponse: \boite{3}{1}
+\part[3] Quelle est l'espérance de $Z^N$? Inscrivez la valeur exacte dans l'encadré ci-dessous. Aucune justification requise.\\
+Réponse: \boite{3}{1}
+\end{parts}
+
+\end{questions}
+\end{document}

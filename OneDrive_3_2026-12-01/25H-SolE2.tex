@@ -1,0 +1,295 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{19 mars 2025 (8\,h\,30 à 10\,h\,20)}
+\def\Session{Hiver 2025}
+\def\NomEvaluation{Examen 2}
+\def\Ponderation{30}
+
+% Lorsque le cours n'est pas à section multiple, indiquez le nom de l'enseignante ou de l'enseignant.
+\def\Enseignante{}
+\def\Enseignant{Jérôme Soucy}       
+
+% Ne rien mettre entre les accolades s'il n'y a pas de coordonnateur (ou coordonnatrice) pour le cours.
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+\documentclass{Solutionnaire}
+
+% Si vous avez des commandes personnalisées, vous pouvez les mettre dans un fichier .sty et l'inclure à l'aide de la commande \usepackage.
+%\usepackage{commandesJS}
+
+\usepackage{amsfonts}
+\usepackage{commandesJS}
+\usepackage{diffcoeff}
+\usepackage{xfrac}
+\usepackage{interval}
+%\usepackage{physics}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+% Define gamma function
+\pgfmathdeclarefunction{gamma}{1}{%
+	\pgfmathparse{2.506628274631*sqrt(1/#1)+ 0.20888568*(1/#1)^(1.5)+ 0.00870357*(1/#1)^(2.5)- (174.2106599*(1/#1)^(3.5))/25920- (715.6423511*(1/#1)^(4.5))/1244160)*exp((-ln(1/#1)-1)*#1}%
+}
+\usepackage{booktabs}
+\begin{document}
+\couverture
+\begin{questions}
+\question
+\begin{parts}
+\part[5] Au restaurant \emph{Chez Denise}, le nombre de clients qui refusent ou oublient de payer leur facture lors d'une semaine donnée suit une distribution de Poisson dont l'espérance est de $2$. Quelle est la probabilité que lors d'une semaine donnée, tous les clients paient leur facture?
+\begin{sol}
+Soit $X$ le nombre de clients qui refusent ou oublient de payer leur facture lors d'une semaine donnée. Nous avons que $X\sim\loiPoisson{2}$. En effet, pour une distribution de Poisson, le paramètre de cette distribution est égal à son espérance. Ainsi,
+\[\P{X=0}=\frac{e^{-2}2^0}{0!}=e^{-2}.\]
+\end{sol}
+\part[5] Vous jouez à pile ou face jusqu'à ce que vous obteniez pile pour la troisième fois. On désigne par $X$ le nombre de lancers nécessaires pour que cet événement se réalise. Quelle est la distribution de $X$?
+\begin{sol}
+La variable $X$ correspond au nombre d'épreuves de Bernoulli (avec probabilité de succès égale à $\frac{1}{2}$) nécessaires pour obtenir un troisième succès. Nous avons vu que cela correspond à une distribution $\loibinomialenegative{3}{\frac{1}{2}}$.
+\end{sol}
+\part[5] Une variable aléatoire absolument continue $X$ possède la fonction de répartition ci-dessous:
+\[F_X(x)=\begin{cases}
+        0& \text{si $x\leq 0$},\\
+        \ln(1+x)& \text{si $0< x< a$},\\
+        1& \text{si $x\geq a$}.
+        \end{cases}\]
+        Trouvez la valeur exacte de $a$.
+\begin{sol}
+Puisque $X$ est absolument continue, il n'y a pas de sauts dans le graphique de la fonction de répartition. Ainsi, le graphique de $F$ ressemble à ceci:
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\clip (-1,2) rectangle (10, 6);
+    \begin{axis}[
+        axis x line=middle,
+        axis y line=middle,
+%        xlabel={$X$},
+%        ylabel={$F_X$},
+        samples=100,
+        domain=-1.2:3,
+        ymin=0, ymax=0.2,  % ymin = 0 pour démarrer l'axe en 0
+        xmin=-1.2, xmax=3,
+        xtick={-1,0,1.718},
+		xticklabels={$-1$,$0$,$a$},
+        axis equal,  % Garde la même échelle sur les axes
+        restrict y to domain=0:1.2,  % Empêche l'affichage sous 0
+        xticklabel style={/pgf/number format/use comma, /pgf/number format/.cd, fixed},
+        yticklabel style={/pgf/number format/use comma, /pgf/number format/.cd, fixed}
+    ]
+        % Partie constante à 0
+        \addplot[blue, thick] coordinates {(-1,0) (0,0)};
+        % Partie courbe 1 - sqrt(1-x^2)
+        \addplot[blue, thick, domain=0:1.718] {ln(1+x)};
+        % Partie constante à 1
+        \addplot[blue, thick] coordinates {(1.718,1) (2.5,1)};
+        \addplot[blue, thick, dashed] coordinates {(2.5,1) (3,1)};
+        \addplot[blue, thick, dashed] coordinates {(-1.5,0) (-1,0)};
+        
+        % Points discontinuités
+        \addplot[blue, only marks, mark=*, mark size=2] coordinates {(0,0)};
+        \addplot[blue, only marks, mark=*, mark size=2] coordinates {(1.718,1)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+On doit donc trouver $a$ tel quel $\ln(1+a)=1$. En prenant l'exponentielle de chacun des membres de l'équation, puis en isolant $a$, on trouve que $a=e-1$. On peut aussi trouver la valeur de $a$ en trouvant la fonction de densité de $X$ puis en observant qu'en l'intégrant sur $\R$ on doit obtenir $1$. Les calculs à faire seront alors essentiellement les mêmes.
+\end{sol}
+\part[5] Soit $\theta$ une variable aléatoire telle que $\theta\sim\loiuniforme{0}{\pi}$. Donnez la valeur exacte de $\Es{\sin\theta}$.
+\begin{sol}
+La fonction de densité de $\theta$ est donnée par
+\[f_{\theta}(t)=\begin{cases}
+        \frac{1}{\pi}& \text{si $0< t< \pi$},\\
+        0& \text{sinon}.
+        \end{cases}\]
+De manière générale, pour une v.a. $X$ absoluement continue de densité $f(x)$, nous avons que $\Es{g(X)}=\int_{\mathbb{R}}g(x)f(x)\dl{x}$. Ainsi, dans le cas présent, cela se traduit par
+\[\Es{\sin\theta}=\int_0^{\pi}\sin(t)\frac{1}{\pi}\dl{t}=\frac{1}{\pi}\left[-\cos t\right]_{t=0}^{\pi}=\frac{2}{\pi}.\]
+\end{sol}
+\part[5] Une trousse à crayons contient 5 stylos à bille et 3 surligneurs (et rien d'autre). Vous pigez (sans remise) deux items de cette trousse. Quelle est la probabilité que vous ayez pigé un stylo à bille et un surligneur?
+\begin{sol}
+Désignons par $X$ le nombre de stylos à bille pigés parmi les deux items. La v.a. $X$ est telle que $X\sim\loihypergeometrique{2}{5}{3}$. Ainsi,
+\[\P{X=1}=\frac{\binom{5}{1}\binom{3}{1}}{\binom{8}{2}}=\frac{15}{28}.\]
+On peut aussi interpréter le problème de la manière suivante : on calcule la probabilité de piger d'abord un stylo à bille suivi d'un surligneur et on y ajoute la probabilité de piger d'abord un surligneur, suivi d'un stylo à bille. La probabilité cherchée est donc:
+\[\frac{5}{8}\cdot\frac{3}{7}+\frac{3}{8}\cdot\frac{5}{7}=\frac{15}{28}.\]
+\end{sol}
+
+\part[5] Deux joueurs de même calibre s'affrontent en finale du championnat du monde de snooker. Celui qui l'emportera sera le premier à avoir accumulé 10 victoires. Quelle est la probabilité que 19 parties soient nécessaires pour déterminer un gagnant?
+\begin{sol}
+Ou bien le joueur A gagne en 19 parties ou bien le joueur B l'emporte en 19 parties. Comme les joueurs sont de même calibre, ces deux probabilités sont égales. Dans les deux cas, elles correspondent à la probabilité qu'une binomiale négative de paramètres $(10,\frac{1}{2})$ prenne la valeur 19. La probabilité cherchée est donc
+\[2\cdot\binom{18}{9}\left(\frac{1}{2}\right)^{10}\left(\frac{1}{2}\right)^{9}=\frac{2\cdot 18!}{9!9!2^{19}}\approx 0{,}185.\]
+\end{sol}
+\end{parts}
+\newpage
+\question[12] Soit $X$ une v.a. dont la fonction de répartition est représentée ci-dessous. Trouvez la variance de $X$.
+
+\begin{tikzpicture}[scale=2]
+    % Axes
+    \draw[->,thick,color=black] (-1,0.) -- (5.5,0) node[right] {$x$};
+    \draw[->,thick,color=black] (0.,0) -- (0.,1.5) node[above] {$F_X(x)$};
+    
+    % Courbes
+    \draw[scale=1,domain=-0.5:0,smooth,variable=\x,blue, very thick]  plot ({\x},{0});
+    \draw[scale=1,domain=0:1,smooth,variable=\x,blue,thick]  plot ({\x},{0.1});
+    \draw[scale=1,domain=1:3,smooth,variable=\x,blue,thick]  plot ({\x},{0.3});
+    \draw[scale=1,domain=3:4,smooth,variable=\x,blue,thick]  plot ({\x},{0.8});
+    \draw[scale=1,domain=4:5,smooth,variable=\x,blue,thick]  plot ({\x},{1});
+    \draw[scale=1,domain=5:5.5,smooth,variable=\x,blue,thick,dashed]  plot ({\x},{1});
+     \draw[scale=1,domain=-1:-0.5,smooth,variable=\x,blue, very thick,dashed]  plot ({\x},{0});
+    
+    % Marques sur l'axe des x
+    \foreach \x in {0,1,3,4,5} {
+        \draw[black] (\x,-0.05)--(\x,0.05);
+    }
+    
+    % Labels sur l'axe des x
+    \draw[black] (0,-0.1) node[below] {$0$};
+    \draw[black] (1,-0.1) node[below] {$1$};
+    \draw[black] (3,-0.1) node[below] {$3$};
+    \draw[black] (4,-0.1) node[below] {$4$};
+    \draw[black] (5,-0.1) node[below] {$5$};
+    
+    % Marques et labels sur l'axe des y
+    \draw [black](-0.05,1)--(0.05,1);
+    \draw [black](-0.05,0.1)--(0.05,0.1);
+    \draw [black](-0.05,0.3)--(0.05,0.3);
+    \draw [black](-0.05,0.8)--(0.05,0.8);
+    
+    \draw[black] (-0.1,0.1) node[left] {$0{,}1$};
+    \draw[black] (-0.1,0.3) node[left] {$0{,}3$};
+    \draw[black] (-0.1,0.8) node[left] {$0{,}8$};
+    \draw[black] (-0.1,1) node[left] {$1$};
+    
+    % Points ouverts et fermés
+    \draw[blue,fill=blue](0,0.1) circle(1pt);
+    \draw[blue,fill=blue](1,0.1) circle(1pt);
+    \draw[blue,fill=blue](3,0.3) circle(1pt);
+    \draw[blue,fill=blue](4,0.8) circle(1pt);
+    %\draw[blue,fill=blue](5,1) circle(1pt);
+    
+    \draw[blue,fill=white](0,0) circle(1pt);
+    \draw[blue,fill=white](1,0.1) circle(1pt);
+    \draw[blue,fill=blue](1,0.3) circle(1pt);
+    \draw[blue,fill=white](3,0.3) circle(1pt);
+    \draw[blue,fill=blue](3,0.8) circle(1pt);
+    \draw[blue,fill=white](4,0.8) circle(1pt);
+    \draw[blue,fill=blue](4,1) circle(1pt);
+\end{tikzpicture}
+\begin{sol}
+En mesurant les sauts, nous pouvons déduire la fonction de masse à partir de la fonction de répartition. Ainsi, la fonction de masse de $X$ est donnée par
+\[\P{X=k}=p_X(k)=\begin{cases}
+        0{,}1& \text{si $k=0$},\\
+        0{,}2& \text{si $k=1$ ou $k=4$},\\
+        0{,}5& \text{si $k=3$}.\\
+        0& \text{sinon}.
+        \end{cases}\]
+On calcule ensuite l'espérance de $X$:
+\[\Es{X}=\sum_{\mathbb{R}}k\cdot p_X(k)=0\cdot 0{,}1+1\cdot 0{,}2+3\cdot 0{,}5+4\cdot 0{,}2= 2{,}5.\]
+Il nous faut aussi calculer $\Es{X^2}$. Posons $Y=X^2$. La fonction de masse de $Y$ est :
+\[\P{Y=k}=p_Y(k)=\begin{cases}
+        0{,}1& \text{si $k=0$},\\
+        0{,}2& \text{si $k=1$ ou $k=16$},\\
+        0{,}5& \text{si $k=9$}.\\
+        0& \text{sinon}.
+        \end{cases}\]
+        On calcule ensuite l'espérance de $Y$:
+\[\Es{Y}=\sum_{\mathbb{R}}k\cdot p_Y(k)=0\cdot 0{,}1+1\cdot 0{,}2+9\cdot 0{,}5+16\cdot 0{,}2= 7{,9}.\]
+Finalement, on utilise la formule de la variance:
+\[\Var{X}=\Es{X^2}-\Es{X}^2=\Es{Y}-\Es{X}^2=7{,}9-2{,}5^2=1{,}65.\]
+\end{sol}
+\question
+\begin{minipage}[c]{0.6\textwidth}
+Ci-contre est représentée $F(x)$, la fonction de répartition d'une variable aléatoire $X$. Notons que le graphe de $F(x)$ au-dessus de l'intervalle $\intff{0}{1}$ est celui d'un quart de cercle de rayon $1$. Rappel : l'équation d'un cercle de rayon $r$ et de centre $(h,k)$ est donnée par $(x-h)^2+(y-k)^2=r^2$.
+\end{minipage}
+\begin{minipage}[c]{0.35\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\clip (-1,2) rectangle (10, 6);
+    \begin{axis}[
+        axis x line=middle,
+        axis y line=middle,
+%        xlabel={$X$},
+%        ylabel={$F_X$},
+        samples=100,
+        domain=-1.2:2.2,
+        ymin=0, ymax=0.2,  % ymin = 0 pour démarrer l'axe en 0
+        xmin=-1.2, xmax=2.2,
+        xtick={-1,0,1,2},
+        ytick={0,1},
+        axis equal,  % Garde la même échelle sur les axes
+        restrict y to domain=0:1.2,  % Empêche l'affichage sous 0
+        xticklabel style={/pgf/number format/use comma, /pgf/number format/.cd, fixed},
+        yticklabel style={/pgf/number format/use comma, /pgf/number format/.cd, fixed}
+    ]
+        % Partie constante à 0
+        \addplot[blue, thick] coordinates {(-1,0) (0,0)};
+        % Partie courbe 1 - sqrt(1-x^2)
+        \addplot[blue, thick, domain=0:1] {1 - sqrt(1 - x^2)};
+        % Partie constante à 1
+        \addplot[blue, thick] coordinates {(1,1) (2,1)};
+        \addplot[blue, thick, dashed] coordinates {(2,1) (2.5,1)};
+        \addplot[blue, thick, dashed] coordinates {(-1.5,0) (-1,0)};
+        
+        % Points discontinuités
+        \addplot[blue, only marks, mark=*, mark size=2] coordinates {(0,0)};
+        \addplot[blue, only marks, mark=*, mark size=2] coordinates {(1,1)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\begin{parts}
+    \part[7] Calculez $\P{\dfrac{\sqrt{5}}{3}<X\leq 2}$.
+    \begin{sol}
+    L'équation du cercle de rayon $1$ centrée en $(0,1)$ est $x^2+(y-1)^2=1$. En isolant $y$, on trouve que $y=1\pm \sqrt{1-x^2}$. Comme la fonction de répartition prend des valeurs inférieures à $1$, on en déduit qu'au-dessus de l'intervalle $\intff{0}{1}$, la fonction de répartition est donnée par $F(x)=1- \sqrt{1-x^2}$. Ainsi,
+    \[F(x)=\begin{cases}
+        0& \text{si $x<0$},\\
+        1- \sqrt{1-x^2}& \text{si $0\leq x\leq 1$},\\
+        1& \text{si $x>1$}.
+        \end{cases}\]
+On en déduit que
+\[\P{\dfrac{\sqrt{5}}{3}<X\leq 2}=F(2)-F\left(\frac{\sqrt{5}}{3}\right)=1-\left(1-\sqrt{1-\left(\frac{\sqrt{5}}{3}\right)^2}\right)=\frac{2}{3}.\]
+    \end{sol}
+    \part[5] Parmi les intégrales définies ci-dessous, laquelle correspond à l'espérance de $X$?\\
+    \begin{oneparcheckboxes}
+    \choice $\displaystyle \int_0^1\dfrac{\dl{x}}{\sqrt{1-x^2}}$
+    \choice $\displaystyle\int_0^1\dfrac{x\dl{x}}{\sqrt{1-x^2}}$
+    \choice $\displaystyle\int_0^1\dfrac{x^2\dl{x}}{\sqrt{1-x^2}}$
+    \choice $\displaystyle\int_0^1\left(1-\sqrt{1-x^2}\right)\dl{x}$\\
+    \choice $\displaystyle\int_0^1x\left(1-\sqrt{1-x^2}\right)\dl{x}$
+    \choice $\displaystyle\int_0^1x\left(1+\sqrt{1-x^2}\right)\dl{x}$
+    \choice Aucun des choix proposées
+    \end{oneparcheckboxes}
+    \begin{sol}
+    En dérivant la fonction de répartition obtenue en (a), nous obtenons que la fonction de densité de $X$ est donnée par
+    \[f(x)=\begin{cases}
+        \dfrac{x}{\sqrt{1-x^2}}& \text{si $0< x< 1$},\\
+        0& \text{sinon}.
+        \end{cases}\]
+        En utilisant la définition de l'espérance, nous avons que
+        \[\Es{X}=\int_{\mathbb{R}}x\cdot f(x)\dl{x}=\int_0^1\frac{x^2\dl{x}}{\sqrt{1-x^2}}.\]
+        L'intégrale définie n'était pas à faire, mais en effectuant une substition trigonométrique (par exemple $x=\cos\theta$), on trouve qu'elle correspond à $\frac{\pi}{4}$.
+    \end{sol}
+    \end{parts}
+    \newpage
+    \question[12] Audrey possède deux chaussettes chauffantes, chacune équipée d'un élément chauffant dont la durée maximale de fonctionnement suit une distribution exponentielle dont l'espérance est de 2 heures.
+
+Avant d'aller skier, Audrey enfile ses deux chaussettes chauffantes. Quelle est la probabilité que la durée maximale de fonctionnement de la chaussette qui fonctionne le moins longtemps soit d'au moins 2 heures?
+\begin{sol}
+Considérons les deux événements suivants:
+\begin{align*}
+C_1&=\text{La chaussette du pied gauche fonctionne au moins 2 heures;}\\
+C_2&=\text{La chaussette du pied droit fonctionne au moins 2 heures.}
+\end{align*}
+
+On veut calculer $\P{C_1\cap C_2}=\P{C_1}\P{C_2}$. Comme la distribution de la durée maximale de fonctionnement des chaussettes est la même, $\P{C_1}=\P{C_2}$. Ainsi, il nous faut calculer $\P{C_1}^2$.
+
+Désignons par $X$ la variable aléatoire correspondant à la durée maximale de fonctionnement de la chaussette du pied gauche. Comme c'est une exponentielle d'espérance 2, et que le paramètre $\lambda$ d'une exponentielle est l'inverse de son espérance, on en déduit que $\lambda=\frac{1}{2}$. Désignons par $F_X$ la fonction de répartition de $X$. Nous avons que $F_X(x)=1-e^{-\lambda x}$. Si on ne s'en souvient pas, on peut retrouver la fonction de répartition en intégrant la fonction de densité qui est précisée dans l'aide-mémoire. Ainsi,
+\[\P{X\geq 2}=1-\P{X<2}=1-F_X(2)=1-(1-e^{-\frac{1}{2}\cdot 2})=e^{-1}.\]
+
+Remarquons que l'événement \( C_1 \) se réalise si et seulement si \( X \geq 2 \). Par conséquent,  
+
+\[
+\P{C_1}^2 = \left(\P{X \geq 2}\right)^2 = \left(e^{-1}\right)^2 = e^{-2} \approx 0{,}135.
+\]
+
+La morale de ce problème est que, bien que des chaussettes soient censées fonctionner en moyenne pendant deux heures, il y a une forte probabilité que vous finissiez votre séance de ski avec au moins un pied gelé. Je vous invite à méditer sur l'asymétrie de la distribution exponentielle la prochaine fois que vous serez dans le télésiège.
+
+\end{sol}
+\end{questions}
+\end{document}

@@ -1,0 +1,314 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{28 avril 2025 (8\,h\,30 à 10\,h\,20)}
+\def\Session{Hiver 2025}
+\def\NomEvaluation{Examen 3}
+\def\Ponderation{30}
+
+% Lorsque le cours n'est pas à section multiple, indiquez le nom de l'enseignante ou de l'enseignant.
+\def\Enseignante{}
+\def\Enseignant{Jérôme Soucy}       
+
+% Ne rien mettre entre les accolades s'il n'y a pas de coordonnateur (ou coordonnatrice) pour le cours.
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+\documentclass{Solutionnaire}
+
+% Si vous avez des commandes personnalisées, vous pouvez les mettre dans un fichier .sty et l'inclure à l'aide de la commande \usepackage.
+%\usepackage{commandesJS}
+
+\usepackage{amsfonts}
+\usepackage{commandesJS}
+\usepackage{diffcoeff}
+\usepackage{xfrac}
+\usepackage{interval}
+\usepackage{booktabs}
+%\usepackage{physics}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\couverture
+\begin{questions}
+\question
+\begin{parts}
+\part[5] Pour chaque entier \( i \in \{1, 2, \ldots, 10\} \), on suppose que \( X_i \sim \loiPoisson{i} \) et que les variables aléatoires \( X_1, X_2, \ldots, X_{10} \) sont indépendantes.
+
+On définit la variable aléatoire $S$ par la somme suivante :
+\[
+S = \sum_{i=1}^{10} X_i.
+\]
+
+Soit \( M_S(t) \) la fonction génératrice des moments de la variable aléatoire \( S \). Déterminez la valeur exacte de \( M_S'(0) \).
+\begin{sol}
+La dérivée de la fonction génératrice d'une variable aléatoire, évaluée en 0, donne l'espérance de cette variable. Il s'agit donc ici de calculer l'espérance de \( S \), qui est simplement la somme des espérances des \( X_i \). Or, l'espérance d'une variable aléatoire suivant une loi de Poisson est égale à son paramètre. Il suffit donc d’additionner les paramètres. La réponse est donc la somme des entiers de 1 à 10, soit \( 55 \).
+\end{sol}
+\part[5] Supposons que $X$ et $Y$ sont des variables aléatoires indépendantes telles que
+\begin{align*}
+X &\sim \loigamma{2}{3},\\
+Y &\sim \loigamma{4}{3}.
+\end{align*}
+Posons $Z=X+Y$. Quelle est la loi de $Z$?
+\begin{sol}
+En classe, nous avons vu le résultat suivant:\\
+Supposons que $X_1,X_2,\ldots,X_n$ sont des variables aléatoires indépendantes telles que $$X_k\sim \loigamma{\alpha_k}{\lambda}~\forall k\in\{1,2,\ldots, n\}.$$ Posons $\xi=\sum_{k=1}^n\alpha_k$ et $S=\sum_{k=1}^nX_k$. Alors
+		$$S\sim \loigamma{\xi}{\lambda}.$$
+On en déduit que $Z\sim\loigamma{6}{3}$. Si on ne se souvenait pas de ce résultat, on pouvait déduire que puisque $X$ et $Y$ sont indépendantes, la fgm de $Z$ sera le produit des fgm de $X$ et $Y$. On trouve alors que la fgm de $Z$ est bien celle d'une $\loigamma{6}{3}$.
+\end{sol}
+\newpage
+\part[5] Soit \( T \) la variable aléatoire représentant le temps de jeu (en minutes) pour une partie donnée du défenseur des Canadiens de Montréal Lane Hudson. On suppose que
+\[
+T \sim \mathcal{N}(23,\, 9).
+\]
+Quelle est la probabilité que, lors d’un match donné, son temps de jeu dépasse 25 minutes ?
+\begin{sol}
+La v.a. $T$ est telle que $\mu_T=23$ et $\sigma_X=3$. Ainsi, si $Z\sim\loinormale{0}{1}$,
+\[\P{T>25}=\P{Z>\frac{25-\mu_T}{\sigma_T}}=1-\P{Z\leq\frac{2}{3}}=1-\Phi\left(\frac{2}{3}\right)\approx\num{0,2514}.\]
+\end{sol}
+\part[5] Soit $X$ et $Y$ des variables aléatoires indépendantes telles que
+\begin{align*}
+X &\sim\loiexponentielle{2},\\
+Y &\sim\loiuniforme{0}{4}.
+\end{align*}
+On pose $Z=2X+3Y$. Calculez $\var{Z}$.
+\begin{sol}
+Nous avons que
+\begin{align*}
+	\var{2X+3Y}&=\var{2X}+\var{3Y}&\qquad\text{(car $X$ et $Y$ sont indépendantes)}\\
+	&=2^2\var{X}+3^2\var{Y}&\qquad\text{(propriété de la variance)}\\
+	&=4\cdot\frac{1}{2^2}+9\cdot \frac{4^2}{12}&\qquad\text{(résultats sur les lois uniforme et exponentielle)}\\
+	&=13.
+\end{align*}
+\end{sol}
+\end{parts}
+\newpage
+\question[12] Vous lancez deux fois un dé équilibré à six faces, numérotées de 1 à 6.  
+On définit les variables aléatoires \( X \) et \( Y \) comme suit :
+\begin{align*}
+X &= \text{nombre de fois que le nombre 3 est obtenu parmi les deux lancers}, \\
+Y &= \text{nombre de fois qu’un nombre impair est obtenu parmi les deux lancers}.
+\end{align*}
+\begin{parts}
+\part[5] Présentez, sous forme d'un tableau, la fonction de masse conjointe des variables aléatoires $X$ et $Y$.\begin{sol}
+D'abord, on constate que comme le nombre de résultats impairs est forcément au moins égal au nombre d'apparition de la face 3, on conclut que $\P{\{X=i\}\cap\{Y=j\}}=0$ si $j<i$. Pour les autres situations, nous obtenons les probabilités ci-dessous.
+\begin{align*}
+\P{\{X=0\} \cap \{Y=0\}} &= \left(\sfrac{3}{6}\right)^2 = \sfrac{1}{4} \\
+\P{\{X=0\} \cap \{Y=1\}} &= \binom{2}{1} \left(\sfrac{2}{6}\right)^1 \left(\sfrac{3}{6}\right)^1 = \sfrac{1}{3} \\
+\P{\{X=0\} \cap \{Y=2\}} &= \left(\sfrac{2}{6}\right)^2 = \sfrac{1}{9} \\
+\P{\{X=1\} \cap \{Y=1\}} &= \binom{2}{1} \left(\sfrac{1}{6}\right)^1 \left(\sfrac{3}{6}\right)^1 = \sfrac{1}{6} \\
+\P{\{X=1\} \cap \{Y=2\}} &= \binom{2}{1} \left(\sfrac{1}{6}\right)^1 \left(\sfrac{2}{6}\right)^1 = \sfrac{1}{9} \\
+\P{\{X=2\} \cap \{Y=2\}} &= \left(\sfrac{1}{6}\right)^2 = \sfrac{1}{36}
+\end{align*}
+Pour mieux comprendre la démarche, considérons le cas de $\P{\{X=1\} \cap \{Y=2\}}$. 
+
+Cet événement correspond à la situation où, parmi deux lancers, un seul donne la face 3 (c'est-à-dire $X=1$), et il y a en tout deux faces impaires (soit $Y=2$). Autrement dit, une face est un 3, et l’autre est une face impaire différente de 3 (soit 1 ou 5). Il y a deux étapes à considérer :
+\begin{itemize}
+  \item Choisir l'une des deux positions pour y placer le 3 : cela peut se faire de $\binom{2}{1} = 2$ façons.
+  \item Calculer la probabilité d’obtenir cette configuration : la probabilité d'obtenir un 3 est $\sfrac{1}{6}$ alors que la probabilité d'obtenir une face impaire qui n’est pas 3 est $\sfrac{2}{6}$.
+\end{itemize}
+
+Ainsi, la probabilité cherchée est :
+\[
+\P{\{X=1\} \cap \{Y=2\}} = \binom{2}{1} \cdot \sfrac{1}{6} \cdot \sfrac{2}{6} = \sfrac{1}{9}.
+\]
+On procède de façon similaire pour les autres scénarios. On obtient ainsi le tableau ci-dessous.
+\begin{center}
+\begin{tabular}{c ccc}
+\toprule
+$X \backslash Y$ & 0 & 1 & 2 \\
+\midrule
+0 & $\sfrac{1}{4}$ & $\sfrac{1}{3}$ & $\sfrac{1}{9}$ \\
+1 & 0 & $\sfrac{1}{6}$ & $\sfrac{1}{9}$ \\
+2 & 0 & 0 & $\sfrac{1}{36}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{sol}
+
+\part[3] Est-ce que $X$ et $Y$ sont indépendantes?
+\begin{sol}
+	Non, car si ces variables aléatoires étaient indépendantes, la fonction de masse conjointe de $X$ et $Y$ serait le produit des fonctions de masse marginales. Ici, $\P{\{X=0\}\cap\{Y=0\}}=\sfrac{1}{4}$ alors que $$\P{X=0}\cdot\P{Y=0}=\left(\sfrac{5}{6}\right)^3\left(\sfrac{3}{6}\right)^3=\sfrac{125}{1728}\neq\sfrac{1}{4}.$$
+\end{sol}	
+	\newpage
+	\part[10] Calculez le coefficient de corrélation entre \( X \) et \( Y \).
+	\begin{sol}
+		D'abord, on remarque que $X\sim\loibinomiale{2}{\sfrac{1}{6}}$ et que $Y\sim\loibinomiale{2}{\sfrac{1}{2}}$. Comme nous connaissons l'espérance et la variance de telles variables aléatoires, le calcul du coefficient de corrélation pourra s'effectuer plus rapidement. Rappelons que celui-ci correspond à
+		\[\rho=\frac{\Cov{X,Y}}{\sigma_X\sigma_Y},\]
+		où $\Cov{X,Y}=\Es{XY}-\mu_X\mu_Y.$
+		En consultant l'aide-mémoire, on déduit que
+		\begin{align*}
+			\mu_X&=2\left(\sfrac{1}{6}\right)=\sfrac{1}{3}\\
+			\sigma_X&=\sqrt{2\left(\sfrac{1}{6}\right)\left(\sfrac{5}{6}\right)}=\sfrac{\sqrt{10}}{6}\\
+			\mu_Y&=2\left(\sfrac{1}{2}\right)=1\\
+			\sigma_Y&=\sqrt{2\left(\sfrac{1}{2}\right)\left(\sfrac{1}{2}\right)}=\sfrac{\sqrt{2}}{2}.
+		\end{align*}
+		Nous avons que
+		\begin{align*}
+			\Es{XY}&=\sum_{(x,y)\in\R^2}xy\cdot\P{\{X=x\}\cap\{Y=y\}}\\
+			&=1\cdot1\cdot(\sfrac{1}{6})+1\cdot2\cdot(\sfrac{1}{9})+2\cdot2\cdot(\sfrac{1}{36})\\
+			&=\sfrac{1}{2}.
+		\end{align*}
+		Ainsi,
+		\[\rho=\frac{\sfrac{1}{2}-\left(\sfrac{1}{3}\right)\left(1\right)}{\left(\sfrac{\sqrt{10}}{6}\right)\left(\sfrac{\sqrt{2}}{2}\right)}=\sfrac{\sqrt{5}}{5}\approx\num{0,447}.\]
+	\end{sol}
+\end{parts}
+\newpage
+\question Soit $X$ et $Y$ des variables aléatoires indépendantes telles que
+\begin{align*}
+X &\sim\loiuniforme{0}{1},\\
+Y &\sim\loiuniforme{0}{2}.
+\end{align*}
+On pose $Z=\dfrac{X}{Y^2}$.
+\begin{parts}
+\part[10] Calculez $\P{Z\leq 1}$.
+\begin{sol}
+	Puisque $Y^2>0$, $\P{Z\leq 1}= \P{X\leq Y^2}$. Il nous faut donc intégrer la densité conjointe de $X$ et $Y$ sur la région en vert:
+	\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      axis lines=middle,
+      xmin=0, xmax=1.6,
+      ymin=0, ymax=2.6,
+      xtick={0,0.5,1,1.5},
+      ytick={0,0.5,1,1.5,2,2.5},
+      xlabel={$x$},
+      ylabel={$y$},
+      tick label style={font=\small},
+      label style={font=\small},
+      axis on top,
+      clip=false,
+      axis equal image
+    ]
+	% Ajouter un label à droite du point (1,2)
+    \node[blue] at (rel axis cs:1.05,0.5) {$x = y^2 \text{~ou~} y=\sqrt{x}$};
+    % Rectangle bleu pâle
+    \addplot [
+      draw=none,
+      fill=blue!15
+    ] coordinates {
+      (0,0) (1,0) (1,2) (0,2) (0,0)
+    };
+
+    % Zone foncée sous la courbe x = y^2
+    \addplot [
+      domain=0:1,
+      samples=100,
+      draw=none,
+      fill=green!50,
+      parametric,
+    ]
+    ({x^2}, x)
+    -- (1,1)
+    -- (1,2)
+    -- (0,2)
+    -- (0,0)
+    -- cycle;
+
+    % Courbe x = y^2
+    \addplot [
+      domain=0:1,
+      samples=200,
+      thick,
+      blue,
+      parametric,
+    ]
+    ({x}, sqrt(x));
+	% Courbe x = y^2 dashed
+    \addplot [
+      domain=1:1.5,
+      samples=200,
+      thick,
+      dashed,
+      blue,
+      parametric,
+    ]
+    ({x}, sqrt(x));
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+La densité conjointe correspond au produit des densités marginales, car $X$ et $Y$ sont indépendantes. Ainsi,
+	$$f_{X,Y}(x,y)=\begin{cases}
+\frac{1}{2}&\text{si $(x,y)\in\intoo{0}{1}\times\intoo{0}{2}$},\\
+0&\text{sinon}.	
+\end{cases}$$
+Ainsi,
+\begin{align*}
+\P{X\leq Y^2}&=\P{\sqrt{X}\leq Y}\\
+	&=\int_{0}^1\int_{\sqrt{x}}^2\frac{1}{2}\dl{y}\dl{x}\\
+	&=\frac{1}{2}\int_0^1\left(2-\sqrt{x}\right)\dl{x}\\
+	&=\frac{1}{2}\left[2x-\frac{2}{3}x\sqrt{x}\right]_{x=0}^1\\
+	&=\sfrac{2}{3}.
+\end{align*}
+On peut aussi procéder en utilisant la propriété de complémentarité des probabilités:
+\begin{align*}
+	\P{X\leq Y^2}&=1-\P{X> Y^2}\\\
+	&=1-\P{Y<\sqrt{X}}\\
+	&=1-\int_{0}^1\int_{0}^{\sqrt{x}}\frac{1}{2}\dl{y}\dl{x}\\
+	&=1-\frac{1}{2}\int_0^1\sqrt{x}\dl{x}\\
+	&=1-\frac{1}{2}\left[\frac{2}{3}x\sqrt{x}\right]_{x=0}^1\\
+	&=\sfrac{2}{3}.
+\end{align*}
+\end{sol}
+\part[6] On définit la variable aléatoire $W$ en posant $$W=\eu^{X+Y}.$$
+Trouvez l'espérance de $W$.
+\begin{sol}
+	\noindent\textbf{Première solution}\\
+	Nous avons que
+	\begin{align*}
+		\Es{\eu^{X+Y}}&=\Es{\eu^X\eu^Y}&\qquad\text{(propriété de l'exponentielle)}\\
+		&=\Es{\eu^X}\Es{\eu^Y}&\qquad\text{(car $X$ et $Y$ sont indépendantes)}\\
+		&=\Es{\eu^{1\cdot X}}\Es{\eu^{1\cdot Y}}&\\
+		&=M_X(1)M_Y(1)&\qquad\text{(par définition de la fgm)}\\
+		&=(\eu-1)\frac{\left(\eu^2-1\right)}{2}&\qquad\text{(en utilisant l'aide-mémoire)}\\
+		&=\sfrac{1}{2}(\eu-1)^2(\eu+1)&\\
+		&\approx\num{5,49}.&
+	\end{align*}
+	\noindent\textbf{Deuxième solution}\\
+	\begin{align*}
+		\Es{\eu^{X+Y}}&=\Es{\eu^X\eu^Y}&\qquad\text{(propriété de l'exponentielle)}\\
+		&=\Es{\eu^X}\Es{\eu^Y}&\qquad\text{(car $X$ et $Y$ sont indépendantes)}\\
+		&=\left(\int_{\R}\eu^xf_X(x)\dl{x}\right)\left(\int_{\R}\eu^yf_Y(x)\dl{y}\right)&\\
+		&=\left(\int_0^1\eu^x\dl{x}\right)\left(\frac{1}{2}\int_0^2\eu^y\dl{y}\right)&\\
+		&=\sfrac{1}{2}(\eu-1)\left(\eu^2-1\right)&\\
+		&=\sfrac{1}{2}(\eu-1)^2(\eu+1)&\\
+		&\approx\num{5,49}.&
+	\end{align*}
+\end{sol}
+\end{parts}
+    \newpage
+    \question[12] Ziggy lance une pièce de monnaie. S’il obtient face, la variable aléatoire $N$ prend la valeur $1$ ; s’il obtient pile, $N$ prend la valeur $2$.  
+Il choisit ensuite un nombre aléatoire $Z$ selon une loi $\loinormale{0}{1}$, puis il calcule $Z^N$.  
+\begin{parts}
+	\part Quelle est la probabilité que $Z^N > 1$ ?
+\begin{sol}
+	Nous avons que
+	\begin{align*}
+		\P{Z^N > 1}&=\P{Z^N > 1|N=1}\P{N=1}+\P{Z^N > 1|N=2}\P{N=2}\\
+		&=\P{Z > 1}\frac{1}{2}+\P{Z^2 > 1}\frac{1}{2}\\
+		&=\frac{1}{2}\left(1-\P{Z\leq 1}+1-\P{Z^2\leq 1}\right)\\
+		&=\frac{1}{2}\left(1-\Phi(1)+1-\P{-1\leq Z\leq 1}\right)\\
+		&=\frac{1}{2}\left(1-\Phi(1)+1-\left(\Phi(1)-\Phi(-1)\right)\right)\\
+		&=\frac{1}{2}\left(1-\Phi(1)+1-\Phi(1)+\Phi(-1)\right)\\
+		&=\frac{1}{2}\left(1-\Phi(1)+1-\Phi(1)+1-\Phi(1)\right)\\
+		&=\frac{3}{2}\left(1-\Phi(1)\right)\\
+		&\approx\frac{3}{2}\left(1-\num{0,8413}\right)\\
+		&\approx\num{0,238}.
+	\end{align*}
+\end{sol}
+
+	\part Quelle est l'espérance de $Z^N$?
+	\begin{sol}
+		L'idée est de faire un calcul d'espérance par conditionnement selon la valeur prise par $N$. Nous avons que
+		\begin{align*}
+		\Es{Z^N}&=\Es{Z^N|N=1}\P{N=1}+\Es{Z^N|N=2}\P{N=2}\\
+		&=\Es{Z}\cdot\frac{1}{2}+\Es{Z^2}\cdot\frac{1}{2}\\
+		&=\frac{1}{2}\Es{Z^2}.
+	\end{align*}
+		On sait que la variance d'une v.a. de loi $\loinormale{0}{1}$ est 1. Donc $\Es{Z^2}-\Es{Z}^2=1$. Or, on sait que $\Es{Z}=0$. On en déduit que $\Es{Z^2}=1$. Ainsi, l'espérance de $Z^N$ est $\sfrac{1}{2}$.
+	\end{sol}
+\end{parts}
+
+\end{questions}
+\end{document}

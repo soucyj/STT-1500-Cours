@@ -1,0 +1,224 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{26 mars 2025 de 12\,h\,30 à 14\,h\,20}
+\def\Session{Hiver 2025}
+\def\NomEvaluation{Examen 2 --- Reprise}
+\def\Ponderation{30}
+
+% Pour faire apparaître les informations d'identification d'un étudiant lors d'une reprise (préférable pour les reprises de la FSG).
+\def\NomEtudiant{}
+\def\MatriculeEtudiant{}
+\def\InitialesEtudiant{}
+
+% Lorsque le cours n'est pas à section multiple, indiquez le nom de l'enseignante ou de l'enseignant.
+\def\Enseignante{}
+\def\Enseignant{Jérôme Soucy}       
+
+% Ne rien mettre entre les accolades s'il n'y a pas de coordonnateur (ou coordonnatrice) pour le cours.
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+% Ne rien mettre entre les accolades s'il s'agit d'un cours à section unique. Mettre le nom de chacun des enseignants et enseignantes entre les accolades. Une case à cocher sera générée pour chacune des sections (dès qu'il y en a au moins 2).
+\def\SectionA{}
+\def\SectionB{}
+\def\SectionC{}
+\def\SectionD{}
+\def\SectionE{}
+\def\SectionF{}
+\def\SectionG{}
+
+\def\Directives{
+	\begin{enumerate}
+            \ifdefempty{\SectionA}{}{\item Cochez la case qui correspond à votre section.}
+            \item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur \numpages~pages, incluant la page couverture. Cette évaluation sera notée sur \numpoints~points et vaut pour \Ponderation\,\% de votre note de session.
+            \item Inscrivez votre prénom suivi de votre nom, dans l'encadré prévu à cet effet. Inscrivez aussi vos initiales au bas de chacune des pages 2 à~\numpages.
+            \item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+            \item Ne surlignez pas vos réponses ou d'autres éléments pertinents de votre démarche.
+            \item \textbf{Si vous manquez d'espace pour rédiger la réponse d'une question, vous devez utiliser le verso de la feuille où se trouve la question concernée. Le cas échéant, assurez-vous d'indiquer au recto que la suite de la réponse se trouve au verso. Dans le cas contraire, nous ne corrigerons pas le verso}.
+            \item Aucune page de cet examen ne doit être dégrafée. \textbf{N'insérez aucune feuille dans l'examen.}
+            \item {\bf Sauf indication contraire, vous devez justifier chacune des étapes du raisonnement qui mène à la réponse que vous avez obtenue}.
+            %\item Vous avez droit à un aide-mémoire \textbf{manuscrit} d'une feuille de format lettre (8"1/2 par 11") recto-verso. Les documents imprimés (par exemple ceux produits à l'aide d'une tablette) ne sont pas autorisés.
+            \item Un aide-mémoire vous sera distribué avec l'examen.
+            \item Une calculatrice autorisée par la Faculté des sciences et génie est permise. Elle doit figurer parmi les modèles suivants : HP 20S, HP 30S, HP 32S2, HP 33S, HP 35S, TI-30Xa, TI-30XIIB, TI-30XIIS, TI-36X*, TI-30X MultiView (XS ou XB), BA35, EL-531*, EL-535, W535, EL-W535*, EL-546**, EL-510*, EL-520*, FX-260, FX-300 ES Plus, FX-300 MS, FX-300 W Plus, FX-350 MS, FX-991 MS, FX-991ES et FX-991ES PLUS, FX-991ES PLUS C, FX-991ES PLUS 2. N'importe quelles lettres peut remplacer l'astérisque.
+ %           \item Lorsque la réponse est une probabilité, donnez la valeur exacte ou arrondissez la réponse finale à quatre chiffre après le séparateur décimal.
+ \item Lorsqu'on demande une valeur exacte, donnez une expression simplifiée sans approximer les nombres irrationnels comme $\sqrt{2},\pi, e$, etc.
+	\end{enumerate}
+	}
+
+% L'option "verso" permet d'avoir une page blanche après chaque page de l'examen original. Cela est nécessaire si on souhaite numériser l'examen recto-verso. Pour activer cette option, écrivez [verso] devant {examenGS}.
+% L'option legalpaper permet de générer un document en format légal. Le formal légal n'est pas recommandé pour les cours suppotés par le SSE. Parfois les surveillants n'ont pas accès à ce format de papier. Pour activer cette option, écrivez [legalpaper] devant {examenGS}.
+% Pour activer les deux options mentionnées ci-haut, écrivez [legalpaper, verso] devant {examenGS}.
+
+\documentclass[verso]{examenGS}
+
+% Si vous avez des commandes personnalisées, vous pouvez les mettre dans un fichier .sty et l'inclure à l'aide de la commande \usepackage.
+%\usepackage{commandesJS}
+
+\usepackage{booktabs}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+\usepackage{commandesJS}
+\usepackage{pgfplots}
+\usepackage{xstring}
+\usepackage{diffcoeff}
+\usepackage{siunitx}
+\sisetup{locale = FR} % Active la virgule comme séparateur décimal
+\begin{document}
+ \couverture
+\begin{questions}
+
+
+\question Pour toutes les sous-questions, seule la réponse sera considérée. \textbf{Aucune justification n'est demandée pour toutes les sous-questions.}
+\begin{parts}
+\part[5] Au restaurant \emph{Chez Denise}, le nombre de clients qui refusent ou oublient de payer leur facture lors d'une semaine donnée suit une distribution de Poisson dont l'espérance est de $2$. Quelle est la probabilité que lors d'une semaine donnée, tous les clients paient leur facture? Inscrivez \textbf{la valeur exacte} dans l'encadré.\newline
+\boite{3}{1}\newline
+\part[5] Vous jouez à pile ou face jusqu'à ce que vous obteniez pile pour la troisième fois. On désigne par $X$ le nombre de lancers nécessaires pour que cet événement se réalise. Quelle est la distribution de $X$?
+\begin{checkboxes}
+ \choice $X\sim\loiPoisson{3}$
+ \choice $X\sim\loiPoisson{\frac{1}{3}}$
+ \choice $X\sim\loigeometrique{3}$
+ \choice $X\sim\loigeometrique{\frac{1}{3}}$
+ \choice $X\sim\loigeometrique{\frac{1}{2}}$
+ \choice $X\sim\loibinomialenegative{3}{\frac{1}{2}}$
+ \choice $X\sim\loibinomiale{3}{\frac{1}{2}}$
+ \choice Aucune des distributions proposées
+\end{checkboxes}
+\part[5] Une variable aléatoire absolument continue $X$ possède la fonction de répartition ci-dessous:
+\[F_X(x)=\begin{cases}
+        0& \text{si $x\leq 0$},\\
+        \ln(1+x)& \text{si $0< x< a$},\\
+        1& \text{si $x\geq a$}.
+        \end{cases}\]
+        Inscrivez \textbf{la valeur exacte} de $a$ dans l'encadré. 
+\newline
+\boite{3}{1}\newline
+\part[5] Soit $\theta$ une variable aléatoire telle que $\theta\sim\loiuniforme{0}{\pi}$. Inscrivez \textbf{la valeur exacte} de $\Es{\sin\theta}$ dans l'encadré. \newline
+\boite{3}{1}\newline
+\part[5] Une trousse à crayons contient 5 stylos à bille et 3 surligneurs (et rien d'autre). Vous pigez (sans remise) deux items de cette trousse. Quelle est la probabilité que vous ayez pigé un stylo à bille et un surligneur? Inscrivez \textbf{la valeur exacte} de la probabilité demandée dans l'encadré.
+
+\boite{3}{1}
+\part[5] Deux joueurs de même calibre s'affrontent en finale du championnat du monde de snooker. Celui qui l'emportera sera le premier à avoir accumulé 10 victoires. Quelle est la probabilité que 19 parties soient nécessaires pour déterminer un gagnant? \textbf{Donnez une réponse arrondie à trois chiffres après le séparateur décimal}.
+\newline
+\boite{3}{1}\newline
+\end{parts}
+\newpage
+\question[12] Soit $X$ une v.a. dont la fonction de répartition est représentée ci-dessous. Trouvez la variance de $X$. Écrivez \textbf{la valeur exacte} dans l'encadré au bas de cette page après avoir justifié votre réponse.\\
+
+\begin{tikzpicture}[scale=2]
+    % Axes
+    \draw[->,thick,color=black] (-1,0.) -- (5.5,0) node[right] {$x$};
+    \draw[->,thick,color=black] (0.,0) -- (0.,1.5) node[above] {$F_X(x)$};
+    
+    % Courbes
+    \draw[scale=1,domain=-0.5:0,smooth,variable=\x,blue, very thick]  plot ({\x},{0});
+    \draw[scale=1,domain=0:1,smooth,variable=\x,blue,thick]  plot ({\x},{0.1});
+    \draw[scale=1,domain=1:3,smooth,variable=\x,blue,thick]  plot ({\x},{0.3});
+    \draw[scale=1,domain=3:4,smooth,variable=\x,blue,thick]  plot ({\x},{0.8});
+    \draw[scale=1,domain=4:5,smooth,variable=\x,blue,thick]  plot ({\x},{1});
+    \draw[scale=1,domain=5:5.5,smooth,variable=\x,blue,thick,dashed]  plot ({\x},{1});
+     \draw[scale=1,domain=-1:-0.5,smooth,variable=\x,blue, very thick,dashed]  plot ({\x},{0});
+    
+    % Marques sur l'axe des x
+    \foreach \x in {0,1,3,4,5} {
+        \draw[black] (\x,-0.05)--(\x,0.05);
+    }
+    
+    % Labels sur l'axe des x
+    \draw[black] (0,-0.1) node[below] {$0$};
+    \draw[black] (1,-0.1) node[below] {$1$};
+    \draw[black] (3,-0.1) node[below] {$3$};
+    \draw[black] (4,-0.1) node[below] {$4$};
+    \draw[black] (5,-0.1) node[below] {$5$};
+    
+    % Marques et labels sur l'axe des y
+    \draw [black](-0.05,1)--(0.05,1);
+    \draw [black](-0.05,0.1)--(0.05,0.1);
+    \draw [black](-0.05,0.3)--(0.05,0.3);
+    \draw [black](-0.05,0.8)--(0.05,0.8);
+    
+    \draw[black] (-0.1,0.1) node[left] {$0{,}1$};
+    \draw[black] (-0.1,0.3) node[left] {$0{,}3$};
+    \draw[black] (-0.1,0.8) node[left] {$0{,}8$};
+    \draw[black] (-0.1,1) node[left] {$1$};
+    
+    % Points ouverts et fermés
+    \draw[blue,fill=blue](0,0.1) circle(1pt);
+    \draw[blue,fill=blue](1,0.1) circle(1pt);
+    \draw[blue,fill=blue](3,0.3) circle(1pt);
+    \draw[blue,fill=blue](4,0.8) circle(1pt);
+    %\draw[blue,fill=blue](5,1) circle(1pt);
+    
+    \draw[blue,fill=white](0,0) circle(1pt);
+    \draw[blue,fill=white](1,0.1) circle(1pt);
+    \draw[blue,fill=blue](1,0.3) circle(1pt);
+    \draw[blue,fill=white](3,0.3) circle(1pt);
+    \draw[blue,fill=blue](3,0.8) circle(1pt);
+    \draw[blue,fill=white](4,0.8) circle(1pt);
+    \draw[blue,fill=blue](4,1) circle(1pt);
+\end{tikzpicture}
+\vfill
+Réponse:\boite{3}{1}
+
+\newpage
+\question
+\begin{minipage}[c]{0.6\textwidth}
+Ci-contre est représentée $F(x)$, la fonction de répartition d'une variable aléatoire $X$. Notons que le graphe de $F(x)$ au-dessus de l'intervalle $\intff{0}{1}$ est celui d'un quart de cercle de rayon $1$. Rappel : l'équation d'un cercle de rayon $r$ et de centre $(h,k)$ est donnée par $(x-h)^2+(y-k)^2=r^2$.
+\end{minipage}
+\begin{minipage}[c]{0.35\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\clip (-1,2) rectangle (10, 6);
+    \begin{axis}[
+        axis x line=middle,
+        axis y line=middle,
+%        xlabel={$X$},
+%        ylabel={$F_X$},
+        samples=100,
+        domain=-1.2:2.2,
+        ymin=0, ymax=0.2,  % ymin = 0 pour démarrer l'axe en 0
+        xmin=-1.2, xmax=2.2,
+        xtick={-1,0,1,2},
+        ytick={0,1},
+        axis equal,  % Garde la même échelle sur les axes
+        restrict y to domain=0:1.2,  % Empêche l'affichage sous 0
+        xticklabel style={/pgf/number format/use comma, /pgf/number format/.cd, fixed},
+        yticklabel style={/pgf/number format/use comma, /pgf/number format/.cd, fixed}
+    ]
+        % Partie constante à 0
+        \addplot[blue, thick] coordinates {(-1,0) (0,0)};
+        % Partie courbe 1 - sqrt(1-x^2)
+        \addplot[blue, thick, domain=0:1] {1 - sqrt(1 - x^2)};
+        % Partie constante à 1
+        \addplot[blue, thick] coordinates {(1,1) (2,1)};
+        \addplot[blue, thick, dashed] coordinates {(2,1) (2.5,1)};
+        \addplot[blue, thick, dashed] coordinates {(-1.5,0) (-1,0)};
+        
+        % Points discontinuités
+        \addplot[blue, only marks, mark=*, mark size=2] coordinates {(0,0)};
+        \addplot[blue, only marks, mark=*, mark size=2] coordinates {(1,1)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\begin{parts}
+    \part[7] Calculez $\P{\dfrac{\sqrt{5}}{3}<X\leq 2}$. Écrivez votre réponse finale (\textbf{on veut la valeur exacte}) dans l'encadré après l'avoir justifiée.
+    \vfill
+    Réponse : \boite{3}{1}
+    \part[5] Parmi les intégrales définies ci-dessous, laquelle correspond à l'espérance de $X$?  Aucune justification n'est requise pour cette sous question.\\
+    \begin{oneparcheckboxes}
+    \choice $\displaystyle \int_0^1\dfrac{\dl{x}}{\sqrt{1-x^2}}$
+    \choice $\displaystyle\int_0^1\dfrac{x\dl{x}}{\sqrt{1-x^2}}$
+    \choice $\displaystyle\int_0^1\dfrac{x^2\dl{x}}{\sqrt{1-x^2}}$
+    \choice $\displaystyle\int_0^1\left(1-\sqrt{1-x^2}\right)\dl{x}$\\
+    \choice $\displaystyle\int_0^1x\left(1-\sqrt{1-x^2}\right)\dl{x}$
+    \choice $\displaystyle\int_0^1x\left(1+\sqrt{1-x^2}\right)\dl{x}$
+    \choice Aucun des choix proposées
+    \end{oneparcheckboxes}
+    \end{parts}
+    \newpage
+    \question[12] Audrey possède deux chaussettes chauffantes, chacune équipée d'un élément chauffant dont la durée maximale de fonctionnement suit une distribution exponentielle dont l'espérance est de 2 heures.
+
+Avant d'aller skier, Audrey enfile ses deux chaussettes chauffantes. Quelle est la probabilité que la durée maximale de fonctionnement de la chaussette qui fonctionne le moins longtemps soit d'au moins 2 heures? \textbf{Inscrivez votre réponse finale arrondie à trois chiffres après le séparateur décimal dans la case au bas de cette page après l'avoir justifiée}.
+\vfill
+Réponse: \boite{3}{1}
+\end{questions}
+\end{document}

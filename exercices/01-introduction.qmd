@@ -8,17 +8,17 @@ format:
   fiche-typst: default
 ---
 
-Dans cette série, on n'utilise que les outils du module 01 : décrire
-l'espace fondamental $\Omega$, compter les résultats favorables (à la
-main, au besoin) et utiliser les propriétés de base de $\mathbb{P}$. Les
-techniques de dénombrement du module 02 simplifient certains calculs,
-mais ne sont pas nécessaires.
+Pour cette série, vous n'avez besoin que des outils du module 01 :
+décrire l'espace fondamental $\Omega$, compter les cas favorables (à la
+main s'il le faut) et utiliser les propriétés de base de $\mathbb{P}$.
+Les techniques de dénombrement du module 02 permettent d'aller plus vite
+dans certains calculs, mais vous pouvez vous en passer.
 
 ## Décrire $\Omega$ et compter
 
 ### Exercice 1
 
-On lance un dé rouge ordinaire, à 6 faces, et un dé bleu à 4 faces
+On lance un dé rouge régulier à 6 faces et un dé bleu à 4 faces
 numérotées de 1 à 4. Calculez la probabilité que
 
 a) la somme des deux résultats soit supérieure ou égale à 8 ;
@@ -26,14 +26,17 @@ b) le résultat du dé rouge soit strictement plus grand que celui du dé
    bleu.
 
 ::: {.corrige}
-On prend $\Omega=\{(r,b) : 1\le r\le 6,\ 1\le b\le 4\}$, avec
-$|\Omega|=24$ résultats équiprobables.
+Prenons $\Omega=\{(r,b) : 1\le r\le 6,\ 1\le b\le 4\}$. Cet espace
+fondamental contient $|\Omega|=24$ événements élémentaires
+équiprobables.
 
-a) Somme $\ge 8$ : $(4,4)$, $(5,3)$, $(5,4)$, $(6,2)$, $(6,3)$, $(6,4)$,
-   soit 6 résultats. Probabilité $6/24=1/4$.
-b) On classe selon le dé bleu : si $b=1$, il y a 5 valeurs de $r$ qui
-   conviennent ; si $b=2$, 4 ; si $b=3$, 3 ; si $b=4$, 2. En tout
-   $5+4+3+2=14$ résultats, d'où une probabilité de $14/24=7/12$.
+a) Les cas favorables sont $(4,4)$, $(5,3)$, $(5,4)$, $(6,2)$, $(6,3)$
+   et $(6,4)$. Il y en a 6, donc la probabilité cherchée est
+   $6/24=1/4$.
+b) Classons les cas favorables selon le résultat du dé bleu. Si $b=1$,
+   il y a 5 valeurs de $r$ qui conviennent ; si $b=2$, il y en a 4 ; si
+   $b=3$, il y en a 3 et si $b=4$, il y en a 2. Cela fait
+   $5+4+3+2=14$ cas favorables, d'où une probabilité de $14/24=7/12$.
 :::
 
 ### Exercice 2
@@ -41,43 +44,42 @@ b) On classe selon le dé bleu : si $b=1$, il y a 5 valeurs de $r$ qui
 On fait tourner trois fois une roue de loterie divisée en 5 secteurs
 égaux, numérotés de 1 à 5.
 
-a) Décrivez l'ensemble $\Omega$ des résultats possibles.
+a) Décrivez l'espace fondamental $\Omega$ de cette expérience aléatoire.
 b) Combien l'ensemble $\Omega$ contient-il d'éléments ?
 c) Soit $A$ l'événement « le premier numéro est strictement plus petit
-   que le deuxième » et $B$ l'événement « le deuxième numéro est
-   strictement plus petit que le troisième ». Calculez $\mathbb{P}(A)$,
-   $\mathbb{P}(B)$ et $\mathbb{P}(A\cap B)$.
-d) Calculez la probabilité que la somme des trois numéros soit
+   que le deuxième ». Calculez $\mathbb{P}(A)$.
+d) Soit $B$ l'événement « le deuxième numéro est strictement plus petit
+   que le troisième ». Calculez $\mathbb{P}(A\cap B)$.
+e) Calculez la probabilité que la somme des trois numéros soit
    inférieure ou égale à 5.
 
-*Indice pour c) : pour compter les éléments de $A\cap B$, classez-les
+*Indice pour d) : pour compter les éléments de $A\cap B$, classez-les
 selon la valeur du deuxième numéro.*
 
 ::: {.corrige}
 a) $\Omega=\{(i,j,k) : i,j,k\in\{1,\dots,5\}\}$, l'ensemble des
    triplets de numéros.
-b) $|\Omega|=5^3=125$. Les résultats sont équiprobables.
-
+b) $|\Omega|=5^3=125$, et ces 125 triplets sont équiprobables.
 c) L'événement $A$ ne concerne que les deux premiers tours. Parmi les
-   25 couples $(i,j)$, 5 ont $i=j$ et, par symétrie, la moitié des 20
-   autres ont $i<j$ : 10 couples. Le troisième tour est libre, donc
-   $|A|=10\cdot 5=50$ et $\mathbb{P}(A)=50/125=2/5$. De la même façon,
-   $\mathbb{P}(B)=2/5$.
-
-   $A\cap B$ est l'ensemble des triplets strictement croissants
-   $i<j<k$. Si le deuxième numéro vaut $j$, il y a $j-1$ choix pour
-   $i$ et $5-j$ choix pour $k$ :
+   25 couples $(i,j)$, il y en a 5 pour lesquels $i=j$. Par symétrie, la
+   moitié des 20 autres vérifient $i<j$, ce qui donne 10 couples. Comme
+   le troisième tour est libre, $|A|=10\cdot 5=50$ et
+   $\mathbb{P}(A)=50/125=2/5$.
+d) L'événement $A\cap B$ est l'ensemble des triplets strictement
+   croissants $i<j<k$. Si le deuxième numéro vaut $j$, il y a $j-1$
+   choix pour $i$ et $5-j$ choix pour $k$ :
 
    | $j$ | 2 | 3 | 4 |
    |:-:|:-:|:-:|:-:|
    | $(j-1)(5-j)$ | 3 | 4 | 3 |
 
-   Donc $|A\cap B|=10$ et $\mathbb{P}(A\cap B)=10/125=2/25$.
-
-d) Somme 3 : $(1,1,1)$, 1 résultat. Somme 4 : les trois permutations de
-   $(1,1,2)$. Somme 5 : les trois permutations de $(1,1,3)$ et les trois
-   de $(1,2,2)$. En tout $1+3+6=10$ résultats, d'où une probabilité de
-   $10/125=2/25=0{,}08$.
+   Nous avons donc $|A\cap B|=10$, d'où
+   $\mathbb{P}(A\cap B)=10/125=2/25$.
+e) Une somme de 3 ne s'obtient qu'avec $(1,1,1)$. Une somme de 4
+   s'obtient avec les trois permutations de $(1,1,2)$. Une somme de 5
+   s'obtient avec les trois permutations de $(1,1,3)$ et les trois
+   permutations de $(1,2,2)$. Il y a donc $1+3+6=10$ cas favorables, et
+   la probabilité cherchée est $10/125=2/25=0{,}08$.
 :::
 
 ### Exercice 3
@@ -85,79 +87,83 @@ d) Somme 3 : $(1,1,1)$, 1 résultat. Somme 4 : les trois permutations de
 Un quiz comporte 5 questions de type vrai ou faux. Une personne qui n'a
 pas étudié répond à chaque question au hasard.
 
-a) Décrivez l'ensemble des résultats possibles (on note B une bonne
-   réponse et M une mauvaise).
+a) Décrivez l'espace fondamental de cette expérience aléatoire (notez B
+   une bonne réponse et M une mauvaise).
 b) Pour $k=0,1,\dots,5$, calculez la probabilité d'obtenir exactement
    $k$ bonnes réponses.
 
 ::: {.corrige}
-a) $\Omega=\{B,M\}^5$, l'ensemble des suites de 5 lettres $B$ ou $M$ :
-   $2^5=32$ résultats équiprobables.
-b) On compte les suites ayant exactement $k$ lettres $B$. Pour $k=1$,
-   il suffit de choisir la position du $B$ : 5 suites. Pour $k=2$, on
-   énumère les paires de positions : $\{1,2\},\{1,3\},\dots,\{4,5\}$,
-   soit 10 suites. Les cas $k=3,4,5$ s'obtiennent en échangeant les
-   rôles de $B$ et de $M$ :
+a) $\Omega=\{B,M\}^5$, l'ensemble des suites de 5 lettres $B$ ou $M$.
+   Il y a $2^5=32$ suites, toutes équiprobables.
+b) Il faut compter les suites qui contiennent exactement $k$ lettres
+   $B$. Pour $k=1$, il suffit de choisir la position du $B$, ce qui
+   donne 5 suites. Pour $k=2$, on énumère les paires de positions
+   $\{1,2\},\{1,3\},\dots,\{4,5\}$ et on en trouve 10. Les cas
+   $k=3,4,5$ s'obtiennent en échangeant les rôles de $B$ et de $M$ :
 
    | $k$ | 0 | 1 | 2 | 3 | 4 | 5 |
    |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
    | nombre de suites | 1 | 5 | 10 | 10 | 5 | 1 |
    | probabilité | $1/32$ | $5/32$ | $10/32$ | $10/32$ | $5/32$ | $1/32$ |
 
-   La somme des probabilités vaut bien 1.
+   On vérifie au passage que la somme des probabilités vaut bien 1.
 :::
 
 ### Exercice 4
 
-Une urne contient $m$ boules numérotées de 1 à $m$. On tire $n$ fois une
-boule, en la remettant dans l'urne après chaque tirage, et on note la
-suite des numéros obtenus.
+Une urne contient $m$ boules numérotées de 1 à $m$. On pige $n$ fois
+une boule, en la remettant dans l'urne après chaque tirage, et on note
+la suite des numéros obtenus.
 
-a) Quelle est la probabilité que toutes les boules tirées portent le
+a) Quelle est la probabilité que toutes les boules pigées portent le
    numéro 1 ?
 b) Soit $k\in\{1,\dots,m\}$. Quelle est la probabilité que tous les
-   numéros tirés soient inférieurs ou égaux à $k$ ?
-c) Déduisez-en la probabilité que le plus grand numéro tiré soit
+   numéros pigés soient inférieurs ou égaux à $k$ ?
+c) Déduisez-en la probabilité que le plus grand numéro pigé soit
    exactement $k$.
 
 ::: {.corrige}
-Il y a $m^n$ suites de numéros, équiprobables.
+Il y a $m^n$ suites de numéros possibles, et elles sont équiprobables.
 
-a) Une seule suite convient : $1/m^n$.
-b) Chaque tirage doit donner l'un des numéros $1,\dots,k$ : $k^n$ suites,
-   d'où une probabilité de $(k/m)^n$.
-c) « Le plus grand numéro est $k$ » signifie « tous les numéros sont
-   $\le k$ », mais pas « tous les numéros sont $\le k-1$ ». Le second
-   événement est inclus dans le premier, donc la probabilité est
+a) Une seule suite convient, donc la probabilité cherchée est $1/m^n$.
+b) Chaque tirage doit donner l'un des numéros $1,\dots,k$. Il y a donc
+   $k^n$ cas favorables, d'où une probabilité de $(k/m)^n$.
+c) Le plus grand numéro est $k$ si tous les numéros sont inférieurs ou
+   égaux à $k$, mais qu'ils ne sont pas tous inférieurs ou égaux à
+   $k-1$. Comme le second événement est inclus dans le premier, la
+   probabilité cherchée est
    $$\frac{k^n-(k-1)^n}{m^n}.$$
-   Avec $k=1$, on retrouve a).
+   Avec $k=1$, on retrouve la réponse obtenue en a).
 :::
 
 ### Exercice 5
 
-a) On lance une paire de dés ordinaires. Est-il plus probable que le
+a) On lance deux dés réguliers à 6 faces. Est-il plus probable que le
    produit des deux résultats soit pair ou qu'il soit impair ?
 b) Même question avec deux dés à 5 faces numérotées de 1 à 5.
-c) Même question avec deux dés à $m$ faces numérotées de 1 à
-   $m$. Pour quelles valeurs de $m$ un produit impair est-il plus
-   probable ?
+c) On lance deux dés à $m$ faces numérotées de 1 à $m$. Pour quelles
+   valeurs de $m$ un produit impair est-il plus probable qu'un produit
+   pair ?
 
 ::: {.corrige}
-Le produit est impair exactement quand les deux résultats sont impairs.
+Le produit est impair si et seulement si les deux résultats sont
+impairs.
 
-a) 3 faces impaires sur 6 : $3\cdot 3=9$ couples sur 36 donnent un
-   produit impair. $\mathbb{P}(\text{impair})=1/4$ : un produit pair est
-   plus probable ($3/4$).
-b) Faces impaires : 1, 3, 5. $\mathbb{P}(\text{impair})=9/25$ et
-   $\mathbb{P}(\text{pair})=16/25$ : un produit pair est plus probable.
+a) Il y a 3 faces impaires sur 6, donc $3\cdot 3=9$ couples sur 36
+   donnent un produit impair. Ainsi, $\mathbb{P}(\text{impair})=1/4$ et
+   un produit pair est plus probable, avec une probabilité de $3/4$.
+b) Les faces impaires sont 1, 3 et 5. Nous avons que
+   $\mathbb{P}(\text{impair})=9/25$ et $\mathbb{P}(\text{pair})=16/25$ :
+   un produit pair est encore plus probable.
 c) Si $m$ est pair, il y a $m/2$ faces impaires et
    $\mathbb{P}(\text{impair})=1/4$. Si $m$ est impair, il y en a
    $(m+1)/2$ et
    $$\mathbb{P}(\text{impair})=\frac{(m+1)^2}{4m^2}.$$
    Cette probabilité dépasse $1/2$ si et seulement si
-   $(m+1)^2>2m^2$, c'est-à-dire $m^2-2m-1<0$, soit $m<1+\sqrt2$. Comme
-   $m$ est impair, seul $m=1$ convient (le produit vaut alors toujours
-   1). Pour tout $m\ge2$, un produit pair est plus probable.
+   $(m+1)^2>2m^2$, c'est-à-dire $m^2-2m-1<0$, ou encore $m<1+\sqrt2$.
+   Comme $m$ est impair, seul $m=1$ convient, et dans ce cas le produit
+   vaut toujours 1. Pour tout $m\ge2$, un produit pair est plus
+   probable.
 :::
 
 ## Des poids qui ne sont pas égaux
@@ -177,8 +183,8 @@ d) Calculez la probabilité d'obtenir un résultat pair.
 
 ::: {.corrige}
 a) $\Omega=\{1,2,3,4\}$.
-b) $p(j)=kj^2$. Les poids doivent avoir une somme de 1 :
-   $k(1+4+9+16)=30k=1$, donc $k=1/30$ et $p(j)=j^2/30$.
+b) Nous avons $p(j)=kj^2$. Comme la somme des poids doit valoir 1,
+   $k(1+4+9+16)=30k=1$. Ainsi, $k=1/30$ et $p(j)=j^2/30$.
 c) $p(3)+p(4)=(9+16)/30=5/6$.
 d) $p(2)+p(4)=(4+16)/30=2/3$.
 :::
@@ -188,27 +194,30 @@ d) $p(2)+p(4)=(4+16)/30=2/3$.
 Un lot de 8 billets de tirage contient 3 billets gagnants. Vous en
 prenez deux au hasard.
 
-a) Décrivez un espace fondamental $\Omega$ adapté.
-b) Donnez le cardinal de $\Omega$.
+a) Décrivez un espace fondamental $\Omega$ adapté à cette expérience
+   aléatoire.
+b) Donnez la cardinalité de $\Omega$.
 c) Calculez la probabilité d'obtenir deux billets gagnants.
 d) Calculez la probabilité d'obtenir au moins un billet gagnant.
 
 ::: {.corrige}
-a) On numérote les billets de 1 à 8 (les gagnants portent les numéros 1
-   à 3). On peut prendre pour $\Omega$ l'ensemble des couples ordonnés
-   $(i,j)$ avec $i\neq j$ (premier billet pris, deuxième billet pris).
-   On peut aussi prendre les paires non ordonnées.
-b) $|\Omega|=8\cdot 7=56$ couples ordonnés, équiprobables (ou 28 paires
-   non ordonnées).
-c) Couples formés de deux billets gagnants : $3\cdot 2=6$. Probabilité
-   $6/56=3/28$.
-d) Le complémentaire est « deux billets perdants » : $5\cdot 4=20$
-   couples. Probabilité $1-20/56=36/56=9/14$.
+a) Numérotons les billets de 1 à 8, les gagnants portant les numéros 1
+   à 3. On peut prendre pour $\Omega$ l'ensemble des couples $(i,j)$
+   avec $i\neq j$, où $i$ est le premier billet pris et $j$ le second.
+   On pourrait aussi travailler avec des paires non ordonnées.
+b) $|\Omega|=8\cdot 7=56$ couples équiprobables (ou 28 paires non
+   ordonnées).
+c) Il y a $3\cdot 2=6$ couples formés de deux billets gagnants. La
+   probabilité cherchée est donc $6/56=3/28$.
+d) Le complémentaire de cet événement est « obtenir deux billets
+   perdants », qui compte $5\cdot 4=20$ couples. D'après la propriété de
+   complémentarité, la probabilité cherchée est
+   $1-20/56=36/56=9/14$.
 :::
 
 ### Exercice 8
 
-Le philosophe et mathématicien Leibniz croyait qu'avec une paire de dés,
+Le philosophe et mathématicien Leibniz croyait qu'en lançant deux dés,
 une somme de 11 est aussi probable qu'une somme de 12.
 
 a) Montrez qu'une somme de 11 est deux fois plus probable qu'une somme
@@ -218,19 +227,21 @@ b) Quelle erreur de raisonnement peut mener à la conclusion de Leibniz ?
 *Pour l'origine historique, voir [Sources et attributions](sources.qmd#leibniz).*
 
 ::: {.corrige}
-a) Somme 11 : $(5,6)$ et $(6,5)$, probabilité $2/36$. Somme 12 :
-   $(6,6)$ seulement, probabilité $1/36$.
-b) Si on ne distingue pas les deux dés, on décrit les résultats comme
-   $\{5,6\}$ et $\{6,6\}$ : un seul résultat dans chaque cas. L'erreur
-   est de supposer ces résultats non ordonnés équiprobables. Avec des dés
-   distinguables (un rouge, un bleu), on voit que $\{5,6\}$ regroupe deux
-   résultats équiprobables, alors que $\{6,6\}$ n'en contient qu'un.
+a) Une somme de 11 s'obtient avec $(5,6)$ et $(6,5)$, ce qui donne une
+   probabilité de $2/36$. Une somme de 12 ne s'obtient qu'avec $(6,6)$,
+   ce qui donne une probabilité de $1/36$.
+b) Si on ne distingue pas les deux dés, on décrit les résultats par
+   $\{5,6\}$ et $\{6,6\}$, et on obtient un seul résultat dans chaque
+   cas. L'erreur consiste à supposer que ces résultats non ordonnés sont
+   équiprobables. Avec des dés que l'on peut distinguer (un rouge et un
+   bleu, par exemple), on voit que $\{5,6\}$ regroupe deux événements
+   élémentaires équiprobables, alors que $\{6,6\}$ n'en contient qu'un.
 :::
 
 ### Exercice 9
 
-D'Alembert croyait qu'en lançant une pièce deux fois, la probabilité
-d'obtenir au moins une pile est $2/3$.
+D'Alembert croyait qu'en lançant une pièce de monnaie deux fois, la
+probabilité d'obtenir au moins une fois pile est $2/3$.
 
 a) Calculez la bonne probabilité.
 b) Comment peut-on arriver à $2/3$ ?
@@ -238,12 +249,14 @@ b) Comment peut-on arriver à $2/3$ ?
 *Pour l'origine historique, voir [Sources et attributions](sources.qmd#dalembert).*
 
 ::: {.corrige}
-a) $\Omega=\{PP,PF,FP,FF\}$, équiprobables. Au moins une pile : $PP,PF,FP$,
-   d'où $3/4$.
-b) En regroupant $PF$ et $FP$ (« une pile et une face »), on obtient
+a) Nous avons que $\Omega=\{PP,PF,FP,FF\}$ et que ces quatre résultats
+   sont équiprobables. Les cas favorables sont $PP$, $PF$ et $FP$, d'où
+   une probabilité de $3/4$.
+b) En regroupant $PF$ et $FP$ sous « une pile et une face », on obtient
    trois issues : deux piles, une de chaque, deux faces. Deux d'entre
-   elles contiennent une pile, d'où $2/3$, mais ces trois issues ne sont
-   pas équiprobables : « une de chaque » a probabilité $1/2$.
+   elles contiennent une pile, d'où le $2/3$. Le problème, c'est que ces
+   trois issues ne sont pas équiprobables : « une de chaque » a une
+   probabilité de $1/2$.
 :::
 
 ## Opérations sur les événements
@@ -253,7 +266,7 @@ b) En regroupant $PF$ et $FP$ (« une pile et une face »), on obtient
 Trois amies, Alice, Béatrice et Chloé, passent le même examen. On note
 $A$, $B$ et $C$ les événements « Alice réussit », « Béatrice réussit »
 et « Chloé réussit ». Écrivez chacun des événements suivants à l'aide
-d'unions, d'intersections et de compléments, et hachurez-le sur un
+d'unions, d'intersections et de compléments, puis hachurez-le sur un
 diagramme de Venn.
 
 a) Au moins une des trois réussit.
@@ -264,23 +277,28 @@ e) Au plus deux des trois réussissent.
 
 ::: {.corrige}
 a) $A\cup B\cup C$.
-b) $A^c\cap B^c\cap C^c=(A\cup B\cup C)^c$ (loi de De Morgan).
+b) $A^c\cap B^c\cap C^c=(A\cup B\cup C)^c$, d'après l'identité de De
+   Morgan.
 c) $(A\cap B^c\cap C^c)\cup(A^c\cap B\cap C^c)\cup(A^c\cap B^c\cap C)$.
 d) $A\cap B\cap C^c$.
-e) C'est le contraire de « les trois réussissent » :
+e) C'est le complémentaire de « les trois réussissent », soit
    $(A\cap B\cap C)^c=A^c\cup B^c\cup C^c$.
 :::
 
 ### Exercice 11
 
 La *différence symétrique* de $A$ et $B$ est
-$A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$ : c'est l'événement
+$A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. C'est l'événement
 « un et un seul des événements $A$ et $B$ se réalise ».
 
 a) Montrez que $\mathbb{P}(A\,\triangle\,B)=\mathbb{P}(A\cup B)-\mathbb{P}(A\cap B)$.
 b) Soit $F$ l'événement « exactement un des événements $A$, $B$, $C$
    se réalise ». Montrez que
-   $$\mathbb{P}(F)=\mathbb{P}(A)+\mathbb{P}(B)+\mathbb{P}(C)-2\big(\mathbb{P}(A\cap B)+\mathbb{P}(A\cap C)+\mathbb{P}(B\cap C)\big)+3\,\mathbb{P}(A\cap B\cap C).$$
+   $$\begin{aligned}
+   \mathbb{P}(F)={}&\mathbb{P}(A)+\mathbb{P}(B)+\mathbb{P}(C)\\
+   &-2\big(\mathbb{P}(A\cap B)+\mathbb{P}(A\cap C)+\mathbb{P}(B\cap C)\big)\\
+   &+3\,\mathbb{P}(A\cap B\cap C).
+   \end{aligned}$$
 
 *Indice pour b) : notez $r_1$, $r_2$ et $r_3$ les probabilités que
 exactement un, exactement deux et les trois événements se réalisent.
@@ -289,53 +307,60 @@ $\mathbb{P}(A\cap B)+\mathbb{P}(A\cap C)+\mathbb{P}(B\cap C)$ en
 fonction de $r_1$, $r_2$, $r_3$, en vous aidant d'un diagramme de Venn.*
 
 ::: {.corrige}
-a) $A\cup B$ est l'union incompatible de $A\,\triangle\,B$ et de
-   $A\cap B$ : un résultat de $A\cup B$ est soit dans un seul des deux
-   événements, soit dans les deux. Donc
+a) Un résultat de $A\cup B$ appartient soit à un seul des deux
+   événements, soit aux deux. Ainsi, $A\cup B$ est l'union des
+   événements incompatibles $A\,\triangle\,B$ et $A\cap B$, d'où
    $\mathbb{P}(A\cup B)=\mathbb{P}(A\,\triangle\,B)+\mathbb{P}(A\cap B)$.
 b) Le diagramme de Venn de $A$, $B$ et $C$ découpe $A\cup B\cup C$ en
    7 régions deux à deux incompatibles :
 
    - 3 régions contenues dans *un seul* des événements
-     ($A\cap B^c\cap C^c$, $A^c\cap B\cap C^c$, $A^c\cap B^c\cap C$) ;
-     leur union est $F$ et la somme de leurs probabilités est
+     ($A\cap B^c\cap C^c$, $A^c\cap B\cap C^c$, $A^c\cap B^c\cap C$),
+     dont l'union est $F$ et dont les probabilités ont pour somme
      $r_1=\mathbb{P}(F)$ ;
    - 3 régions contenues dans *exactement deux* des événements
      ($A\cap B\cap C^c$, $A\cap B^c\cap C$, $A^c\cap B\cap C$), dont les
      probabilités ont pour somme $r_2$ ;
    - la région centrale $A\cap B\cap C$, de probabilité $r_3$.
 
-   Chaque événement $A$, $B$, $C$, ou chaque intersection, est l'union
-   incompatible des régions qu'il contient : sa probabilité est la somme
-   des probabilités de ces régions. Il suffit donc de compter combien de
-   fois chaque région intervient dans chaque somme. Les nombres inscrits
-   dans les régions de la figure ci-dessous sont ces nombres de fois.
+   Chacun des événements $A$, $B$, $C$, de même que chaque
+   intersection, est l'union incompatible des régions qu'il contient. Sa
+   probabilité est donc la somme des probabilités de ces régions. Il
+   reste à compter combien de fois chaque région intervient dans chaque
+   somme. Ce sont les nombres inscrits dans les régions de la figure
+   ci-dessous.
 
    ![Nombre de fois que chaque région du diagramme de Venn est comptée.](images/exercice-01-11b.svg){fig-alt="Trois diagrammes de Venn de A, B et C. Dans S1, les régions à un seul événement valent 1, celles à deux événements valent 2 et la région centrale vaut 3. Dans S2, elles valent 0, 1 et 3. Dans S1 moins 2 S2 plus 3 P(A inter B inter C), elles valent 1, 0 et 0."}
 
-   *Somme $S_1=\mathbb{P}(A)+\mathbb{P}(B)+\mathbb{P}(C)$.* Une région
-   contenue dans un seul événement apparaît dans un seul terme ; une
-   région contenue dans deux événements, par exemple $A\cap B\cap C^c$,
-   apparaît dans $\mathbb{P}(A)$ et dans $\mathbb{P}(B)$ ; la région
-   centrale apparaît dans les trois termes. Donc
+   Considérons d'abord la somme
+   $S_1=\mathbb{P}(A)+\mathbb{P}(B)+\mathbb{P}(C)$. Une région contenue
+   dans un seul événement apparaît dans un seul terme. Une région
+   contenue dans deux événements, par exemple $A\cap B\cap C^c$,
+   apparaît dans $\mathbb{P}(A)$ et dans $\mathbb{P}(B)$. La région
+   centrale apparaît dans les trois termes. Par conséquent,
    $$S_1=r_1+2r_2+3r_3 .$$
 
-   *Somme $S_2=\mathbb{P}(A\cap B)+\mathbb{P}(A\cap C)+\mathbb{P}(B\cap C)$.*
+   Considérons ensuite la somme
+   $S_2=\mathbb{P}(A\cap B)+\mathbb{P}(A\cap C)+\mathbb{P}(B\cap C)$.
    Une région contenue dans un seul événement n'est dans aucune
-   intersection de deux événements ; la région $A\cap B\cap C^c$ n'est
-   que dans $A\cap B$, et de même pour les deux autres régions de ce
-   type ; la région centrale est dans les trois intersections. Donc
+   intersection de deux événements. La région $A\cap B\cap C^c$ n'est
+   que dans $A\cap B$, et c'est la même chose pour les deux autres
+   régions de ce type. La région centrale est dans les trois
+   intersections. Ainsi,
    $$S_2=r_2+3r_3 .$$
 
-   *Conclusion.* On cherche une combinaison de $S_1$, $S_2$ et $r_3$ qui
-   donne $r_1$ : il faut d'abord éliminer $r_2$, ce qui se fait avec
-   $S_1-2S_2=r_1-3r_3$, puis rajouter $3r_3$. Comme
-   $r_3=\mathbb{P}(A\cap B\cap C)$,
-   $$S_1-2S_2+3\,\mathbb{P}(A\cap B\cap C)
-   =(r_1+2r_2+3r_3)-2(r_2+3r_3)+3r_3=r_1=\mathbb{P}(F),$$
-   ce qui est la formule demandée (dernière figure : seules les régions
-   de $F$ sont comptées, une fois chacune). L'événement $F$ est celui de
-   l'exercice 10 c).
+   On cherche maintenant une combinaison de $S_1$, $S_2$ et $r_3$ qui
+   donne $r_1$. On élimine d'abord $r_2$ en calculant
+   $S_1-2S_2=r_1-3r_3$, puis on ajoute $3r_3$. Comme
+   $r_3=\mathbb{P}(A\cap B\cap C)$, nous avons que
+   $$\begin{aligned}
+   S_1-2S_2+3\,\mathbb{P}(A\cap B\cap C)&=(r_1+2r_2+3r_3)\\
+   &\qquad-2(r_2+3r_3)+3r_3\\
+   &=r_1=\mathbb{P}(F),
+   \end{aligned}$$
+   ce qui est la formule demandée. Sur la dernière figure, seules les
+   régions de $F$ sont comptées, une fois chacune. Remarquez que $F$ est
+   l'événement de l'exercice 10 c).
 :::
 
 ## Propriétés de $\mathbb{P}$
@@ -350,33 +375,41 @@ a) Quelle est la probabilité qu'il achète du lait ?
 b) Quelle est la probabilité qu'il achète du lait, mais pas de pain ?
 
 ::: {.corrige}
-On note $A$ l'événement « il achète du pain » et $B$ l'événement « il
-achète du lait ».
+Considérons les événements $A=$ « le client achète du pain » et
+$B=$ « le client achète du lait ».
 
-a) De $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$ :
-   $0{,}8=0{,}55+\mathbb{P}(B)-0{,}2$, donc $\mathbb{P}(B)=0{,}45$.
-b) $\mathbb{P}(B\cap A^c)=\mathbb{P}(B)-\mathbb{P}(A\cap B)=0{,}25$.
+a) D'après l'identité de Poincaré,
+   $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$.
+   Ainsi, $0{,}8=0{,}55+\mathbb{P}(B)-0{,}2$, d'où
+   $\mathbb{P}(B)=0{,}45$.
+b) $\mathbb{P}(B\cap A^c)=\mathbb{P}(B)-\mathbb{P}(A\cap B)=0{,}45-0{,}2=0{,}25$.
 :::
 
 ### Exercice 13
 
-On a $\mathbb{P}(A)=1/3$ et $\mathbb{P}(B)=1/2$. Calculez
-$\mathbb{P}(A\cup B)$ et $\mathbb{P}(A\,\triangle\,B)$ (voir l'exercice
-11) dans chacun des cas suivants.
+On sait que $\mathbb{P}(A)=1/3$ et $\mathbb{P}(B)=1/2$. On considère
+les trois cas suivants :
 
-a) $A\subseteq B$.
-b) $A\cap B=\varnothing$.
-c) $\mathbb{P}(A\cap B)=1/6$.
+- cas 1 : $A\subseteq B$ ;
+- cas 2 : $A\cap B=\varnothing$ ;
+- cas 3 : $\mathbb{P}(A\cap B)=1/6$.
+
+a) Dans chacun des trois cas, calculez $\mathbb{P}(A\cup B)$.
+b) Dans chacun des trois cas, calculez $\mathbb{P}(A\,\triangle\,B)$
+   (voir l'exercice 11).
 
 ::: {.corrige}
-On utilise $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$
+Nous utilisons
+$\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$
 et $\mathbb{P}(A\,\triangle\,B)=\mathbb{P}(A\cup B)-\mathbb{P}(A\cap B)$.
+Dans le cas 1, $A\cap B=A$, donc $\mathbb{P}(A\cap B)=1/3$. Dans le
+cas 2, les événements sont incompatibles et $\mathbb{P}(A\cap B)=0$.
 
-| cas | $\mathbb{P}(A\cap B)$ | $\mathbb{P}(A\cup B)$ | $\mathbb{P}(A\,\triangle\,B)$ |
+| cas | $\mathbb{P}(A\cap B)$ | a) $\mathbb{P}(A\cup B)$ | b) $\mathbb{P}(A\,\triangle\,B)$ |
 |:--|:-:|:-:|:-:|
-| a) $A\subseteq B$ | $1/3$ | $1/2$ | $1/6$ |
-| b) incompatibles | $0$ | $5/6$ | $5/6$ |
-| c) | $1/6$ | $2/3$ | $1/2$ |
+| 1 : $A\subseteq B$ | $1/3$ | $1/2$ | $1/6$ |
+| 2 : incompatibles | $0$ | $5/6$ | $5/6$ |
+| 3 | $1/6$ | $2/3$ | $1/2$ |
 :::
 
 ### Exercice 14
@@ -393,23 +426,27 @@ e) Pour chacune de ces valeurs extrêmes, décrivez une situation où elle
    est atteinte.
 
 ::: {.corrige}
-a) $A\cup B\supseteq B$, donc $\mathbb{P}(A\cup B)\ge 0{,}7$, avec
-   égalité si $A\subseteq B$. La plus petite valeur est $0{,}7$.
-b) Par l'inégalité de Boole,
+a) Comme $A\cup B\supseteq B$, nous avons
+   $\mathbb{P}(A\cup B)\ge 0{,}7$, avec égalité si $A\subseteq B$. La
+   plus petite valeur possible est donc $0{,}7$.
+b) D'après l'inégalité de Boole,
    $\mathbb{P}(A\cup B)\le\min(1;\,0{,}6+0{,}7)=1$, avec égalité si
-   $A\cup B=\Omega$. La plus grande valeur est $1$.
-c) Par l'inégalité de Bonferroni,
+   $A\cup B=\Omega$. La plus grande valeur possible est donc $1$.
+c) D'après l'inégalité de Bonferroni,
    $\mathbb{P}(A\cap B)\ge 0{,}6+0{,}7-1=0{,}3$, avec égalité si
-   $A\cup B=\Omega$. La plus petite valeur est $0{,}3$.
-d) $A\cap B\subseteq A$, donc $\mathbb{P}(A\cap B)\le 0{,}6$, avec
-   égalité si $A\subseteq B$. La plus grande valeur est $0{,}6$.
+   $A\cup B=\Omega$. La plus petite valeur possible est donc $0{,}3$.
+d) Comme $A\cap B\subseteq A$, nous avons
+   $\mathbb{P}(A\cap B)\le 0{,}6$, avec égalité si $A\subseteq B$. La
+   plus grande valeur possible est donc $0{,}6$.
 e) Imaginons 10 personnes numérotées de 1 à 10, choisies avec la même
-   probabilité, et $B=\{1,\dots,7\}$ (les buveurs de thé).
-   - Avec $A=\{1,\dots,6\}$, on a $A\subseteq B$ :
-     $\mathbb{P}(A\cup B)=0{,}7$ et $\mathbb{P}(A\cap B)=0{,}6$ (cas a et d).
-   - Avec $A=\{5,\dots,10\}$, on a $A\cup B=\Omega$ et
-     $A\cap B=\{5,6,7\}$ : $\mathbb{P}(A\cup B)=1$ et
-     $\mathbb{P}(A\cap B)=0{,}3$ (cas b et c).
+   probabilité, et posons $B=\{1,\dots,7\}$ (les buveurs de thé).
+   - Si $A=\{1,\dots,6\}$, alors $A\subseteq B$, de sorte que
+     $\mathbb{P}(A\cup B)=0{,}7$ et $\mathbb{P}(A\cap B)=0{,}6$. Ce sont
+     les valeurs extrêmes trouvées en a) et en d).
+   - Si $A=\{5,\dots,10\}$, alors $A\cup B=\Omega$ et
+     $A\cap B=\{5,6,7\}$, de sorte que $\mathbb{P}(A\cup B)=1$ et
+     $\mathbb{P}(A\cap B)=0{,}3$. Ce sont les valeurs extrêmes trouvées
+     en b) et en c).
 :::
 
 ### Exercice 15
@@ -419,19 +456,19 @@ $\mathbb{P}(A^c\cap B^c\cap C)=1/5$. Calculez
 $\mathbb{P}\big((A\cup B\cup C)^c\big)$.
 
 ::: {.corrige}
-Les événements $A$, $A^c\cap B$ et $A^c\cap B^c\cap C$ sont deux à deux
-incompatibles et leur union est $A\cup B\cup C$ : un résultat de
-$A\cup B\cup C$ est soit dans $A$, soit hors de $A$ mais dans $B$, soit
-hors de $A$ et de $B$ mais dans $C$. Donc
-$$\mathbb{P}(A\cup B\cup C)=\frac13+\frac14+\frac15=\frac{47}{60}
-\quad\text{et}\quad
-\mathbb{P}\big((A\cup B\cup C)^c\big)=\frac{13}{60}.$$
+Un résultat de $A\cup B\cup C$ est soit dans $A$, soit hors de $A$ mais
+dans $B$, soit hors de $A$ et de $B$, mais dans $C$. Les événements
+$A$, $A^c\cap B$ et $A^c\cap B^c\cap C$ sont donc deux à deux
+incompatibles et leur union est $A\cup B\cup C$. Il suit que
+$$\mathbb{P}(A\cup B\cup C)=\frac13+\frac14+\frac15=\frac{47}{60},$$
+et donc
+$$\mathbb{P}\big((A\cup B\cup C)^c\big)=1-\frac{47}{60}=\frac{13}{60}.$$
 :::
 
 ### Exercice 16
 
-On tire deux cartes au hasard, l'une après l'autre, dans un jeu
-ordinaire de 52 cartes.
+On pige deux cartes au hasard, l'une après l'autre, dans un paquet
+régulier de 52 cartes.
 
 a) Quelle est la probabilité d'obtenir deux cœurs ?
 b) Quelle est la probabilité que les deux cartes soient de la même
@@ -440,34 +477,37 @@ c) Quelle est la probabilité d'obtenir un as et une figure (valet, dame
    ou roi), dans n'importe quel ordre ?
 
 ::: {.corrige}
-On prend pour $\Omega$ les couples ordonnés de cartes distinctes :
-$|\Omega|=52\cdot 51=2652$.
+Prenons pour $\Omega$ l'ensemble des couples de cartes distinctes. Nous
+avons $|\Omega|=52\cdot 51=2652$.
 
-a) $13\cdot 12=156$ couples, d'où $156/2652=1/17\approx 0{,}059$.
-b) La première carte est quelconque (52 choix), la deuxième doit être
-   l'une des 25 cartes restantes de la même couleur :
-   $52\cdot 25/2652=25/51\approx 0{,}490$.
-c) As puis figure : $4\cdot 12$ couples ; figure puis as : $12\cdot 4$
-   couples. Probabilité $96/2652=8/221\approx 0{,}036$.
+a) Il y a $13\cdot 12=156$ cas favorables, d'où une probabilité de
+   $156/2652=1/17\approx 0{,}059$.
+b) La première carte est quelconque (52 choix) et la deuxième doit être
+   l'une des 25 cartes restantes de la même couleur. La probabilité
+   cherchée est donc $52\cdot 25/2652=25/51\approx 0{,}490$.
+c) Il y a $4\cdot 12$ couples de la forme (as, figure) et $12\cdot 4$
+   couples de la forme (figure, as). La probabilité cherchée est donc
+   $96/2652=8/221\approx 0{,}036$.
 :::
 
 ## Complément, Boole et Bonferroni
 
 ### Exercice 17
 
-a) On lance un dé équilibré 3 fois. Quelle est la probabilité d'obtenir
-   au moins un 6 ?
+a) On lance un dé régulier à 6 faces 3 fois. Quelle est la probabilité
+   d'obtenir au moins un 6 ?
 b) Combien de fois faut-il lancer le dé pour que la probabilité
    d'obtenir au moins un 6 soit d'au moins $0{,}95$ ?
 
 ::: {.corrige}
-a) Le complémentaire est « aucun 6 » : $5^3=125$ suites sur $6^3=216$.
-   La probabilité est $1-125/216=91/216\approx 0{,}421$.
-b) Avec $n$ lancers, la probabilité est $1-(5/6)^n$. On veut
-   $(5/6)^n\le 0{,}05$, soit
-   $n\ge\ln 0{,}05/\ln(5/6)\approx 16{,}4$. Il faut au moins $n=17$
-   lancers. (Vérification : $(5/6)^{16}\approx0{,}054$ et
-   $(5/6)^{17}\approx0{,}045$.)
+a) Le complémentaire de cet événement est « n'obtenir aucun 6 », qui
+   compte $5^3=125$ suites sur $6^3=216$. La probabilité cherchée est
+   donc $1-125/216=91/216\approx 0{,}421$.
+b) Avec $n$ lancers, la probabilité d'obtenir au moins un 6 est
+   $1-(5/6)^n$. On veut que $(5/6)^n\le 0{,}05$, c'est-à-dire
+   $n\ge\ln 0{,}05/\ln(5/6)\approx 16{,}4$. Il faut donc lancer le dé
+   au moins 17 fois. On peut le vérifier : $(5/6)^{16}\approx0{,}054$,
+   alors que $(5/6)^{17}\approx0{,}045$.
 :::
 
 ### Exercice 18
@@ -477,30 +517,37 @@ Béa, Carl, Ana, Béa, …). Le premier qui obtient un 6 gagne.
 
 a) Quelle est la probabilité qu'Ana gagne à son $k$-ième lancer ?
 b) Quelle est la probabilité qu'Ana gagne ?
-c) Quelle est la probabilité que Béa gagne ? que Carl gagne ?
-d) Quelle est la probabilité que le jeu ne se termine jamais ?
+c) Quelle est la probabilité que Béa gagne ?
+d) Quelle est la probabilité que Carl gagne ?
+e) Quelle est la probabilité que le jeu ne se termine jamais ?
 
 ::: {.corrige}
-a) Ana gagne à son $k$-ième lancer si les $3(k-1)$ lancers précédents ne
-   donnent pas de 6 et que le lancer suivant en donne un :
+a) Pour qu'Ana gagne à son $k$-ième lancer, il faut et il suffit que
+   les $3(k-1)$ lancers précédents ne donnent pas de 6 et que le lancer
+   suivant en donne un. Ainsi,
    $$p_k=\left(\frac56\right)^{3(k-1)}\frac16 .$$
 b) Ces événements sont deux à deux incompatibles, donc
-   $$\mathbb{P}(\text{Ana gagne})=\sum_{k\ge 1}\frac16\left(\frac{125}{216}\right)^{k-1}=\frac{1/6}{1-125/216}=\frac{36}{91}\approx0{,}396.$$
-c) Béa gagne à son $k$-ième lancer avec probabilité $\frac56\,p_k$ (un
-   lancer raté de plus, celui d'Ana), et Carl avec probabilité
-   $\left(\frac56\right)^2p_k$. Donc
-   $\mathbb{P}(\text{Béa gagne})=\frac56\cdot\frac{36}{91}=\frac{30}{91}$
-   et $\mathbb{P}(\text{Carl gagne})=\frac{25}{36}\cdot\frac{36}{91}=\frac{25}{91}$.
-d) $\frac{36+30+25}{91}=1$ : le jeu se termine avec probabilité 1, donc
-   il ne se termine jamais avec probabilité 0. Jouer en premier donne un
-   avantage.
+   $$\begin{aligned}
+   \mathbb{P}(\text{Ana gagne})&=\sum_{k\ge 1}\frac16\left(\frac{125}{216}\right)^{k-1}\\
+   &=\frac{1/6}{1-125/216}=\frac{36}{91}\approx0{,}396.
+   \end{aligned}$$
+c) Béa gagne à son $k$-ième lancer avec une probabilité de
+   $\frac56\,p_k$, puisqu'il faut un lancer raté de plus, celui d'Ana.
+   Par conséquent,
+   $\mathbb{P}(\text{Béa gagne})=\frac56\cdot\frac{36}{91}=\frac{30}{91}$.
+d) De la même façon, Carl gagne à son $k$-ième lancer avec une
+   probabilité de $\left(\frac56\right)^2p_k$, d'où
+   $\mathbb{P}(\text{Carl gagne})=\frac{25}{36}\cdot\frac{36}{91}=\frac{25}{91}$.
+e) Comme $\frac{36+30+25}{91}=1$, le jeu se termine avec probabilité
+   1. Il ne se termine donc jamais avec probabilité 0. Remarquez au
+   passage que jouer en premier donne un avantage.
 :::
 
 ### Exercice 19
 
 Un système comporte 5 composantes. Chacune tombe en panne pendant
-l'année avec probabilité $0{,}02$, mais on ne sait rien de la façon dont
-les pannes sont liées entre elles.
+l'année avec une probabilité de $0{,}02$, mais on ne sait rien de la
+façon dont les pannes sont liées entre elles.
 
 a) Majorez la probabilité qu'au moins une composante tombe en panne.
 b) Minorez la probabilité que les 5 composantes fonctionnent toute
@@ -508,14 +555,166 @@ b) Minorez la probabilité que les 5 composantes fonctionnent toute
 c) Que deviennent ces bornes avec 60 composantes ?
 
 ::: {.corrige}
-Soit $A_i$ l'événement « la composante $i$ tombe en panne ».
+Considérons les événements $A_i=$ « la composante $i$ tombe en panne »,
+pour $i=1,\dots,5$.
 
-a) Inégalité de Boole :
+a) D'après l'inégalité de Boole,
    $\mathbb{P}(A_1\cup\dots\cup A_5)\le 5\cdot 0{,}02=0{,}1$.
-b) « Toutes fonctionnent » est le complémentaire de a) :
-   $\mathbb{P}(A_1^c\cap\dots\cap A_5^c)\ge 1-0{,}1=0{,}9$ (c'est
-   l'inégalité de Bonferroni).
-c) La borne de Boole donne $60\cdot 0{,}02=1{,}2$ : elle ne dit rien,
-   puisqu'une probabilité est toujours au plus 1. Ces inégalités sont
-   utiles quand la somme des probabilités est petite.
+b) L'événement « toutes les composantes fonctionnent » est le
+   complémentaire de celui de a). D'après l'inégalité de Bonferroni,
+   $\mathbb{P}(A_1^c\cap\dots\cap A_5^c)\ge 1-0{,}1=0{,}9$.
+c) La borne de Boole donne $60\cdot 0{,}02=1{,}2$, ce qui ne nous
+   apprend rien, puisqu'une probabilité ne dépasse jamais 1. Ces
+   inégalités sont utiles lorsque la somme des probabilités est petite.
+:::
+
+## Questions d'examens antérieurs
+
+### Exercice 20
+
+Vrai ou faux ? Soit $A$, $B$ et $C$ des événements tels que $A$ et $B$
+sont incompatibles, de même que $A$ et $C$. Alors
+$\mathbb{P}(A\cap B\cap C)=0$. Justifiez votre réponse.
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Vrai. Comme $A\cap B=\varnothing$, nous avons
+$A\cap B\cap C\subseteq A\cap B=\varnothing$, d'où
+$\mathbb{P}(A\cap B\cap C)=\mathbb{P}(\varnothing)=0$. Remarquez qu'on
+n'a même pas eu besoin de l'hypothèse sur $A$ et $C$.
+:::
+
+### Exercice 21
+
+Vrai ou faux ? On lance trois dés réguliers à 6 faces. La probabilité
+que la somme des trois dés donne 9 est strictement inférieure à la
+probabilité que la somme des trois dés donne 10. Justifiez votre
+réponse.
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Vrai. Les $6^3=216$ triplets $(a,b,c)$ sont équiprobables. Il suffit
+donc de compter les cas favorables à chaque événement. Le tableau
+ci-dessous donne les décompositions de 9 et de 10 en trois faces,
+accompagnées du nombre de triplets ordonnés qui leur correspondent.
+
+| Somme de 9 | Triplets | Somme de 10 | Triplets |
+|:-:|:-:|:-:|:-:|
+| $6+2+1$ | 6 | $6+3+1$ | 6 |
+| $5+3+1$ | 6 | $6+2+2$ | 3 |
+| $5+2+2$ | 3 | $5+4+1$ | 6 |
+| $4+4+1$ | 3 | $5+3+2$ | 6 |
+| $4+3+2$ | 6 | $4+4+2$ | 3 |
+| $3+3+3$ | 1 | $4+3+3$ | 3 |
+| **Total** | **25** | **Total** | **27** |
+
+Ainsi,
+$$\mathbb{P}(\text{somme de 9})=\frac{25}{216}<\frac{27}{216}=\mathbb{P}(\text{somme de 10}).$$
+
+**Remarque :** il y a six décompositions dans les deux cas, ce qui a
+longtemps intrigué les joueurs de dés. C'est Galilée qui a remarqué
+qu'il fallait compter les triplets ordonnés, exactement comme dans
+l'erreur de Leibniz (exercice 8).
+:::
+
+### Exercice 22
+
+Soit $\Omega$ l'espace fondamental d'une expérience aléatoire
+$\mathcal{E}$ et soit $E_1,E_2,\dots,E_n$ des sous-ensembles de
+$\Omega$. À quelle(s) condition(s) la famille d'ensembles
+$\{E_1,E_2,\dots,E_n\}$ forme-t-elle une partition de $\Omega$ ?
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Il faut que les trois conditions suivantes soient satisfaites :
+
+1. $E_i\neq\varnothing$ pour tout $i\in\{1,2,\dots,n\}$ (aucun des
+   ensembles n'est vide) ;
+2. $\displaystyle\bigcup_{i=1}^{n}E_i=\Omega$ (les ensembles recouvrent
+   $\Omega$) ;
+3. $E_i\cap E_j=\varnothing$ pour tous les $i,j\in\{1,2,\dots,n\}$ tels
+   que $i\neq j$ (les ensembles sont deux à deux incompatibles).
+
+Autrement dit, chaque résultat de l'expérience appartient à un et un
+seul des ensembles $E_i$, et chacun de ces ensembles contient au moins
+un résultat.
+:::
+
+### Exercice 23
+
+Soit $A$ et $B$ deux événements incompatibles vérifiant $A\cup B=\Omega$,
+où $\Omega$ est l'espace fondamental d'une expérience aléatoire
+$\mathcal{E}$. Soit $C$ un événement incompatible avec $A$, mais pour
+lequel on sait que $\mathbb{P}(B\cap C)=\mathbb{P}(A)$ et
+$\mathbb{P}(C)=\frac14$. Calculez $\mathbb{P}(B)$.
+
+*(Tiré de l'examen 1 de l'hiver 2025.)*
+
+::: {.corrige}
+On comprend que l'incompatibilité de $A$ et $B$, jumelée au fait que
+$A\cup B=\Omega$, signifie que $B=A^c$. Comme $C$ est incompatible avec
+$A$, il suit que $C\subseteq B$, d'où $\mathbb{P}(B\cap C)=\mathbb{P}(C)$.
+Ainsi,
+$$\begin{aligned}
+1&=\mathbb{P}(\Omega)=\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)\\
+&=\mathbb{P}(B\cap C)+\mathbb{P}(B)=\mathbb{P}(C)+\mathbb{P}(B)=\frac14+\mathbb{P}(B),
+\end{aligned}$$
+d'où $\mathbb{P}(B)=\frac34$.
+:::
+
+### Exercice 24
+
+Supposons qu'on réalise une expérience aléatoire $\mathcal{E}$ pour
+laquelle $A$ et $B$ sont des événements équiprobables et que la
+probabilité de réalisation conjointe de ces événements est
+$\frac18$. Supposons de plus que
+$\mathbb{P}\big((A\cup B)^c\big)=\frac13$. Quelle est la valeur de
+$\mathbb{P}(A)$ ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+D'après la propriété de complémentarité,
+$\mathbb{P}(A\cup B)=1-\frac13=\frac23$. D'après l'identité de
+Poincaré,
+$\frac23=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$. Posons
+$p=\mathbb{P}(A)=\mathbb{P}(B)$, la probabilité cherchée. Elle doit
+vérifier $\frac23=p+p-\frac18$, d'où
+$$p=\frac12\left(\frac23+\frac18\right)=\frac{19}{48}\approx 0{,}396.$$
+:::
+
+### Exercice 25
+
+Lorsque vous étiez en secondaire 4, vous avez sans doute appris que si
+$p(x)=ax^2+bx+c$, où $a\neq 0$, alors
+$$p(x)=0\qquad\Longleftrightarrow\qquad x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$
+On lance un dé régulier à 6 faces 3 fois et on note $(a,b,c)$ le
+vecteur contenant les nombres obtenus. On trouve ensuite les racines du
+polynôme $p(x)=ax^2+bx+c$ correspondant. Calculez la probabilité que le
+polynôme $p(x)$ obtenu possède une seule racine réelle.
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+Pour que le polynôme n'ait qu'une seule racine réelle, il faut et il
+suffit que le discriminant $b^2-4ac$ soit nul. Parmi les $6^3=216$
+résultats équiprobables, il nous faut donc déterminer combien vérifient
+$b^2=4ac$. Comme le membre de droite est un nombre pair, le membre de
+gauche doit l'être aussi. Les valeurs possibles pour $b$ sont donc 2, 4
+et 6.
+
+- **Cas où $b=2$ :** l'équation devient $4=4ac$, d'où $ac=1$. La seule
+  possibilité est $a=c=1$.
+- **Cas où $b=4$ :** l'équation devient $16=4ac$, d'où $ac=4$. Il y a 3
+  possibilités : $(a,c)=(1,4)$, $(4,1)$ ou $(2,2)$.
+- **Cas où $b=6$ :** l'équation devient $36=4ac$, d'où $ac=9$. La seule
+  possibilité est $a=c=3$.
+
+Il y a donc $1+3+1=5$ cas favorables, et la probabilité cherchée est
+$$\frac{5}{216}\approx 0{,}023.$$
+Dans chacun de ces cas, la racine est double : par exemple, avec
+$(a,b,c)=(1,2,1)$, on obtient $p(x)=(x+1)^2$.
 :::

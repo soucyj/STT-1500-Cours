@@ -1,0 +1,156 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{14 mars 2023 de 8\,h\,30 à 10\,h\,20}
+\def\Session{Hiver 2023}
+\def\NomEvaluation{Examen 2}
+\def\Ponderation{30}
+
+\def\Enseignante{} % Lorsque le cours n'est pas à section multiple,
+                             % indiquez le nom de l'enseignante.
+\def\Enseignant{Jérôme Soucy}       % Lorsque le cours n'est pas à section
+                        % multiple, indiquez le nom de l'enseignant
+
+\def\Coordonnatrice{}	% Ne rien mettre entre les accolades si
+                        % l'enseignant ou l'enseignante coordonne le cours
+\def\Coordonnateur{}	% Ne rien mettre entre les accolades si l'enseignant
+                        % ou l'enseignante coordonne le cours
+
+\def\SectionA{}	% Ne rien mettre entre les accolades s'il s'agit
+\def\SectionB{}         % d'un cours à section unique. Mettre le nom de
+\def\SectionC{}     % chacun des enseignants et enseignantes entre
+\def\SectionD{}         % les accolades. Une case à cocher sera générée pour
+\def\SectionE{}         % chacune des sections (dès qu'il y en a 2)
+
+\def\PapierLegal{}		% Écrire quelque chose entre les accolades pour 
+                        % imprimer sur du papier de formal légal.
+						% Le formal légal n'est pas recommandé pour les
+						% cours du SSE. Parfois les surveillants
+						% n'ont pas accès à ce format de papier.
+						
+\def\Directives{
+	\begin{enumerate}
+		\item Assurez-vous que vous avez correctement identifié votre copie (\textsc{prénom}, \textsc{nom} et \textsc{ni}). Inscrivez vos initiales au bas de chacune des pages 2 à \numpages. 
+		\item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+		\item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur \numpages~pages. Cette \'evaluation sera notée sur \numpoints~points.
+		\item Le verso des feuilles peut être utilisé comme brouillon ou pour poursuivre une solution. \textbf{Si le verso d'une feuille doit être corrigé, cochez la case prévue à cet effet au bas du recto de la feuille concernée}.
+		\item Aucune page de cet examen ne doit être débrochée.
+		\item Sauf indication contraire, {\bf vous devez montrer votre travail et, le cas échéant, justifier votre raisonnement}.
+		\item Une feuille de résultats choisis ainsi qu'une feuille de formules sera distribuée avec l'examen.
+		%\item Les seuls documents autorisés  durant l'examen sont les tables de Pythagore, qui vous seront distribuées.
+		\item Une calculatrice figurant sur la liste des modèles autorisés par la \textsc{fsg} est permise. L'étudiant(e) est réputé(e) en avoir pris connaissance avant l'examen.
+% 		\item Dans tous les cas où c'est possible, vous devez écrire la valeur exacte et non une valeur numérique approchée (par exemple, si $x^2=2$ et $x>0$, vous devez écrire $x=\sqrt{2}$ plutôt que  $x\approx 1,414$).
+	\end{enumerate}
+	}
+\documentclass{Gradescope}  % On précise la classe utilisée
+%\usepackage{libertine}      % Facultatif : utilisation de la police Libertine
+\usepackage[output-decimal-marker={,}]{siunitx} % Facultatif : paquet pour gérer les unités
+\usepackage{commandesJS}
+\usepackage{relsize}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{Justification}{
+  breakable,
+  enhanced,
+  colback=white,
+  colframe=black,
+  title={\large Justification},
+  width=\linewidth,
+}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+\couverture
+\begin{questions}
+\question[10] Convenons de représenter le montant (en dollars) de l'avoir d'une personne choisie au hasard dans un groupe par la variable aléatoire $X$. Une valeur de $X$ négative devra être interprétée comme une dette. On estime que la densité de probabilité de $X$ est donnée par
+\[f(x)=\begin{cases}
+        \mathlarger{\frac{x}{50^2}\exp\left(-\frac{x^2}{50^2}\right)}& \text{si $x\geq 0$},\\[10pt]
+        \mathlarger{-\frac{x}{50^2}\exp\left(-\frac{x^2}{50^2}\right)}& \text{si $x< 0$}.
+        \end{cases}\]
+ Quelle est la probabilité que la personne ait un avoir dans l'intervalle $\intoo{-50}{100}$?
+\newpage
+% \question À trois reprises, on lance une pièce de monnaie spéciale qui tombe sur \textsc{face} avec une probabilité $p$ où $p\in\interval{0}{1}$. Dans le cas contraire, on supposera qu'elle tombe sur \textsc{pile}. On définit les événements suivants :
+% \begin{align*}
+% 	A&= \text{On obtient le même résultat lors des deux lancers;}\\
+% 	B&= \text{On obtient \textsc{pile} au moins une fois lors des deux lancers.}
+% \end{align*}
+% \begin{parts}
+% \part[2] Calculez $\P{A}$.
+%     \vspace{5cm}
+% \part[3] Calculez $\P{B}$.
+%     \vspace{5cm}
+% \part[5] Trouvez toutes les valeurs de $p$ qui font de $A$ et $B$ des événements indépendants.
+% \end{parts}
+% \newpage
+
+\question
+\begin{parts}
+    \part[6] On lance une pièce de monnaie jusqu'à ce qu'on obtienne face. On note $X$ le nombre de fois où pile a été obtenu. Quelle est l'espérance de $X$?
+    \vfill
+    \part[5] On lance une pièce de monnaie jusqu'à ce qu'on obtienne face pour la dixième fois. On note $X$ le nombre de fois où pile a été obtenu. Que vaut $\P{X=11}$?
+    \vfill
+\end{parts}
+\newpage
+\question Pour toutes les sous-questions, écrivez uniquement la réponse dans l'encadré qui suit la sous-question. Lorsqu'on demande une probabilité, écrivez une réponse arrondie à 4 chiffres après le séparateur décimal.
+\begin{parts}
+\part[3] Vous lancez un dé à $6$ faces jusqu'à ce que vous obteniez un $5$. On note $X$ le nombre de lancers nécessaires. Quelle est l'espérance de $X$?\newline
+\boite{3}{1}\newline
+\part[3] Le 21 février 2021, on a enregistré un nombre record de transactions à la bourse de Montréal. Cette journée-là, \num{1498529} ont été effectuées\footnote{C'est vrai, voir \url{https://m-x.ca/fr/trading/data/market-records}.}. Supposons que du nombre, \num{2000} transactions impliquaient la compagnie pharmaceutique Pilulorama\footnote{Cette compagnie est fictive.}. On a identifié au hasard \num{1000} transactions effectuées au cours de cette journée pour les analyser, afin de s'assurer qu'il n'y ait pas eu de délit de marché. \textbf{Estimez, avec une loi de Poisson de paramètre approprié}, la probabilité que parmi les \num{1000} transactions analysées, il y en ait au moins une impliquant la compagnie Pilulorama.\newline
+\boite{3}{1}\newline
+\part[3] Au party de Noël de la compagnie Pilulorama, les employés pigent deux cartes cadeaux dans une urne. Lorsque c'est à votre tour de piger, il reste $8$ cartes cadeaux des Galeries de la Capitale et $12$ cartes cadeaux de la Librairie Pantoute. Quelle est la probabilité que vous pigiez au moins une carte cadeau de la Librairie Pantoute?\newline
+\boite{3}{1}\newline
+\part[3] Trouvez une valeur de $a$ telle que la fonction
+\[f(x)=\begin{cases}
+        -\frac{2}{9}x(x-a)& \text{si $0\leq x\leq a$},\\
+        0& \text{sinon}
+        \end{cases}\]
+        soit une fonction de densité de probabilité.\newline
+\boite{3}{1}\newline
+\end{parts}
+\question Qualifiez chacun des énoncés suivants de \textsc{vrai} ou \textsc{faux} en noircissant la case correspondante. Aucune justification n'est requise.
+\begin{parts}
+    \part[2] La seule loi de probabilité discrète sans mémoire est la loi de Poisson.
+    
+    \begin{oneparcheckboxes}
+        \choice \textsc{vrai}
+        \choice \textsc{faux}
+    \end{oneparcheckboxes}
+    \part[2] La seule loi de probabilité absolument continue sans mémoire est la loi exponentielle.
+    
+    \begin{oneparcheckboxes}
+        \choice \textsc{vrai}
+        \choice \textsc{faux}
+    \end{oneparcheckboxes}
+    \part[2] Soit $X$ une variable aléatoire absolument continue dont la fonction de répartition est $F$ et la fonction de densité $f$. Soit $a$ et $b$ des nombres réels tels que $a<b$. Alors
+    \[f(a)\leq f(b).\]
+    
+    \begin{oneparcheckboxes}
+        \choice \textsc{vrai}
+        \choice \textsc{faux}
+    \end{oneparcheckboxes}
+\end{parts}
+\newpage
+\question[9] Un machiniste doit usiner une pièce de tôle en forme de demi-disque. Le \textit{diamètre} du demi-disque est une variable aléatoire uniforme sur l'intervalle $\intoo{\frac{9}{10}}{\frac{11}{10}}$. Ici, les bornes de l'intervalle sont exprimées en mètres. On définit $X$, la variable aléatoire qui correspond à la superficie (en mètres carrés) que peut recouvrir le demi-disque de tôle. Déterminez $F_X(x)$, la fonction de répartition de la variable aléatoire $X$.
+\newpage
+\question Soit $n\in\Ns$. Pour les $j\in\{1,2,\ldots,n\}$, on définit des variables aléatoires (indépendantes) $X_j$ telles que
+\[X_j\sim \text{exponentielle}\,(j)\qquad\forall~j\in\{1,2,\ldots,n\}.\]
+On définit ensuite la variable aléatoire $Y_n$ de la manière suivante:
+\[Y_n=\min\{X_1,X_2,\ldots,X_n\}.\]
+\begin{parts}
+    \part[9] Trouvez la fonction de répartition de $Y_n$ et déduisez-en l'espérance.
+    \newpage
+    \part[3] Soit $F_n(x)$ la fonction de répartition de $Y_n$. Dessinez le graphique de la fonction $F(x)$ où
+    \[F(x)=\lim_{n\rightarrow\infty} F_n(x).\]
+    \textit{Remarque} : vous pouvez déduire ce graphique même si vous n'avez pas fait la sous-question (a). Dans tous les cas, justifiez votre raisonnement.
+    \begin{flushright}
+    \begin{tikzpicture}[scale=2]
+        \draw[->] (-2,0) --(2,0) node[right]{$x$};
+        \draw[->] (0,-1) -- (0,2) node[above]{$F(x)$};
+    \end{tikzpicture}
+    \end{flushright}
+\end{parts}
+\end{questions}
+% \newpage
+% 	\noindent Vous pouvez poursuivre une solution sur cette page ou l'utiliser comme brouillon. Dans tous les cas, veuillez ne pas la débrocher. Si vous poursuivez une solution, indiquez dans la zone de réponse de la question concernée que la suite se trouve ici.
+	
+\end{document}

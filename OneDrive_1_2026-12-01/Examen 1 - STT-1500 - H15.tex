@@ -1,0 +1,375 @@
+\documentclass[11pt, french]{exam}
+\renewcommand{\questionshook}{
+	\setlength{\leftmargin}{10pt}}
+\usepackage{newtxtext}				% Enlever cette commande pour conserver la police. ComputerModern
+
+\usepackage[latin1]{inputenc}		% Pour écrire les accents directement, sous Windows Attention sur Linux, utf8 est plus approprié.
+\usepackage{commandes}				% Pour lire le contenu du fichier commandes.sty, qui contient quelques raccourcis.
+\usepackage{graphicx}               % Pour inclure des images.
+
+
+\usepackage{color}					% Assez clair.
+
+\usepackage{array}					% Pour mon tableau de la question 6.
+\usepackage{multirow}				% Pour mon tableau de la question 6.
+
+% Ci-dessous on définit la couleur du texte de la solution.
+\definecolor{CouleurSolution}{RGB}{88,6,6}
+\SolutionEmphasis{\color{CouleurSolution}}
+
+% Ci-dessous j'ai redéfi l'environnement solution pour qu'il prenne toute la largeur disponible.
+\newenvironment{mysol}
+{
+	\begin{EnvFullwidth}
+		\begin{solution}}
+		{\end{solution}
+	\end{EnvFullwidth}
+}
+
+
+% Ci-dessous j'ai personnalisé le titre de la solution et la façon dont les questions sont indiquées. 
+\renewcommand{\solutiontitle}{\textbf{Solution :}\par\noindent}
+
+\qformat{\noindent\textbf{Question \thequestion~(\totalpoints~points)}\hfill}
+
+% Ci-dessous je définis le pied de page. 
+\runningfooter{}{}{\scriptsize \sffamily Page \thepage\ de \numpages}
+\extrafootheight{-1.5 cm}
+
+
+\addpoints			% Pour que les points des sous-questions soient présent à côté de la question.
+\pointsinmargin		% Pour que les points des sous-questions apparaissent dans la marge.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IMPORTANT : Pour que les solutions soient affichées,
+% la commande ci-dessous est essentielle.
+%\printanswers
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{minipage}{0.5\textwidth}
+\includegraphics[width=40mm]{logo_ul}\\
+\small Département de mathématiques et statistique\\
+\large
+\end{minipage}
+\fboxsep0pt
+\colorbox{white}{
+\begin{minipage}{0.5\textwidth}
+\vspace{5pt}
+\textbf{STT-1500: Probabilités}\\
+\textbf{Examen 1}\\
+\textbf{Lundi le 16 février à 8h30}\\
+\textbf{Enseignant: Jérôme Soucy}\\
+\end{minipage}}
+
+
+\Large
+\vfill
+\noindent \textbf{Identification (conformément à votre carte étudiante)}\\
+
+\noindent
+\fboxsep0pt
+\colorbox{gray!20}{
+\begin{minipage}{\textwidth}
+\vspace{5mm}
+\textsc{Prénom:} \hrulefill ~~\textsc{Nom:} \hrulefill\\
+\end{minipage}}
+\vspace{1cm}
+
+\normalsize
+\noindent \textbf{Détails sur les modalités d'évaluation}
+\begin{itemize}
+\item Cet examen comporte \numquestions ~questions, réparties sur \numpages ~pages. Il compte pour 35\% de votre note de session. Il est d'une durée de 110 minutes.\
+\item Veuillez déposer votre carte étudiante sur le coin du bureau où vous rédigez l'examen.\
+\item Une feuille-résumé recto-verso de format lettre (8"1/2 par 11", soit 216 mm par 279 mm) écrite à la main est permise.\
+\item Une calculatrice autorisée par la faculté des sciences et génie est permise.
+\item L'étudiant doit aussi d'avoir des crayons et une règle graduée.\\
+\end{itemize}
+
+\noindent \textbf{Politique sur le respect des directives de l'examen}\\
+Le refus d'obtempérer aux instructions de l'enseignant ou des surveillants lors d'un examen entraîne automatiquement une pénalité de 25\% de la note totale à cet examen. Par exemple, cette politique serait appliquée si
+
+\begin{itemize}
+\item Un étudiant continue d'écrire sur sa copie d'examen lorsque l'examen est réputé terminé;\
+\item Un étudiant commence à écrire sur sa copie d'examen alors que l'examen n'est pas débuté.\\
+\end{itemize}
+
+\noindent \textbf{Résultats}\\
+
+\begin{center}
+\hsword{Note:}
+\gradetable[h][questions]
+\end{center}
+
+\newpage
+\rmfamily
+\begin{questions}
+
+
+
+\newpage
+\question
+\begin{parts}
+\part[3] Au jeu questionnaire Le tricheur, cinq personnes participent. Les mêmes personnes s'affrontent lors d'une partie chaque soir d'une semaine de cinq jours. Au début de chaque partie, on choisit au hasard une personne qui sera désignée \textit{le tricheur} durant la partie. Le choix du tricheur se fait de façon indépendante d'un soir à l'autre. Quelle est la probabilité que tous les participants aient été tricheur au moins une fois durant la semaine?\
+\begin{solutionordottedlines}[7cm]
+Il y a 5 participants et 5 jours de la semaine, il y aura donc un tricheur différent chaque soir. Nous avons 5 possibilités pour le tricheur du lundi, 4 possibilités pour le tricheur du mardi, 3 possibilités pour le tricheur du mercredi, deux possibilités pour celui du jeudi, et une seule pour le vendredi. D'après le principe fondamental du dénombrement, cela fait au total $5!$ cas favorables. Il y a au total $5^5$ façons de choisir le tricheur, par conséquent, la probabilité cherchée est $\frac{5!}{5^5}=0,384.$
+\end{solutionordottedlines}
+\part[3] Quelle est la probabilité qu'un participant donné, disons Marcel Leboeuf, soit le tricheur lors d'au moins deux parties sachant que c'était lui le tricheur lundi soir?
+\begin{solutionordottedlines}[12cm]
+Pour que Marcel Leboeuf soit le tricheur au moins deux fois durant la semaine sachant qu'il était le tricheur le lundi, il devra tricher au moins une fois durant les quatre dernières journées de la semaine. Soit $A$ l'événement \textit{Marcel Leboeuf est le tricheur au moins une fois parmi les 4 dernières parties}. Nous avons que
+$$\P[A]=1-\P[A\comp]=1-\left(\frac{4}{5}\right)^4=0,5904.$$
+Au passage, nous avons utiliser la propriété de complémentarité et le fait que le tricheur est déterminé de façon indépendante lors de chaque partie, et qu'une personne ne sera pas le tricheur lors d'une partie avec une probabilité de $\frac{4}{5}$.
+\end{solutionordottedlines}
+\end{parts}
+%\question Vous êtes chargé de répartir des tâches parmi 16 employés d'une compagnie de revêtement de toiture. Alice, Bob et Rambo figurent parmi ces employés. Chaque employé doit se voir attribuer exactement une tâche.
+%\begin{parts}
+%\part[5] De combien de façons pouvez-vous répartir le travail sachant que
+%\begin{itemize}
+%\item Deux équipes indistinguables de trois personnes poseront des bardeaux d'asphalte;\
+%\item Trois équipes indistinguables de deux personnes poseront de la tôle galvanisée;\
+%\item Une équipe de quatre personnes fera la comptabilité de l'entreprise.\
+%\end{itemize}
+%\begin{EnvFullwidth}
+%\begin{solutionordottedlines}[7cm]
+%Choisissons les personnes qui feront la comptabilité. On peut le faire de $\binom{16}{4}=1820$ façons. Choisissons les trois équipes de poseurs de tôle. On peut le faire de $$\frac{\binom{12}{2}\binom{10}{2}\binom{8}{2}}{3!}=13\,860.$$
+%façons. En effet, on choisit la première équipe en prenant 2 personnes parmi les 12 qui n'ont pas encore de tâche d'attribuée, puis on choisit la seconde, et finalement la troisième. On doit diviser par 3!, car l'ordre dans lequel les équipes ont été formées n'est pas important, les équipes étant indistinguables. Des 6 personnes restantes on peut en choisir 3 qui formeront une équipe de poseurs de bardeaux, ce qui se fait de $\binom{6}{3}=20$ façons. Il restera alors 3 personnes qui formeront forcément l'autre équipe de poseurs de bardeaux. Encore une fois, il faut diviser 20 par 2!, car l'ordre dans lequel les deux équipes de poseurs de bardeaux ont été sélectionnées n'a pas d'importance. Au final le nombre de possibilités pour l'attribution est
+%\(1820\times 13\,860 \times 10=252\,252\,000.\)
+%\end{solutionordottedlines}
+%\end{EnvFullwidth}
+%\part[5]Même question qu'en (a), mais cette fois-ci on ajoute la condition Rambo doit faire partie de l'équipe de la comptabilité, et Alice et Bob doivent faire partie de la même équipe de poseurs de bardeaux.
+%\end{parts}
+%\begin{EnvFullwidth}
+%\begin{solutionordottedlines}[10cm]
+%Choisissons la personne qui fera partie de l'équipe qui doit contenir Alice et Bob. Ça ne peut pas être Rambo, car celui-ci doit faire la comptabilité. Il y a donc 13 choix possibles. Parmi les 12 personnes restantes, on en choisit trois qui formeront l'autre équipe de poseurs de bardeaux. Cela peut se faire de $\binom{12}{3}=220$ façons. Nous ne devons pas diviser par 2!, car cette fois-ci, les deux équipes de poseurs de bardeaux sont distinguables: il y a l'équipe contenant Bob et Alice, et il y a l'autre équipe. Choisissons maintenant les trois collègues de Rambo à la comptabilité. Cela peut se faire de $\binom{9}{3}=84$ façons. Choisissons finalement les trois équipes de poseurs de tôle. On peut le faire de $$\frac{\binom{6}{2}\binom{4}{2}\binom{2}{2}}{3!}=25$$
+%façons. En effet, on choisit la première équipe en prenant 2 personnes parmi les 6 qui n'ont pas encore de tâche d'attribuée, puis on choisit la seconde, et finalement la troisième. On doit diviser par 3!, car l'ordre dans lequel les équipes ont été formées n'est pas important, les équipes étant indistinguables. Le nombre de façons d'attribuer les tâches en respectant les conditions est donc de
+%\(13\times 220 \times 84\times 25=6\,006\,000.\)
+%\end{solutionordottedlines}
+%\end{EnvFullwidth}
+\newpage
+\question[6] Une compagnie de revêtement de toiture fait appel à vos services pour le party de Noël. Le patron souhaite distribuer 40 bouteilles de vin identiques à ses 20 employés. Déterminez de combien de façons on peut distribuer les 40 bouteilles parmi les 20 employés, si on fait la seule hypothèse que personne ne peut recevoir les 40 bouteilles.
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[21cm]
+Si le problème était de déterminer le nombre de façons de distribuer 40 objets indiscernables dans 20 boîtes discernables, cela pourrait se faire de
+\[\binom{40+20-1}{20-1}=\binom{59}{19}=1\,397\,281\,501\,935\,165\]
+façons. Pour plus d'explications, allez voir l'exemple 18 du chapitre 2 des notes de cours. Or dans notre problème, on doit exclure de ces situations, celles où une personne reçoit toutes les bouteilles. Il y a autant de situations où cela survient, qu'il y a de personnes suceptibles de recevoir une bouteille, soit 20. Le nombre cherché est donc $1\,397\,281\,501\,935\,145$. Comme les calculatrices autorisée ne permettent pas d'afficher les nombres entiers à 16 chiffres, votre réponse devrait être $\binom{59}{19}-20$.
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+%\part[6] Sachant que personne n'a reçu toutes les bouteilles, quelle est la probabilité que Rambo soit le seul à ne pas avoir reçu de bouteille?
+%\begin{EnvFullwidth}
+%\begin{solutionordottedlines}[10cm]
+%Commençons par déterminer le nombre de façons de distribuer 40 objets indiscernables dans 19 boîtes discernables en exigeant que chaque boîte contienne au moins un objet. Le problème revient à déterminer le nombre de solutions à l'équation
+%\[x_1+x_2+\ldots+x_{19}=40\] en exigeant que $1\leq x_i \leq 40~\forall i\in\intervalleentiers{1}{19}$. Posons $y_i=x_i-1~\forall i\in\intervalleentiers{1}{19}$. Le problème est donc équivalent à déterminer le nombre de solutions à l'équation
+%\[y_1+y_2+\ldots+y_{19}=21\] en exigeant que $0\leq y_i \leq 39~\forall i\in\intervalleentiers{1}{19}$. Il y a autant de façons de résoudre cette équation qu'il y a de façons de distribuer 21 objets indiscernables dans 19 boîtes discernables. Ce choix peut être fait de
+%\[\binom{21+19-1}{19-1}=\binom{39}{18}=62\,359\,143\,990\]
+%façons. L'ensemble fondamental de cette expérience aléatoire sous la condition que personne n'a reçu toutes les bouteilles a pour cardinalité le nombre obtenu en (a). La probabilité cherchée est donc
+%\[\frac{\binom{39}{18}}{\binom{59}{19}-20}\approx 0,004463\%.\]
+%\end{solutionordottedlines}
+%\end{EnvFullwidth}
+%\end{parts}
+\newpage
+\question Lors d'une partie de la saison régulière de la ligue nationale de hockey(LNH), deux équipes s'affrontent. Une équipe gagne en temps réglementaire si, après 60 minutes de jeu, elle a inscrit plus de buts que l'adversaire. En cas d'égalité, une prolongation débute. Dès qu'une équipe marque un but, elle gagne en prolongation. Si aucun but n'est marqué après 5 minutes, la partie se terminera en tirs de barrage. Le tableau suivant indique les différentes probabilités de l'issue d'une partie des Canadiens selon le gardien de but qui débute la partie. La probabilité que ce soit Carey Price le gardien partant est de 80\%, tandis que dans 20\% des cas, c'est Dustin Tokarski.
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{} & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}La partie se termine\\  en temps réglementaire\end{tabular}} & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}La partie se termine\\  en prolongation\end{tabular}} & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}La partie se termine\\  en tirs de barrage\end{tabular}} \\ \cline{2-7} 
+                  & Victoire                                           & Défaite                                           & Victoire                                          & Défaite                                          & Victoire                                            & Défaite                                           \\ \hline
+Carey Price       & 45\%                                               & 36\%                                              & 3\%                                               & 3\%                                              & 8\%                                                 & 5\%                                               \\ \hline
+Dustin Tokarski   & 40\%                                               & 39\%                                              & 4\%                                               & 6\%                                              & 6\%                                                 & 5\%                                               \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{parts}
+\part[6] Sachant qu'une partie ne s'est pas conclue en temps réglementaire, quelle est la probabilité qu'une séance de tirs de barrage soit nécessaire pour déterminer une équipe gagnante?
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[14.8cm]
+Considérons les événements ci-dessous:
+\begin{align*}
+A&=\text{La partie ne s'est pas conclue en temps réglementaire};\\
+B&=\text{La partie s'est terminée en tirs de barrage};\\
+G&=\text{Le gardien partant était Carey Price.}
+\end{align*}
+Nous devons calculer $\P[B|A]$. En observant qu'une partie qui se termine en tirs de barrage ne s'est pas terminée en temps réglementaire, et en utilisant la définition d'une probabilité conditionnelle, nous avons que
+\[\P[B|A]=\frac{\P[A\cap B]}{\P[A]}=\frac{\P[B]}{\P[A]}.\]
+D'après le théorème des probabilités totales, nous avons que
+\begin{align*}
+\P[A]&=\P[A|G]\P[G]+\P[A|G\comp]\P[G\comp]\\
+&=(3\%+3\%+8\%+5\%)\times 80\%+(4\%+6\%+6\%+5\%)\times 20\%=0,194;\\
+\P[B]&=\P[B|G]\P[G]+\P[B|G\comp]\P[G\comp]\\
+&=(8\%+5\%)\times 80\%+(6\%+5\%)\times 20\%=0,126.\\
+\end{align*}
+Ainsi, $\P[B|A]=\frac{0,126}{0,194}\approx 64,95\%.$
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\newpage
+\part[6] Sachant que les Canadiens de Montréal viennent de gagner une partie en prolongation, quelle est la probabilité que le gardien partant était Carey Price?
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[22cm]
+Considérons les événements ci-dessous:
+\begin{align*}
+C&=\text{Les Canadiens de Montréal ont gagné en prolongation};\\
+G&=\text{Le gardien partant était Carey Price.}
+\end{align*}
+Nous devons calculer $\P[G|C]$. D'après le théorème de Bayes, nous avons que
+\begin{align*}
+\P[G|C]&=\frac{\P[C|G]\P[G]}{\P[C|G]\P[G]+\P[C|G\comp]\P[G\comp]}\\
+&=\frac{3\%\times 80\%}{3\%\times 80\%+4\%\times 20\%}\\
+&=75\%.\\
+\end{align*}
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\end{parts}
+\newpage
+\question[5] Le Omaha est une des nombreuses variantes du poker. Dans ce jeu, chaque joueur reçoit quatre cartes choisies parmi les 52 cartes d'un paquet régulier. Quelle est la probabilité qu'un joueur reçoive une main où les cartes sont assorties deux à deux? Dans une main où les cartes sont assorties deux à deux, il y a deux cartes d'une même couleur parmi pique, coeur, carreau et trèfle, et deux autres cartes d'une même couleur, mais différente de la couleur des deux cartes précédentes. Ci-dessous on peut voir deux exemples de telles mains.\\
+\begin{minipage}{0.3\textwidth}
+	\begin{flushright}
+		Premier exemple:\qquad~\\
+		~\\
+		~\\
+		~~\\
+		~~\\
+		~\\
+		~~\\
+		~~\\
+		Deuxième exemple:\qquad~\
+	\end{flushright}
+	
+	
+	\end{minipage}
+\begin{minipage}{0.7\textwidth}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/5S.eps}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/6C.eps}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/AS.eps}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/AC.eps}\newline
+
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/5D.eps}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/QC.eps}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/JC.eps}
+	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/2D.eps}\newline
+	\end{minipage}
+	
+%\begin{center}
+%	Premier exemple:\qquad
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/5S.eps}
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/6C.eps}
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/AS.eps}
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/AC.eps}\newline
+%	Deuxième exemple:\qquad
+%		\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/5D.eps}
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/QC.eps}
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/JC.eps}
+%	\includegraphics[scale=0.33,trim=30 30 30 30, clip]{images/2D.eps}\newline
+%\end{center}
+\begin{solutionordottedlines}[13cm]
+Le nombre de mains favorables à cette situation est
+\begin{equation*}
+\binom{4}{2}\binom{13}{2}\binom{13}{2}=36\,504.
+\end{equation*}
+On choisit d'abord les deux couleurs parmi les quatre possibles. Puis, pour chaque couleur, on détermine les deux cartes, choisies parmi les treize cartes d'une même couleurs, qui feront partie de la main. Par conséquent, la probabilité cherchée est
+\begin{equation*}
+\frac{36\,504}{\binom{52}{4}}=\frac{2808}{20\,825}\approx 13,48\%.
+\end{equation*}
+\end{solutionordottedlines}
+\newpage
+\question
+\begin{parts}
+\part[1] Donnez la définition de deux événements indépendants.\
+\begin{solutionordottedlines}[3cm]
+Deux événements $A$ et $B$ sont indépendants si $\P[A\cap B]=\P[A]\cdot\P[B]$.
+\end{solutionordottedlines}
+\part[5] Soient $A$ et $B$ deux événements indépendants. Montrez que $A\comp$ et $B\comp$ sont aussi des événements indépendants. Justifiez chacune des étapes de votre démonstration.\
+\begin{solutionordottedlines}[18cm]
+Il nous faut montrer que $\P[A\comp\cap B\comp]=\P[A\comp]\cdot\P[B\comp]$. Nous avons que
+\begin{align*}
+\P[A\comp\cap B\comp]&=\P\left[\left( A\cup B\right)\comp\right]&\text{identité de De Morgan}&\\
+&=1-\P[A\cup B]&\text{propriété de complémentarité}\\
+&=1-\left(\P[A]+\P[B]-\P[A\cap B]\right) &\text{identité de Poincaré}\\
+&=1-\left(\P[A]+\P[B]-\P[A]\cdot\P[B]\right) &\text{$A$ et $B$ sont indépendants}\\
+&=1-\P[A] -P[B](1-\P[A])&\\
+&=(1-\P[A])(1-\P[B])&\\
+&=\P\left[A\comp\right]\cdot\P\left[B\comp\right].&\text{propriété de complémentarité}\\
+\end{align*}
+\end{solutionordottedlines}
+\end{parts}
+
+
+
+\newpage
+\question[5]\label{denombrable}
+Pour chacun des ensembles ci-dessous, dites s'il est dénombrable(\textbf{D}) ou non dénombrable(\textbf{ND}). Pour chacune des cinq sous-questions, vous recevrez 1 point si vous avez trouvé la bonne réponse, 0 point si vous avez décidé de ne pas répondre, et vous perdrez 1 point si vous avez répondu incorrectement à la question. La note minimale pour cette question est de 0. \textbf{Pour cette question seulement}, uniquement la réponse sera considérée. Il est donc inutile de la justifier.\\
+\begin{parts}
+\item L'ensemble des droites dans le plan $(Oxy)$ qui passent par le point $(1,2)$.\\
+\textbf{Réponse:}\underline{~~~~~~~~}\
+\item L'ensemble des points de l'espace dont les coordonnées cartésiennes sont des nombre entiers.\\
+\textbf{Réponse:}\underline{~~~~~~~~}\
+\item L'ensemble des nombres dans l'intervalle $\intervallefo{0}{1}$ dont la représentation décimale peut s'écrire uniquement à l'aide des chiffre 5 et 6.\\
+\textbf{Réponse:}\underline{~~~~~~~~}\
+\item L'ensemble des solutions dans $\R$ de l'équation $x(1-x)\sin(x)=0$.\\
+\textbf{Réponse:}\underline{~~~~~~~~}\
+\item L'ensemble des circonférences qu'un cercle peut avoir si son rayon doit être un nombre naturel.\\
+\textbf{Réponse:}\underline{~~~~~~~~}\
+\end{parts}
+\vspace{-0.5cm}
+
+\begin{mysol}
+\begin{parts}
+\part Puisqu'on peut choisir n'importe quel nombre réel pour être la pente de la droite passant en $(1,2)$, et que l'ensemble des nombres réels est non dénombrable, il suit que l'ensemble décrit en (a) est non dénombrable.\
+\part Cet ensemble est nul autre que $\Z^3$, un ensemble dénombrable puisqu'il est le produit cartésien d'ensembles dénombrables.\
+\part À l'aide de l'argument de la diagonale de Cantor, on arrive à montrer qu'on ne peut pas énumérer cet ensemble, donc il est non dénombrable.\
+\part L'ensemble solution de cette équation est $\{n\pi:n\in\Z\}\cup\{1\}$. Une énumération possible de cet ensemble est $(1,0,\pi,-\pi,2\pi,-2\pi,\ldots)$. L'ensemble est donc dénombrable.\
+\part L'ensemble $\{2\pi, 4\pi,6\pi,\ldots\}$ est en bijection avec $\N$ via la fonction $f(n)=2\pi n$. C'est donc un ensemble dénombrable.
+\end{parts}
+\end{mysol}
+\question[5]
+Trouvez une fonction $f:\R\rightarrow \R\setminus\{2015\}$ qui est une bijection.
+\vspace{-0.5cm}
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[13cm]
+Il y a une infinité non dénombrable de bonnes réponses (pouvez-vous le montrer?). En voici une:
+\[f(x)=\begin{cases} x+1 & \mbox{si $x\in\{2015,2016,2017,\ldots\}$,}\\
+x&\mbox{sinon.}\end{cases}\]
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\newpage
+\question[5] Diego est un étudiant du cours STT-1500 à l'hiver 2015. Ayant passé la dernière fin de semaine à célébrer la St-Valentin avec sa copine, il n'a pas beaucoup étudié les probabilités. Il a donc décidé de répondre à la question \ref{denombrable} de façon aléatoire. Pour chaque sous-questions, Diego répondait \textbf{D} avec une probabilité de 1/2, sinon il répondait \textbf{ND}. En tenant compte de la façon dont les points sont attribués pour la question \ref{denombrable}, calculez la probabilité que Diego obtienne la note de 0 pour la question \ref{denombrable}.\\\
+%\begin{parts}
+%	\part[5] Calculez la probabilité que Dora ait répondu correctement à exactement 2 questions.\
+%	\begin{EnvFullwidth}
+%		\begin{solutionordottedlines}[19cm]
+%			Soient $B,M,A$ des symboles représentant respectivement une bonne réponse, un mauvaise réponse et une absence de réponse. L'ensemble fondamental de l'expérience aléatoire que Dora a réalisé est
+%			\[\Omega_{\text{Dora}}=\{(x_1,x_2,x_3,x_4,x_5):x_i\in\{B,M,A\}\forall i\in\intervalleentiers{1}{5}\}.\]
+%			On a donc que $\card{\Omega_{\text{Dora}}}=3^5$. Pour déterminer le nombre de cas favorables à l'événement \textit{obtenir exactement deux bonnes réponses}, on choisit les deux questions bien répondues par Dora, ce qui se fait de $\binom{5}{2}=10$ façons. Ensuite, nous avons deux possibilités de réponse pour les trois questions restantes, soient $M$ et $A$. Il y a donc $2^3=8$ choix possibles pour ces trois questions. Le principe fondamental du dénombrement nous permet d'affirmer qu'il y a $10\times 8=80$ cas favorables à l'événement considéré. Ces cas étant équiprobables, la probabilité cherchée est donc $\frac{80}{3^5}=\frac{80}{243}\approx 32,92\%.$
+%		\end{solutionordottedlines}
+%	\end{EnvFullwidth}
+%	\newpage
+%	\part[5] 
+	\begin{EnvFullwidth}
+		\begin{solutionordottedlines}[20cm]
+			Soient $B$ et $M$ des symboles représentant respectivement une bonne réponse et un mauvaise réponse. L'ensemble fondamental de l'expérience aléatoire que Diego a réalisé est
+			\[\Omega_{\text{Diego}}=\{(x_1,x_2,x_3,x_4,x_5):x_i\in\{B,M\}\forall i\in\intervalleentiers{1}{5}\}.\]
+			On a donc que $\card{\Omega_{\text{Diego}}}=2^5$. Pour déterminer le nombre de cas favorables à l'événement \textit{obtenir la note de 0 pour la question 1}, remarquons que Diego devra avoir répondu correctement à 0, 1 ou 2 questions. Il y a une seule façon d'obtenir aucune bonne réponse. Il y a 5 façons d'obtenir une bonne réponse, et il y a $\binom{5}{2}=10$ façons d'en obtenir deux. En effet, il suffit de choisir les questions bien répondues, et les réponses aux autres questions sont forcément mauvaises. Cela correspond à un total de 16 cas favorables à l'événement considéré. Ces cas étant équiprobables, la probabilité cherchée est donc $\frac{16}{2^5}=\frac{1}{2}= 50\%.$ 
+		\end{solutionordottedlines}
+	\end{EnvFullwidth}
+	%\newpage
+	%\part[4] Lors de la remise des examens, Dora et Diego s'apperçoivent qu'ils ont tous les deux obtenus exactement deux bonnes réponses. En tenant compte de la façon dont les points sont attribués pour la question 1, calculez la probabilité que la note sur 5 de Dora soit
+	%\begin{subparts}
+	%\subpart strictement inférieure à celle de Diego;\
+	%\subpart égale à celle de Diego;\
+	%\subpart strictement supérieure à celle de Diego.\\
+	%\end{subparts}
+	%\begin{EnvFullwidth}
+	%\begin{solution}
+	%Puisque Diego n'a obtenu que deux bonnes réponses, sa note à la question 1 est de 0. Comme la note minimale pour cette question est de 0, la probabilité que Dora obtienne une note strictement inférieure à celle de Diego est nulle. Cela répond à la question i.\\
+	%
+	%Considérons $(y_1,y_2,y_3)$ un triplet d'éléments de $\{M,A\}$ correspondant au résultat des trois questions que Dora n'a pas réussies. Ils sont au nombre de $2^3=8$. Pour avoir une note supérieure à celle de Diego, Dora doit avoir obtenu trois absences de réponse parmi ces trois questions, ou deux absences de réponses. Il n'y a qu'une façon d'obtenir trois absences de réponse, et il y a trois façons d'obtenir deux absences de réponse. Il y a donc 4 cas favorables à l'événement considéré. Ces cas étant équiprobables, Dora obtiendra une note supérieure à celle de Diego avec une probabilité de $\frac{4}{8}=\frac{1}{2}=50\%$. Cela répond à la question iii.\\
+	%
+	%La probabilité qu'elle ait une note égale à celle de Diego est égale à 1 moins la probabilité qu'elle ait une note strictement supérieure à celle de Diego moins la probabilité qu'elle ait une note strictement inférieure à celle de Diego. En effet, les trois événements décrits aux questions i, ii, et iii, sont mutuellement exclusifs et exhaustifs. La probabilité cherchée est don $1-\frac{1}{2}-0=\frac{1}{2}=50\%$. Cela répond à la question ii.
+	%\end{solution}
+	%\end{EnvFullwidth}
+	%%\item[] En tenant compte de la façon dont les points sont attribués pour la question 1, la stratégie de Noémie permet-elle d'espérer avoir un nombre de points supérieur, inférieur, ou égal au nombre de points que la stratégie de Diego nous donnera en moyenne? Justifiez.
+%\end{parts}
+\end{questions}
+\end{document}

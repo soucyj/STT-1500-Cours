@@ -1,0 +1,244 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{12 février 2025 (8\,h\,30 à 10\,h\,20)}
+\def\Session{Hiver 2024}
+\def\NomEvaluation{Examen 1}
+\def\Ponderation{35}
+
+% Lorsque le cours n'est pas à section multiple, indiquez le nom de l'enseignante ou de l'enseignant.
+\def\Enseignante{}
+\def\Enseignant{Jérôme Soucy}       
+
+% Ne rien mettre entre les accolades s'il n'y a pas de coordonnateur (ou coordonnatrice) pour le cours.
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+\documentclass{Solutionnaire}
+
+% Si vous avez des commandes personnalisées, vous pouvez les mettre dans un fichier .sty et l'inclure à l'aide de la commande \usepackage.
+%\usepackage{commandesJS}
+
+\usepackage{amsfonts}
+\usepackage{commandesJS}
+\usepackage{diffcoeff}
+\usepackage{xfrac}
+\usepackage{interval}
+%\usepackage{physics}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+% Define gamma function
+\pgfmathdeclarefunction{gamma}{1}{%
+	\pgfmathparse{2.506628274631*sqrt(1/#1)+ 0.20888568*(1/#1)^(1.5)+ 0.00870357*(1/#1)^(2.5)- (174.2106599*(1/#1)^(3.5))/25920- (715.6423511*(1/#1)^(4.5))/1244160)*exp((-ln(1/#1)-1)*#1}%
+}
+\usepackage{booktabs}
+\begin{document}
+\couverture
+\begin{questions}
+
+
+\question
+\begin{parts}
+\part Trouvez le coefficient de $x^2y^3z$ dans le développement de $(4x-3y+2z)^6$.
+\begin{sol}
+En utilisant le théorème multinomiale, on trouve que le coefficient cheché est:
+\[\frac{6!}{2!3!1!}(4)^2(-3)^3(2)^1=-\num{51840}.\]
+\end{sol}
+\part De combien de façons peut-on distribuer \(20\) bonbons identiques entre Pierre, Jean et Jacques, en s'assurant que chacun reçoive au moins \(4\) bonbons ?
+\begin{sol}
+On commence par en distribuer 4 à chacun. Il reste alors 8 bonbons à distribuer sans contrainte. Cela correspond au nombre de solutions dans $\N$ à l'équation $x+y+z=8$. Nous avons vu en classe qu'il y avait $\binom{8+2}{2}=45$ solutions à cette équation. C'est donc le nombre de distributions cherché.
+\end{sol}
+\part Vous jouez à pile ou face \(100\) fois et choisissez toujours pile. Quelle est la probabilité que votre deuxième succès survienne au cinquième lancer ?
+\begin{sol}
+Le nombre de cas favorable à cet événement correspond au nombre de vecteurs à 5 composantes dont la cinquième composante est $P$ et pour lesquels exactement une des quatre premières composantes est un $P$. Il y a quatre manières de placer ce $P$, il y a donc 4 cas favorables à cet événement. Notons qu'il y a $2^5=32$ éléments dans l'espace fondamental de cette expérience aléatoire, ce qui signifie que la probabilité cherchée est de $\frac{4}{32}=\frac{1}{8}$.
+\end{sol}
+\part Vous jouez à pile ou face \(100\) fois en choisissant toujours pile. Sachant que votre premier succès est survenu au deuxième lancer, quelle est la probabilité que votre deuxième succès survienne au cinquième lancer ?
+\begin{sol}
+Pour que cet événement survienne, il faut et il suffit que $F$ soit obtenu aux troisième et quatrième lancers et que $P$ soit obtenu au cinquième. En utilisant la propriété de multiplication des probabilités et l'indépendance des lancers, on trouve que la probabilité cherchée est de $\frac{1}{2}\cdot\frac{1}{2}\cdot\frac{1}{2}=\frac{1}{8}$.
+\end{sol}
+\part Vous choisissez 3 cartes au hasard d'un paquet régulier de 52 cartes. Quelle est la probabilité de piger 3 cartes d'une même couleur? On rappelle qu'il y a 4 couleurs dans un jeu de cartes : pique, c\oe ur, carreau et trèfle.
+\begin{sol}
+On choisit la couleur parmi les quatre couleurs possibles. Ensuite, pour les treize cartes de la couleur choisie, on en sélectionne trois. Ainsi, la probabilité cherchée est:
+\[\frac{\binom{4}{1}\binom{13}{3}}{\binom{52}{3}}=\frac{286}{5525}=\frac{22}{425}\approx\SI{5,18}{\percent}.\]
+\textbf{Remarque:} À titre informatif, au \emph{Stud}, une variante du poker, chaque joueur reçoit trois cartes : deux privées, visibles uniquement par leur propriétaire, et une face ouverte, visible par tous. À ce jeu, c'est donc en moyenne une fois à toutes les vingt mains que vous recevrez trois cartes de la même couleur. Si vous attendez que cela arrive, vous ne jouerez pas beaucoup!
+\end{sol}
+\part Vous lancez deux dés équilibrés. Votre ami vous annonce que la somme des dés est supérieure ou égale à \(10\). Quelle est la probabilité que vous ayez obtenu deux six ?
+\begin{sol}
+Soit $A$ l'événement <<\,Obtenir deux six\,>> et $B$ l'événement <<\,Obtenir une somme d'au moins dix\,>>. Dans le modèle discret des probabilités, nous avons que $\P{A|B}=\frac{\card{A\cap B}}{\card{B}}$. Les événements élémentaires appartenant à $B$ sont : $(4,6),(6,4),(5,5),(5,6),(6,5)$ et $(6,6)$. Le seul événement élémentaire appartenant à $A\cap B$ est $(6,6)$. Il y a donc une chance sur six que l'événement se produise étant donné l'information fournie.
+\end{sol}
+\part Vous êtes inscrit à cinq cours distincts. Chaque jour, du lundi au vendredi, vous sélectionnez au hasard l'un de ces cinq cours pour l'étudier. Quelle est la probabilité que, sur l'ensemble des cinq jour d'une semaine, chacun des cinq cours ait été choisi au moins une fois ?
+\begin{sol}
+Notons les cours $A,B,C,D,E$ et le cours étudié la $i\ap{ième}$ journée de la semaine par $J_i$. Ici, on pourrait décrire l'espace fondamental de la manière suivante:
+\[\Omega=\{(J_1,J_2,J_3,J_4,J_5):J_i\in\{A,B,C,D,E\}\text{~pour~}i\in\{1,2,3,4,5\}\}.\]
+Comme chaque journée on choisit un cours parmi $5$, il y a $5^5$ éléments dans $\Omega$. Puisqu'il y a cinq journées d'étude et cinq cours à étudier, le nombre de cas favorables à l'événement qui consiste à étudier chaque cours au moins une fois est simplement le nombre de permutation de 5 éléments, soit $5!=120$. La réponse cherchée est donc $\frac{120}{5^5}=\frac{24}{625}=\num{0,0384}.$
+
+\textbf{Remarque:} Les étudiants et étudiantes ayant pris le temps de compléter le document préparatoire à l'examen 1 ont sans doute remarqué la similitude entre cette question et celle portant sur la probabilité que le tricheur, dans le jeu-questionnaire \emph{Le Tricheur}, ne soit jamais le même au cours d'une semaine donnée. C'est exactement la même probabilité dans les deux cas, seul le contexte diffère.
+\end{sol}
+\end{parts}
+\newpage
+\question Les actions de deux entreprises, AlphaCorp et BetaInc, sont suivies par un analyste financier. AlphaCorp représente 40\% du portefeuille d'un investisseur, tandis que BetaInc en représente 60\%. Chaque jour, une action peut soit augmenter (A), stagner (S) ou diminuer (D) en valeur. Les probabilités de ces variations dépendent de l'entreprise concernée et sont données dans le tableau ci-dessous.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\multicolumn{4}{c}{Probabilités de variation des actions} \\ \midrule
+               & Augmentation (A) & Stagnation (S) & Diminution (D) \\ \cmidrule(l){2-4} 
+AlphaCorp      & 0,50             & 0,30           & 0,20           \\
+BetaInc        & 0,40             & 0,35           & 0,25           \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Remarque :} Définissez clairement tous les événements utilisés dans vos calculs. Les événements déjà introduits peuvent être réutilisés dans les sous-questions suivantes sans nécessiter une nouvelle définition.
+\begin{parts}
+    \part[8] Quelle est la probabilité qu'une action prise au hasard dans le portefeuille augmente en valeur lors d'une journée donnée ? Après l'avoir justifiée, écrivez votre réponse arrondie à 3 chiffres après le séparateur décimal dans l'encadré ci-dessous.
+    \begin{sol}
+    Considérons les événements suivants:
+    \begin{itemize}
+    \item[$E=$] L'action choisie en est une de la compagnie AlphaCorp;
+    \item[$F=$] L'action choisie en est une de la compagnie BetaInc;
+    \item[$A=$] L'action choisie augmente en valeur la journée considérée.
+    \end{itemize}
+    Nous souhaitons calculer $\P{A}$. D'après la loi des probabilités totales:
+    \begin{align*}
+    \P{A}&=\P{A|E}\P{E}+\P{A|F}\P{F}\\
+    	&=\num{0,50}\cdot\num{0,40}+\num{0,40}\cdot\num{0,60}\\
+    	&=\num{0,2}+\num{0,24}\\
+    	&=\num{0,44}.
+    \end{align*}
+    La réponse cherchée est donc $\num{0,44}$.
+    \end{sol}
+%    \newpage
+    \part[8] Un investisseur remarque qu'une action de son portefeuille a augmenté en valeur aujourd'hui. Quelle est la probabilité qu'il s'agisse d'une action de AlphaCorp ?
+\begin{sol}
+On cherche $\P{E|A}$. D'après le théorème de Bayes, nous avons que
+\begin{align*}
+\P{E|A} &=\frac{\P{A|E}\P{E}}{\P{A|E}\P{E}+\P{A|F}\P{F}}\\
+	&=\frac{\num{0,50}\cdot\num{0,40}}{\num{0,50}\cdot\num{0,40}+\num{0,40}\cdot\num{0,60}}\\
+	&=\frac{\num{0,2}}{\num{0,2}+\num{0,24}}\\
+	&=\frac{\num{0,2}}{\num{0,44}}\\
+	&\approx\num{0,455}.
+\end{align*}
+\end{sol}
+\end{parts}
+\newpage
+\question
+\begin{parts}
+\part[3] Un investisseur analyse la performance de ses placements et s’intéresse aux variations du cours d’une action. Il définit les deux événements suivants :  
+
+\begin{itemize}
+    \item $A$ : « L’action a augmenté de valeur aujourd’hui. »
+    \item $B$ : « L’action a clôturé au-dessus de sa moyenne mobile des 10 derniers jours. »
+\end{itemize}
+
+À partir des données historiques, il estime les probabilités suivantes :  
+\[
+\P{A} = \num{0,6}, \quad \P{B} = \num{0,5}, \quad \P{A \cap B} = \num{0,35}.
+\]
+Vérifiez si les événements $A$ et $B$ sont indépendants.
+\begin{sol}
+Deux événements $A$ et $B$ sont indépendants si $\P{A\cap B}=\P{A}\cdot\P{B}$. Dans le cas présent, $\P{A\cap B}=\num{0,35}$ et $\P{A}\cdot\P{B}=\num{0,3}$. Par conséquent, les événements $A$ et $B$ ne sont pas indépendants.
+\end{sol}
+\part[2] Supposons que $A,B$ et $C$ soient des événements tels que $\P{A\cap B\cap C}=0$. Cochez l'énoncé vrai parmi les suivants. Aucune justification n'est requise.
+\begin{checkboxes}
+\choice $A$ et $B$ sont incompatibles
+\choice $A$ et $B$ sont mutuellement exclusifs
+\choice $A$ et $B$ sont indépendants
+\choice $\P{A\cap B\cap C}=\P{A}\cdot\P{B}\cdot\P{C}$
+\CorrectChoice Les quatre énoncés précédents sont faux
+\end{checkboxes}
+\begin{sol}
+   Considérons une expérience aléatoire consistant à lancer un dé régulier à 6 faces. On définit les trois événements suivants :  
+
+\begin{itemize}
+    \item $A$ : « Le dé tombe sur la face $1$ »
+    \item $B$ : « Le dé tombe sur un nombre impair »
+    \item $C$ : « Le dé tombe sur un nombre pair »
+\end{itemize}
+Les événements \( A \) et \( B \) ne sont manifestement pas incompatibles, puisque \( A \subset B \) et \( A \) est non vide. Par ailleurs, être mutuellement exclusifs est synonyme d’être incompatibles. Le deuxième choix proposé est donc incorrect. De plus, \( A \) et \( B \) ne sont pas indépendants, car \(\P{A\cap B} = \P{A} = \frac{1}{6},\) tandis que 
+\(
+\P{A} \cdot \P{B} = \frac{1}{6} \cdot \frac{1}{2} = \frac{1}{12}.
+\) Pour que \( A \) et \( B \) soient indépendants, ces deux quantités devraient être égales, ce qui n’est pas le cas. Enfin, \(\P{A\cap B\cap C} = 0\) et \[
+\P{A} \cdot \P{B} \cdot \P{C} = \frac{1}{6} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{24}.
+\] L’égalité attendue n’est donc pas vérifiée. Par conséquent, c’est le dernier énoncé qui est vrai.
+
+\end{sol}
+\newpage
+\part[5] Soit $A$ et $B$ deux événements incompatibles vérifiant $A\cup B=\Omega$, où $\Omega$ est l'espace fondamental d'une expérience aléatoire $\mathcal{E}$. Soit $C$ un événement incompatible avec $A$, mais pour lequel on sait que $\P{B\cap C}=\P{A}$ et $\P{C}=\frac{1}{4}$. Calculez $\P{B}$.
+\end{parts}
+\begin{sol}
+On comprend que l'incompatibilité de $A$ et $B$ jumelé au fait que $A\cup B=\Omega$ signifie que $B=\comp{A}$. Comme $C$ est incompatible avec $A$, il suit que $C\subseteq B$, d'où $\P{B\cap C}=\P{C}$. Ainsi,
+\begin{align*}
+1&=\P{\Omega}\\
+&=\P{A\cup \comp{A}}\\
+&=\P{A\cup B}\\
+&=\P{A}+\P{B}\\
+&=\P{B\cap C}+\P{B}\\
+&=\P{C}+\P{B}\\
+&=\frac{1}{4}+\P{B},
+\end{align*}
+d'où $\P{B}=\frac{3}{4}$.
+\end{sol}
+\newpage
+\question
+Achille et Basile jouent au jeu suivant : ils retournent, à tour de rôle, les cartes d'un paquet classique de 52 cartes, Achille commençant. \textbf{Chaque joueur utilise son propre paquet de carte.}
+
+\begin{itemize}
+    \item Lorsqu'Achille retourne une carte, il tente d'en deviner la couleur parmi c\oe ur, carreau, trèfle et pique.
+    \item Lorsque c'est le tour de Basile, celui-ci doit deviner précisément de quelle carte il s'agit (par exemple l'as de trèfle).
+\end{itemize}
+
+Achille possède une mémoire de poisson : il choisit une couleur au hasard sans tenir compte des cartes déjà pigées. En revanche, Basile adopte une stratégie plus rationnelle : il sélectionne aléatoirement une carte parmi celles qui n'ont pas encore été révélées. Dès qu'un joueur devine correctement, il est déclaré gagnant et la partie est terminée.
+
+\begin{parts}
+\part[3] Sommes-nous certains qu'un gagnant aura été déterminé au plus tard lorsque toutes les cartes des paquets auront été révélées?
+\begin{sol}
+Si Basile n'a pas correctement deviné une carte parmi les 51 premières qu'il aura retourné, puisqu'il connaît ces 51 cartes, il pourra déduire la dernière carte du paquet. Ainsi, un gagnant sera assurément déclaré au cours de la partie.
+\end{sol}
+\part[3] Quelle est la probabilité que Basile soit déclaré gagnant lorsqu'il retourne une carte pour la première fois? Définissez clairement tous les événements utilisés dans vos calculs. Les événements déjà introduits peuvent être réutilisés à la prochaine sous-question sans nécessiter une nouvelle définition.
+\begin{sol}
+Définissions l'événement $G_k=$ <<\,Basile est déclaré gagnant lors de sa $k\ap{\text{ième}}$ prédiction.\,>>
+Pour que l'événement $G_1$ se réalise, il faut et il suffit qu'Achille rate à sa première tentative et que Basile réussisse. Ainsi, $\P{G_1}=\frac{3}{4}\cdot\frac{1}{52}=\frac{3}{208}$.
+\end{sol}
+\newpage
+\part[8] Quelle est la probabilité que lors d'une partie donnée, Basile soit déclaré gagnant? Pour obtenir la valeur exacte sous une forme close, vous aurez sans doute besoin d'utiliser la formule
+$$\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r},$$
+qui ressemble à une formule de votre aide-mémoire, mais qui est valable pour tous les $r\neq 1$ et les $n\in\N$.
+\begin{sol}
+Pour $k \in \{1,2,\ldots,52\}$, considérons les événements suivants :
+\begin{itemize}
+    \item $A_k$ : Le vecteur décrivant les $k$ premières tentatives d'Achille est $(E,E,E,\ldots, E)$,
+    \item $B_k$ : Le vecteur décrivant les $k$ premières tentatives de Basile est $(\underbrace{E,E,E,\ldots, E}_{k-1},R)$.
+\end{itemize}
+
+Ici, $E$ représente un échec à prédire correctement ce qui doit être prédit par le joueur concerné, alors que $R$ correspond à une réussite. Nous avons :
+\[
+\P{G_k} = \P{A_k} \P{B_k}.
+\]
+
+De plus, nous avons :
+\[
+\P{A_k} = \left(\frac{3}{4}\right)^k.
+\]
+
+Calculons $\P{B_k}$ :
+\begin{align*}
+\P{B_1} &= \frac{1}{52},\\
+\P{B_2} &= \frac{51}{52} \cdot \frac{1}{51} = \frac{1}{52},\\
+\P{B_3} &= \frac{51}{52} \cdot \frac{50}{51} \cdot \frac{1}{50} = \frac{1}{52},\\
+&\quad \vdots\\
+\P{B_k} &= \frac{51}{52} \cdot \frac{50}{51} \cdots \frac{53-k}{54-k} \cdot \frac{1}{53-k} = \frac{1}{52}.
+\end{align*}
+Pour évaluer la probabilité que Basile soit déclaré gagnant durant la partie, nous devons évaluer $\P{\cup_{i=1}^{52}G_i}$. Comme les événements $G_i$ sont incompatibles, la probabilité cherchée est simplement $\sum_{i=1}^{52}\P{G_i}$. Nous avons que
+\begin{align*}
+\sum_{i=1}^{52}\P{G_i}&=\sum_{i=1}^{52} \P{A_i} \P{B_i}\\
+&=\sum_{i=1}^{52}\left(\frac{3}{4}\right)^i\frac{1}{52}\\
+&=\frac{1}{52}\left(-1+\sum_{i=0}^{52}\left(\frac{3}{4}\right)^i\right)\\
+&=\frac{1}{52}\left(-1+\frac{1-\left(\frac{3}{4}\right)^{53}}{1-\frac{3}{4}}\right)\\
+&=\frac{1}{52}\left(3-4\left(\frac{3}{4}\right)^{53}\right)\\
+&\approx\SI{5,77}{\percent}.
+\end{align*}
+\end{sol}
+\end{parts}
+\end{questions}
+\end{document}

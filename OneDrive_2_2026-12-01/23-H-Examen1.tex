@@ -1,0 +1,68 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{7 février 2023 de 8 h 30 à 10 h 20}
+\def\Session{Hiver 2023}
+\def\NomEvaluation{Examen 1}
+\def\Ponderation{35}
+
+\def\Enseignante{} % Lorsque le cours n'est pas à section multiple,
+                             % indiquez le nom de l'enseignante.
+\def\Enseignant{Jérôme Soucy}       % Lorsque le cours n'est pas à section
+                        % multiple, indiquez le nom de l'enseignant
+						
+\def\Directives{
+	\begin{enumerate}
+		\item Assurez-vous que vous avez correctement identifié votre copie (prénom, nom, NI et section). Inscrivez vos initiales au bas de chacune des pages 2 à \numpages.
+		\item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+		\item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur \numpages~pages. Cette \'evaluation sera notée sur \numpoints~points.
+		\item Le verso des feuilles peut être utilisé comme brouillon, \textbf{mais il ne sera pas corrigé}.
+		\item La dernière page de l'examen peut être utilisée comme brouillon ou pour compléter une solution. Par exemple, si vous souhaitez y poursuivre la solution de la question 1, \textbf{indiquez dans la zone de réponse de la question 1 que la suite se trouve à la dernière page}.
+		\item Aucune page de cet examen (y compris la page \numpages) ne doit être débrochée.
+		\item Sauf indication contraire, {\bf vous devez justifier votre raisonnement}.
+		%\item Une feuille de résultats choisis sera distribuée avec l'examen.
+		\item Les seuls documents autorisés  durant l'examen sont la feuille de formules distribuée avec l'examen ainsi que votre aide-mémoire \textbf{manuscrit} d'une feuille de format lettre recto-verso.
+		\item Une calculatrice parmi les modèles suivants est autorisée: HP 20S, HP 30S, HP 32S2, HP 33S, HP 35S, TI-30Xa, TI-30XIIB, TI-30XIIS, TI-36X**, TI-30X MultiView (XS ou XB), BA35, EL-531**, EL-535, EL-W535, EL-W535X, EL-535XG, EL-546**, EL-
+510 R**, EL-520**, FX-260, FX-300 ES Plus, FX-300 MS, FX-300 W Plus, FX-350 MS,
+FX-991 MS, FX-991ES, FX-991ES PLUS, FX-991ES PLUS C, FX-991ES PLUS 2. Les ** peuvent être remplacées par n'importe quel numéro.
+ 		\item À moins d'un avis contraire, vous devez écrire des valeurs exactes et non des valeurs numériques approchées. Par exemple, si $x^2=2$ et $x>0$, vous devez écrire $x=\sqrt{2}$ plutôt que  $x\approx \SI{1,414}{}$.
+        \item Les fonctions trigonométriques doivent être évaluées aux angles remarquables. Par exemple, on doit pouvoir remarquer que $\cos\tfrac{\pi}{3}=\tfrac{1}{2}$.
+	\end{enumerate}
+	}
+\documentclass{Gradescope}  % On précise la classe utilisée
+\usepackage{commandesJS}
+
+
+\usepackage{multicol}
+
+
+\begin{document}
+\begin{questions}
+\question Dans le jeu \textit{Magic The Gathering}, un paquet est composé de 60 cartes. Parmi ces 60 cartes, on retrouve 20 cartes appelées \textit{Terrain}.
+\begin{parts}
+    \part[5] Pour débuter la partie, un joueur pige 7 cartes pour former sa main de départ. Quelle est la probabilité qu'une main de départ ne contienne aucune carte de type Terrain?
+    \vfill
+    \part[5] Dans le paquet de 60 cartes de Pedro, on retrouve exactement quatre cartes identiques appellées \textit{Paladin du Nord}. Quelle est la probabilité que la main de départ de Pedro (qui contient 7 cartes) contienne au moins un Paladin du Nord?
+    \vfill
+    \part[5] Sachant que la main de 7 cartes de Pedro ne contient aucune carte de type \textit{Terrain}, quelle est la probabilité qu'elle contienne au moins un Paladin du Nord?
+    \vfill
+\end{parts}
+\newpage
+\question Vous pigez une main de 4 cartes choisies au hasard d'un paquet régulier de 52 cartes.$\heartsuit$
+\begin{parts}
+    \part[5] Quelle est la probabilité d'avoir exactement une paire? Cela signifie que vous avez piger une main de la forme $X_1,X_2,Y,Z$ où $X_1$ et $X_2$ sont des cartes de même valeur (par exemple le 3 de carreau et le 3 de pique), alors que $Y$ et $Z$ sont des cartes de valeurs différentes de $X_1$ et $X_2$ et ne constitue pas une paire.
+
+    Par exemple, $3\heartsuit,3\spadesuit,4\spadesuit,9\heartsuit$ est une main qui respecte les conditions alors que $3\heartsuit,3\spadesuit,4\spadesuit,4\diamondsuit$ ne les respecte pas.
+    \part[5] Quelle est la probabilité d'avoir une main où toutes les couleurs (pique, c\oe ur, carreau, trèfle) sont présentes?
+    \part[5] Quelle est la probabilité de ne piger que des cartes rouges (c\oe ur ou carreau)?
+    \part[5] Soit les événements suivants :
+        \begin{align*}
+            A&=\text{Piger une main où toutes les couleurs sont présentes;}\\
+            A&=\text{Piger une main où toutes les couleurs sont présentes;}
+        \end{align*}
+    Est-ce que ces événements sont indépendants? Justifiez.
+\end{parts}
+
+\end{questions}
+\newpage
+	Vous pouvez poursuivre une solution sur cette page ou l'utiliser comme brouillon. \textbf{Dans tous les cas, veuillez ne pas la débrocher.} Si vous poursuivez une solution, indiquez dans la zone de réponse de la question concernée que la suite se trouve ici.
+\end{document}

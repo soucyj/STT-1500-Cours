@@ -1,0 +1,144 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{18 avril 2023 de 8\,h\,30 à 10\,h\,20}
+\def\Session{Hiver 2023}
+\def\NomEvaluation{Examen 3}
+\def\Ponderation{35}
+
+\def\Enseignante{} % Lorsque le cours n'est pas à section multiple,
+                             % indiquez le nom de l'enseignante.
+\def\Enseignant{Jérôme Soucy}       % Lorsque le cours n'est pas à section
+                        % multiple, indiquez le nom de l'enseignant
+
+\def\Coordonnatrice{}	% Ne rien mettre entre les accolades si
+                        % l'enseignant ou l'enseignante coordonne le cours
+\def\Coordonnateur{}	% Ne rien mettre entre les accolades si l'enseignant
+                        % ou l'enseignante coordonne le cours
+
+\def\SectionA{}	% Ne rien mettre entre les accolades s'il s'agit
+\def\SectionB{}         % d'un cours à section unique. Mettre le nom de
+\def\SectionC{}     % chacun des enseignants et enseignantes entre
+\def\SectionD{}         % les accolades. Une case à cocher sera générée pour
+\def\SectionE{}         % chacune des sections (dès qu'il y en a 2)
+
+\def\PapierLegal{}		% Écrire quelque chose entre les accolades pour 
+                        % imprimer sur du papier de formal légal.
+						% Le formal légal n'est pas recommandé pour les
+						% cours du SSE. Parfois les surveillants
+						% n'ont pas accès à ce format de papier.
+						
+\def\Directives{
+	\begin{enumerate}
+		\item Assurez-vous que vous avez correctement identifié votre copie (\textsc{prénom}, \textsc{nom} et \textsc{ni}). Inscrivez vos initiales au bas de chacune des pages 2 à \numpages. 
+		\item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+		\item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur \numpages~pages. Cette \'evaluation sera notée sur \numpoints~points.
+		\item Le verso des feuilles peut être utilisé comme brouillon ou pour poursuivre une solution. \textbf{Si vous l'utilisez, indiquez-le clairement au recto.}
+		\item Aucune page de cet examen ne doit être dégrafée.
+		\item Sauf indication contraire, vous devez détailler la démarche menant à votre réponse.
+		\item Une feuille de résultats choisis ainsi qu'une feuille de formules sera distribuée avec l'examen.
+		%\item Les seuls documents autorisés  durant l'examen sont les tables de Pythagore, qui vous seront distribuées.
+		\item Une calculatrice figurant sur la liste des modèles autorisés par la \textsc{fsg} est permise. L'étudiant(e) est réputé(e) en avoir pris connaissance avant l'examen.
+% 		\item Dans tous les cas où c'est possible, vous devez écrire la valeur exacte et non une valeur numérique approchée (par exemple, si $x^2=2$ et $x>0$, vous devez écrire $x=\sqrt{2}$ plutôt que  $x\approx 1,414$).
+	\end{enumerate}
+	}
+\documentclass{Gradescope}  % On précise la classe utilisée
+%\usepackage{libertine}      % Facultatif : utilisation de la police Libertine
+\usepackage[output-decimal-marker={,}]{siunitx} % Facultatif : paquet pour gérer les unités
+\usepackage{commandesJS}
+\usepackage{relsize}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{Justification}{
+  breakable,
+  enhanced,
+  colback=white,
+  colframe=black,
+  title={\large Justification},
+  width=\linewidth,
+}
+\usepackage{tabularx}
+\usepackage{booktabs,xfrac}
+\usepackage{url,relsize}
+
+\begin{document}
+\couverture
+\begin{questions}
+\question Ci-dessous est représentée la fonction de masse conjointe de deux variables aléatoires $X$ et $Y$.
+\begin{center}
+    \begin{tabular}{|
+    >{\columncolor[HTML]{C0C0C0}}c |c|l|l|}
+    \hline
+      & \cellcolor[HTML]{C0C0C0}$X=0$ & \cellcolor[HTML]{C0C0C0}$X=1$ & \cellcolor[HTML]{C0C0C0}$X=2$ \\ \hline
+    $Y=-1$ & $\sfrac{1}{9}$                & $\sfrac{1}{6}$                & $0$                           \\ \hline
+    $Y=0$  & $\sfrac{2}{9}$                & $0$                           & $\sfrac{1}{9}$                \\ \hline
+    $Y=1$  & $0$                           & $\sfrac{1}{6}$                & $\sfrac{2}{9}$                \\ \hline
+    \end{tabular}
+\end{center}
+Pour chacune des sous-questions (a) à (f) ci-dessous, écrivez uniquement la réponse dans l'encadré. Donnez-la sous forme de fraction irréductible ou arrondie $4$ chiffres après le séparateur décimal.
+
+\begin{parts}
+    \part[1] Que vaut $\P{Y=-1}$? \boite{2}{1}
+    \part[2] Que vaut $\P{Y=-1|X=0}$? \boite{2}{1}
+    \part[2] Que vaut $\P{X>0|Y>0}$? \boite{2}{1}
+    \part[2] Que vaut $\P{X+Y=1}$? \boite{2}{1}
+    \part[2] Que vaut l'espérance de $X$? \boite{2}{1}
+    \part[2] Est-ce que $X$ et $Y$ sont indépendantes? Répondez par \textsc{vrai} ou \textsc{faux}. \boite{4}{1}
+    \part[4] Calculez la covariance des variables aléatoires $X$ et $Y$. Laissez les traces de vos calculs et écrivez votre réponse dans l'encadré au bas de cette page.
+    \vfill
+    $\Cov{X,Y}=$~\boite{3}{1}
+\end{parts}
+
+\newpage
+\question Une variable aléatoire $X$ possède $M(t)=\left(1-\frac{t}{2}\right)^{-1}$ comme fonction génératrice des moments.
+\begin{parts}
+\part[4] Donnez l'espérance et la variance de $X$ en justifiant votre raisonnement.
+\vfill
+\part[6] À l'aide d'une méthode vue en classe, estimez la variance de la variable aléatoire $Y$ définie par $Y=\sin(X)$. Écrivez votre réponse arrondie à quatre chiffres après le séparateur décimal dans la case au bas de cette page.
+\vfill
+Réponse:~\boite{3}{1}
+\end{parts}
+\newpage
+\question Le volume d'un cylindre de rayon $R$ et de hauteur $H$ correspond à $\pi R^2H$. Supposons que $R$ a pour fonction de densité $f_R(r)$, qui est définie comme suit:
+\[
+f_R(r)=\begin{cases}
+2r^{-3}&\text{si~$r\in\intfo{1}{\infty}$},\\
+0&\text{sinon.}
+\end{cases}\]
+Supposons que $H\sim \text{exponentielle}\,(2)$. On fait l'hypothèse que $R$ et $H$ sont des variables aléatoires indépendantes. On supposera de plus que $V$ est une variable aléatoire correspondant au volume du cylindre de rayon $R$ et de hauteur $H$.
+\begin{parts}
+\part[8] Calculez $\P{V\geq 1}$. Dans l'encadré au bas de cette page, inscrivez votre réponse arrondie à 4 chiffres après le séparateur décimal.
+\vfill
+Réponse : \boite{3}{1}
+\newpage
+\part[5] L'espérance de $V$ existe-t-elle? Si oui, calculez-la. Sinon, justifiez pourquoi elle n'existe pas.
+\end{parts}
+\vfill
+\question Répondez par \textsc{vrai} ou \textsc{faux} (dans l'encadré) aux questions suivantes. Aucune justification requise.
+\begin{parts}
+    \part[2] Soit $X$ et $Y$ des variables aléatoires i.i.d. suivant une exponentielle de paramètre $\lambda$. Alors $X+Y\sim \text{gamma}\,(2,2\lambda)$.\\
+    \boite{2}{1}
+    \part[2] Soit $X$ et $Y$ des variables aléatoires i.i.d. telles que $X\sim N(20,8)$ et $Y\sim N(5,2)$. Alors $2X-3Y\sim N(25,10)$.\\
+    \boite{2}{1}
+    \part[2] Soit $X$ et $Y$ des variables aléatoires absolument continues dont la densité conjointe est donnée par $f(x,y)$ pour $(x,y)\in\R^2$. Alors
+    \[\P{\min\{X,Y\}\leq z}=1-\int_{z}^{\infty}\int_{z}^{\infty}f(x,y)\,dxdy.\]
+    \boite{2}{1}
+    \part[2] Soit $X$ une variable aléatoire qui suit une Bernoulli de paramètre $p$. Alors le $2023^{\text{e}}$ moment par rapport à l'origine de $X$ est $p$.\\
+    \boite{2}{1}
+    \part[2] Soit $X$ une variable aléatoire uniforme sur l'intervalle $(0,6)$. Alors le $2^{\text{e}}$ moment central de $X$ est $3$.\\
+    \boite{2}{1}
+\end{parts}
+
+
+\newpage
+\question Lors de l'examen 2 du cours STT-1500 à l'hiver 2023, la moyenne des notes (sur 100) des $81$ étudiants qui ont fait l'examen était de $60$ et l'écart-type de $17$. Nous ferons l'hypothèse que la distribution des notes de cet examen suit une loi normale.
+\begin{parts}
+\part[6] Quel est le $75^{\text{e}}$ centile de cette distribution? Dans l'encadré au bas de cette page, inscrivez votre réponse arrondie à l'entier le plus près.
+\vfill
+Réponse : \boite{3}{1}
+\newpage
+\part[6] Notons $X_1,X_2,X_3,X_4$ et $X_5$, cinq variables aléatoires indépendantes et identiquement distribuées qui suivent la loi normale décrite au début de la question. Quelle est la probabilité que ces cinq variables aléatoires prennent toutes des valeurs supérieures ou égales à la note de passage, qui était de 50\%? Dans l'encadré au bas de cette page, inscrivez votre réponse arrondie à 4 chiffres après le séparateur décimal.
+\vfill
+Réponse : \boite{3}{1}
+\end{parts}
+\end{questions}
+\end{document}

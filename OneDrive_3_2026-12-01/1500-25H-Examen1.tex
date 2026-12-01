@@ -1,0 +1,163 @@
+\def\SigleNumero{STT-1500}
+\def\NomCours{Probabilités}
+\def\DateEvaluation{19 février 2025 de 12\,h\,30 à 14\,h\,20}
+\def\Session{Hiver 2025}
+\def\NomEvaluation{Examen 1 (Reprise)}
+\def\Ponderation{35}
+
+% Pour faire apparaître les informations d'identification d'un étudiant lors d'une reprise (préférable pour les reprises de la FSG).
+\def\NomEtudiant{}
+\def\MatriculeEtudiant{}
+\def\InitialesEtudiant{}
+
+% Lorsque le cours n'est pas à section multiple, indiquez le nom de l'enseignante ou de l'enseignant.
+\def\Enseignante{}
+\def\Enseignant{Jérôme Soucy}       
+
+% Ne rien mettre entre les accolades s'il n'y a pas de coordonnateur (ou coordonnatrice) pour le cours.
+\def\Coordonnatrice{}
+\def\Coordonnateur{}
+
+% Ne rien mettre entre les accolades s'il s'agit d'un cours à section unique. Mettre le nom de chacun des enseignants et enseignantes entre les accolades. Une case à cocher sera générée pour chacune des sections (dès qu'il y en a au moins 2).
+\def\SectionA{}
+\def\SectionB{}
+\def\SectionC{}
+\def\SectionD{}
+\def\SectionE{}
+\def\SectionF{}
+\def\SectionG{}
+
+\def\Directives{
+	\begin{enumerate}
+            \ifdefempty{\SectionA}{}{\item Cochez la case qui correspond à votre section.}
+            \item Vérifiez que votre questionnaire comporte \numquestions~questions réparties sur \numpages~pages, incluant la page couverture. Cette évaluation sera notée sur \numpoints~points et vaut pour \Ponderation\,\% de votre note de session.
+            \item Inscrivez votre prénom suivi de votre nom, dans l'encadré prévu à cet effet. Inscrivez aussi vos initiales au bas de chacune des pages 2 à~\numpages.
+            \item Déposez une carte d'identité avec photo sur le coin du bureau où vous rédigez l'examen.
+            \item Ne surlignez pas vos réponses ou d'autres éléments pertinents de votre démarche.
+            \item \textbf{Si vous manquez d'espace pour rédiger la réponse d'une question, vous devez utiliser le verso de la feuille où se trouve la question concernée. Le cas échéant, assurez-vous d'indiquer au recto que la suite de la réponse se trouve au verso. Dans le cas contraire, nous ne corrigerons pas le verso}.
+            \item Aucune page de cet examen ne doit être dégrafée. \textbf{N'insérez aucune feuille dans l'examen.}
+            \item {\bf Sauf indication contraire, vous devez justifier chacune des étapes du raisonnement qui mène à la réponse que vous avez obtenue}.
+            %\item Vous avez droit à un aide-mémoire \textbf{manuscrit} d'une feuille de format lettre (8"1/2 par 11") recto-verso. Les documents imprimés (par exemple ceux produits à l'aide d'une tablette) ne sont pas autorisés.
+            \item Un aide-mémoire vous sera distribué avec l'examen.
+            \item Une calculatrice autorisée par la Faculté des sciences et génie est permise. Elle doit figurer parmi les modèles suivants : HP 20S, HP 30S, HP 32S2, HP 33S, HP 35S, TI-30Xa, TI-30XIIB, TI-30XIIS, TI-36X*, TI-30X MultiView (XS ou XB), BA35, EL-531*, EL-535, W535, EL-W535*, EL-546**, EL-510*, EL-520*, FX-260, FX-300 ES Plus, FX-300 MS, FX-300 W Plus, FX-350 MS, FX-991 MS, FX-991ES et FX-991ES PLUS, FX-991ES PLUS C, FX-991ES PLUS 2. N'importe quelles lettres peut remplacer l'astérisque.
+ %           \item Lorsque la réponse est une probabilité, donnez la valeur exacte ou arrondissez la réponse finale à quatre chiffre après le séparateur décimal.
+	\end{enumerate}
+	}
+
+% L'option "verso" permet d'avoir une page blanche après chaque page de l'examen original. Cela est nécessaire si on souhaite numériser l'examen recto-verso. Pour activer cette option, écrivez [verso] devant {examenGS}.
+% L'option legalpaper permet de générer un document en format légal. Le formal légal n'est pas recommandé pour les cours suppotés par le SSE. Parfois les surveillants n'ont pas accès à ce format de papier. Pour activer cette option, écrivez [legalpaper] devant {examenGS}.
+% Pour activer les deux options mentionnées ci-haut, écrivez [legalpaper, verso] devant {examenGS}.
+
+\documentclass[verso]{examenGS}
+
+% Si vous avez des commandes personnalisées, vous pouvez les mettre dans un fichier .sty et l'inclure à l'aide de la commande \usepackage.
+%\usepackage{commandesJS}
+
+\usepackage{booktabs}
+\usepackage[separate-uncertainty = true,multi-part-units=single]{siunitx}
+\usepackage{commandesJS}
+\begin{document}
+ \couverture
+\begin{questions}
+
+
+\question
+[30] Pour toutes les sous-questions, écrivez uniquement la réponse dans l'encadré qui suit la sous-question. Lorsqu'on demande une probabilité, écrivez une fraction irréductible ou une réponse arrondie à 3 chiffres après le séparateur décimal. \textbf{Aucune justification n'est demandée pour toutes les sous-questions.} Veuillez noter que chaque bonne réponse donne 5 points. Vous pouvez donc vous permettre une erreur et avoir tous les points. Notez cependant que le note maximale pour cette question demeure à 30 points.
+\begin{parts}
+\part Trouvez le coefficient de $x^2y^3z$ dans le développement de $(4x-3y+2z)^6$.\newline
+\boite{3}{1}\newline
+\part De combien de façons peut-on distribuer \(20\) bonbons identiques entre Pierre, Jean et Jacques, en s'assurant que chacun reçoive au moins \(4\) bonbons ?
+\boite{3}{1}\newline
+\part Vous jouez à pile ou face \(100\) fois et choisissez toujours pile. Quelle est la probabilité que votre deuxième succès survienne au cinquième lancer ?
+\newline
+\boite{3}{1}\newline
+\part Vous jouez à pile ou face \(100\) fois en choisissant toujours pile. Sachant que votre premier succès est survenu au deuxième lancer, quelle est la probabilité que votre deuxième succès survienne au cinquième lancer ?
+\newline
+\boite{3}{1}\newline
+\part Vous choisissez 3 cartes au hasard d'un paquet régulier de 52 cartes. Quelle est la probabilité de piger 3 cartes d'une même couleur? On rappelle qu'il y a 4 couleurs dans un jeu de cartes : pique, c\oe ur, carreau et trèfle.\newline
+\boite{3}{1}\newline
+\part Vous lancez deux dés réguliers à six faces. Votre ami vous annonce que la somme des dés est supérieure ou égale à \(10\). Quelle est la probabilité que vous ayez obtenu deux six ?
+\newline
+\boite{3}{1}\newline
+\part Vous êtes inscrit à cinq cours distincts. Chaque jour, du lundi au vendredi, vous sélectionnez au hasard l'un de ces cinq cours pour l'étudier. Quelle est la probabilité que, sur l'ensemble des cinq jour d'une semaine, chacun des cinq cours ait été choisi au moins une fois ?
+
+\boite{3}{1}
+\end{parts}
+\newpage
+\question Les actions de deux entreprises, AlphaCorp et BetaInc, sont suivies par un analyste financier. AlphaCorp représente 40\% du portefeuille d'un investisseur, tandis que BetaInc en représente 60\%. Chaque jour, une action peut soit augmenter (A), stagner (S) ou diminuer (D) en valeur. Les probabilités de ces variations dépendent de l'entreprise concernée et sont données dans le tableau ci-dessous.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\multicolumn{4}{c}{Probabilités de variation des actions} \\ \midrule
+               & Augmentation (A) & Stagnation (S) & Diminution (D) \\ \cmidrule(l){2-4} 
+AlphaCorp      & 0,50             & 0,30           & 0,20           \\
+BetaInc        & 0,40             & 0,35           & 0,25           \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Remarque :} Définissez clairement tous les événements utilisés dans vos calculs. Les événements déjà introduits peuvent être réutilisés dans les sous-questions suivantes sans nécessiter une nouvelle définition.
+\begin{parts}
+    \part[8] Quelle est la probabilité qu'une action prise au hasard dans le portefeuille augmente en valeur lors d'une journée donnée ? Après l'avoir justifiée, écrivez votre réponse arrondie à 3 chiffres après le séparateur décimal dans l'encadré ci-dessous.
+    \vfill
+    La réponse est : \boite{3}{1}
+    \newpage
+    \part[8] Un investisseur remarque qu'une action de son portefeuille a augmenté en valeur aujourd'hui. Quelle est la probabilité qu'il s'agisse d'une action de AlphaCorp ? Après l'avoir justifiée, écrivez votre réponse arrondie à 3 chiffres après le séparateur décimal dans l'encadré ci-dessous.
+    \vfill
+    La réponse est : \boite{3}{1}
+\end{parts}
+\newpage
+\question
+\begin{parts}
+\part[3] Un investisseur analyse la performance de ses placements et s’intéresse aux variations du cours d’une action. Il définit les deux événements suivants :  
+
+\begin{itemize}
+    \item $A$ : « L’action a augmenté de valeur aujourd’hui. »
+    \item $B$ : « L’action a clôturé au-dessus de sa moyenne mobile des 10 derniers jours. »
+\end{itemize}
+
+À partir des données historiques, il estime les probabilités suivantes :  
+\[
+P(A) = \num{0,6}, \quad P(B) = \num{0,5}, \quad P(A \cap B) = \num{0,35}.
+\]
+Vérifiez si les événements $A$ et $B$ sont indépendants. Cochez la bonne réponse, puis justifiez-la.
+\begin{checkboxes}
+\choice $A$ et $B$ sont indépendants
+\choice $A$ et $B$ ne pas sont indépendants
+\end{checkboxes}
+\fillwithdottedlines{3cm}
+\part[2] Supposons que $A,B$ et $C$ soient des événements tels que $\P{A\cap B\cap C}=0$. Cochez l'énoncé vrai parmi les suivants. Aucune justification n'est requise.
+\begin{checkboxes}
+\choice $A$ et $B$ sont incompatibles
+\choice $A$ et $B$ sont mutuellement exclusifs
+\choice $A$ et $B$ sont indépendants
+\choice $\P{A\cap B\cap C}=\P{A}\cdot\P{B}\cdot\P{C}$
+\choice Les quatre énoncés précédents sont faux
+\end{checkboxes}
+\part[5] Soit $A$ et $B$ deux événements incompatibles vérifiant $A\cup B=\Omega$, où $\Omega$ est l'espace fondamental d'une expérience aléatoire $\mathcal{E}$. Soit $C$ un événement incompatible avec $A$, mais pour lequel on sait que $\P{B\cap C}=\P{A}$ et $\P{C}=\frac{1}{4}$. Calculez $\P{B}$. Écrivez votre réponse finale dans l'encadré, aucune justification requise.
+La réponse est : \boite{3}{1}
+\end{parts}
+\newpage
+\question
+Achille et Basile jouent au jeu suivant : ils retournent, à tour de rôle, les cartes d'un paquet classique de 52 cartes, Achille commençant. \textbf{Chaque joueur utilise son propre paquet de carte.}
+
+\begin{itemize}
+    \item Lorsqu'Achille retourne une carte, il tente d'en deviner la couleur parmi c\oe ur, carreau, trèfle et pique.
+    \item Lorsque c'est le tour de Basile, celui-ci doit deviner précisément de quelle carte il s'agit (par exemple l'as de trèfle).
+\end{itemize}
+
+Achille possède une mémoire de poisson : il choisit une couleur au hasard sans tenir compte des cartes déjà pigées. En revanche, Basile adopte une stratégie plus rationnelle : il sélectionne aléatoirement une carte parmi celles qui n'ont pas encore été révélées. Dès qu'un joueur devine correctement, il est déclaré gagnant et la partie est terminée.
+
+\begin{parts}
+\part[3] Sommes-nous certains qu'un gagnant aura été déterminé au plus tard lorsque toutes les cartes des paquets auront été révélées? Justifiez votre réponse.
+
+\fillwithdottedlines{3cm}
+\part[5] Quelle est la probabilité que Basile soit déclaré gagnant lorsqu'il retourne une carte pour la première fois? Définissez clairement tous les événements utilisés dans vos calculs. Les événements déjà introduits peuvent être réutilisés à la prochaine sous-question sans nécessiter une nouvelle définition.
+\newpage
+\part[8] Quelle est la probabilité que lors d'une partie donnée, Basile soit déclaré gagnant? Pour obtenir la valeur exacte sous une forme close, vous aurez sans doute besoin d'utiliser la formule
+$$\sum_{k=0}^nr^k=\frac{1-r^n}{1-r},$$
+qui ressemble à une formule de votre aide-mémoire, mais qui est valable pour tous les $n\in\N$.
+\end{parts}
+
+\end{questions}
+\end{document}

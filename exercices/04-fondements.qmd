@@ -8,21 +8,21 @@ format:
   fiche-typst: default
 ---
 
-Cette série suit les diapositives du module : reconnaître une tribu,
-écrire des événements comme sous-ensembles de $\Omega$, vérifier les
-axiomes de Kolmogorov et passer à la limite le long d'une suite
-d'événements. Dans chaque justification, indiquez quel axiome ou quelle
-propriété vous utilisez.
+Cette série suit les diapositives du module. Vous aurez à reconnaître
+une tribu, à écrire des événements comme des sous-ensembles de
+$\Omega$, à vérifier les axiomes de Kolmogorov et à passer à la limite
+le long d'une suite d'événements. Dans chaque justification, indiquez
+quel axiome ou quelle propriété vous utilisez.
 
-La somme d'une série géométrique est utile :
+La somme d'une série géométrique vous sera utile :
 $\displaystyle\sum_{k=1}^\infty r^k=\frac{r}{1-r}$ pour $|r|<1$.
 
 ## Tribus
 
 ### Exercice 1
 
-Soit $\Omega=\{1,2,3,4\}$. Dites si chacune des familles suivantes est
-une tribu sur $\Omega$, en justifiant votre réponse.
+Soit $\Omega=\{1,2,3,4\}$. Pour chacune des familles suivantes, dites
+si elle forme une tribu sur $\Omega$, en justifiant votre réponse.
 
 a) $\{\emptyset,\{1\},\{2,3,4\},\Omega\}$
 b) $\{\emptyset,\{1\},\{2\},\Omega\}$
@@ -30,33 +30,34 @@ c) $\{\emptyset,\{1,2\},\{3,4\},\Omega\}$
 
 ::: {.corrige}
 Sur un ensemble fini, il suffit de vérifier que la famille contient
-$\Omega$, qu'elle contient le complément de chacun de ses éléments et
-l'union de deux quelconques de ses éléments.
+$\Omega$, qu'elle contient le complémentaire de chacun de ses éléments
+et qu'elle contient l'union de deux quelconques de ses éléments.
 
-a) Oui. Elle contient $\Omega$ ; les compléments sont
-   $\Omega^c=\emptyset$ et $\{1\}^c=\{2,3,4\}$, qui sont dans la famille ;
-   toute union de deux éléments redonne un élément de la famille (par
-   exemple $\{1\}\cup\{2,3,4\}=\Omega$).
-b) Non : $\{1\}^c=\{2,3,4\}$ n'est pas dans la famille.
+a) Oui. La famille contient $\Omega$. Les complémentaires
+   $\Omega^c=\emptyset$ et $\{1\}^c=\{2,3,4\}$ sont dans la famille, et
+   toute union de deux de ses éléments redonne un élément de la famille
+   (par exemple, $\{1\}\cup\{2,3,4\}=\Omega$).
+b) Non, puisque $\{1\}^c=\{2,3,4\}$ n'est pas dans la famille.
 c) Oui, pour les mêmes raisons qu'en a), avec $\{1,2\}$ à la place de
    $\{1\}$.
 :::
 
 ### Exercice 2
 
-On observe un titre boursier pendant trois séances : à chaque séance,
-il monte ($H$) ou il baisse ($B$). On prend $\mathcal{F}=\mathcal{P}(\Omega)$.
+On observe un titre boursier pendant trois séances. À chaque séance, il
+monte ($H$) ou il baisse ($B$). On prend $\mathcal{F}=\mathcal{P}(\Omega)$.
 
 a) Énumérez les éléments de $\Omega$.
 b) Combien d'événements la tribu $\mathcal{P}(\Omega)$ contient-elle ?
-c) Écrivez l'événement « le titre monte exactement deux fois » comme
+c) Écrivez l'événement « le titre monte exactement deux fois » comme un
    sous-ensemble de $\Omega$.
-d) Écrivez l'événement « le titre ne monte jamais » comme sous-ensemble
-   de $\Omega$.
+d) Écrivez l'événement « le titre ne monte jamais » comme un
+   sous-ensemble de $\Omega$.
 
 ::: {.corrige}
 a) $\Omega=\{HHH,HHB,HBH,BHH,HBB,BHB,BBH,BBB\}$, soit 8 résultats.
-b) $2^8=256$ événements.
+b) Un ensemble à 8 éléments possède $2^8=256$ sous-ensembles, donc la
+   tribu contient 256 événements.
 c) $\{HHB,HBH,BHH\}$.
 d) $\{BBB\}$.
 :::
@@ -64,30 +65,31 @@ d) $\{BBB\}$.
 ### Exercice 3
 
 On lance une pièce de monnaie jusqu'à l'obtention du premier pile et on
-note le nombre de lancers effectués. Ainsi $\Omega=\mathbb{N}^*=\{1,2,3,\dots\}$
+note le nombre de lancers effectués. Ainsi, $\Omega=\mathbb{N}^*=\{1,2,3,\dots\}$
 et $\mathcal{F}=\mathcal{P}(\Omega)$.
 
 a) Écrivez l'événement « le premier pile survient au plus tard au
-   troisième lancer » comme sous-ensemble de $\Omega$.
+   troisième lancer » comme un sous-ensemble de $\Omega$.
 b) Écrivez l'événement « le premier pile survient après le troisième
-   lancer » comme complément de l'événement de a).
+   lancer » comme le complémentaire de l'événement de a).
 c) Écrivez l'événement « le nombre de lancers est un multiple de 3 »
    comme une union de singletons.
 
 ::: {.corrige}
 a) $\{1,2,3\}$.
 b) $\{1,2,3\}^c=\{4,5,6,\dots\}$.
-c) $\{3,6,9,\dots\}=\displaystyle\bigcup_{k=1}^{\infty}\{3k\}$. C'est une
-   union infinie : il faut que la tribu soit stable par union d'une
-   suite d'événements pour que cet ensemble soit un événement.
+c) $\{3,6,9,\dots\}=\displaystyle\bigcup_{k=1}^{\infty}\{3k\}$. Comme
+   il s'agit d'une union infinie, il faut que la tribu soit stable par
+   union d'une suite d'événements pour que cet ensemble soit un
+   événement.
 :::
 
 ### Exercice 4
 
-On note $x$ le rendement d'un titre sur une journée, en pourcentage :
-$\Omega=\mathbb{R}$, muni de la tribu des boréliens. Écrivez chacun des
-événements suivants comme un intervalle, une union d'intervalles ou le
-complément d'un intervalle.
+On note $x$ le rendement d'un titre sur une journée, en pourcentage.
+On prend $\Omega=\mathbb{R}$, muni de la tribu des boréliens. Écrivez
+chacun des événements suivants comme un intervalle, une union
+d'intervalles ou le complémentaire d'un intervalle.
 
 a) Le rendement est positif ou nul.
 b) Le rendement est compris entre $-2\,\%$ et $2\,\%$, bornes incluses.
@@ -97,20 +99,20 @@ d) Le rendement n'est pas nul.
 ::: {.corrige}
 a) $[0,+\infty[$.
 b) $[-2,2]$.
-c) $]-\infty,-2[\;\cup\;]2,+\infty[$, qui est aussi le complément
+c) $]-\infty,-2[\;\cup\;]2,+\infty[$, qui est aussi le complémentaire
    $[-2,2]^c$ de l'événement de b).
 d) $\{0\}^c=]-\infty,0[\;\cup\;]0,+\infty[$, où $\{0\}=[0,0]$.
 
-Ce sont tous des boréliens.
+Ces ensembles sont tous des boréliens.
 :::
 
 ## Axiomes de Kolmogorov
 
 ### Exercice 5
 
-Soit $\Omega=\{a,b,c\}$ et $\mathcal{F}=\mathcal{P}(\Omega)$. Dites si
-chacune des fonctions suivantes est une mesure de probabilité, en
-justifiant votre réponse.
+Soit $\Omega=\{a,b,c\}$ et $\mathcal{F}=\mathcal{P}(\Omega)$. Pour
+chacune des fonctions suivantes, dites s'il s'agit d'une mesure de
+probabilité, en justifiant votre réponse.
 
 a) $Q_1(A)=|A|/3$, où $|A|$ est le nombre d'éléments de $A$.
 b) $Q_2(A)=1$ si $A\neq\emptyset$, et $Q_2(\emptyset)=0$.
@@ -118,13 +120,13 @@ c) $Q_3(A)=1$ si $a\in A$, et $Q_3(A)=0$ sinon.
 
 ::: {.corrige}
 Sur un ensemble fini, la $\sigma$-additivité revient à l'additivité :
-la probabilité d'une union d'événements incompatibles est la somme de
-leurs probabilités.
+la probabilité d'une union d'événements incompatibles doit être la
+somme de leurs probabilités.
 
-a) Oui : c'est la probabilité uniforme, avec les poids $1/3$.
-b) Non : $Q_2\ge0$ et $Q_2(\Omega)=1$, mais
-   $Q_2(\{a,b\})=1$ alors que $Q_2(\{a\})+Q_2(\{b\})=2$.
-c) Oui : c'est la probabilité donnée par les poids $p(a)=1$ et
+a) Oui. Il s'agit de la probabilité uniforme, avec les poids $1/3$.
+b) Non. Nous avons bien $Q_2\ge0$ et $Q_2(\Omega)=1$, mais
+   $Q_2(\{a,b\})=1$, alors que $Q_2(\{a\})+Q_2(\{b\})=2$.
+c) Oui. Il s'agit de la probabilité donnée par les poids $p(a)=1$ et
    $p(b)=p(c)=0$. Elle décrit une expérience dont le résultat est
    toujours $a$.
 :::
@@ -140,9 +142,10 @@ b) $\mathbb{P}(A)\le\mathbb{P}(B)$.
 c) $\mathbb{P}(A)\le1$, pour tout événement $A$.
 
 ::: {.corrige}
-a) $A$ et $B\setminus A$ sont incompatibles et leur union est $B$. Par
-   additivité, $\mathbb{P}(B)=\mathbb{P}(A)+\mathbb{P}(B\setminus A)$.
-b) Par a) et l'axiome 1,
+a) Les événements $A$ et $B\setminus A$ sont incompatibles et leur union
+   est $B$. Par additivité,
+   $\mathbb{P}(B)=\mathbb{P}(A)+\mathbb{P}(B\setminus A)$.
+b) D'après a) et l'axiome 1,
    $\mathbb{P}(B)-\mathbb{P}(A)=\mathbb{P}(B\setminus A)\ge0$.
 c) On applique b) avec $B=\Omega$, puis l'axiome 2 :
    $\mathbb{P}(A)\le\mathbb{P}(\Omega)=1$.
@@ -158,18 +161,19 @@ b) Calculez $\mathbb{P}(\{1,2,3\})$.
 c) Calculez la probabilité que le résultat soit pair.
 
 ::: {.corrige}
-a) Il faut $\sum_{n\ge1}c\,(2/3)^n=1$. Or
-   $\sum_{n\ge1}(2/3)^n=\dfrac{2/3}{1-2/3}=2$, donc $c=1/2$.
-b) $\frac12\Bigl(\frac23+\frac49+\frac{8}{27}\Bigr)=\frac12\cdot\frac{38}{27}=\frac{19}{27}$.
-c) L'événement est $\bigcup_{k\ge1}\{2k\}$. Par $\sigma$-additivité,
+a) Il faut que $\sum_{n\ge1}c\,(2/3)^n=1$. Or,
+   $\sum_{n\ge1}(2/3)^n=\dfrac{2/3}{1-2/3}=2$, d'où $c=1/2$.
+b) $\mathbb{P}(\{1,2,3\})=\frac12\Bigl(\frac23+\frac49+\frac{8}{27}\Bigr)=\frac12\cdot\frac{38}{27}=\frac{19}{27}$.
+c) L'événement qui nous intéresse est $\bigcup_{k\ge1}\{2k\}$. Par
+   $\sigma$-additivité, sa probabilité est
    $$\sum_{k\ge1}\frac12\Bigl(\frac23\Bigr)^{2k}=\frac12\sum_{k\ge1}\Bigl(\frac49\Bigr)^{k}=\frac12\cdot\frac{4/9}{1-4/9}=\frac12\cdot\frac45=\frac25.$$
 :::
 
 ### Exercice 8
 
-Soit $B$ un événement tel que $\mathbb{P}(B)>0$. On pose
-$Q(A)=\mathbb{P}(A\mid B)=\mathbb{P}(A\cap B)/\mathbb{P}(B)$ pour tout
-événement $A$. On veut montrer que $Q$ est une mesure de probabilité.
+Soit $B$ un événement tel que $\mathbb{P}(B)>0$. Pour tout événement
+$A$, posons $Q(A)=\mathbb{P}(A\mid B)=\mathbb{P}(A\cap B)/\mathbb{P}(B)$.
+Nous voulons montrer que $Q$ est une mesure de probabilité.
 
 a) Vérifiez que $Q(A)\ge0$ pour tout événement $A$.
 b) Vérifiez que $Q(\Omega)=1$.
@@ -179,46 +183,165 @@ c) Vérifiez la $\sigma$-additivité de $Q$.
    $\bigl(\bigcup_kA_k\bigr)\cap B=\bigcup_k(A_k\cap B)$.*
 
 ::: {.corrige}
-a) $\mathbb{P}(A\cap B)\ge0$ (axiome 1) et $\mathbb{P}(B)>0$, donc
-   $Q(A)\ge0$.
+a) D'après l'axiome 1, $\mathbb{P}(A\cap B)\ge0$. Comme
+   $\mathbb{P}(B)>0$, il suit que $Q(A)\ge0$.
 b) $Q(\Omega)=\mathbb{P}(\Omega\cap B)/\mathbb{P}(B)=\mathbb{P}(B)/\mathbb{P}(B)=1$.
-c) Par l'indice et la $\sigma$-additivité de $\mathbb{P}$,
+c) En utilisant l'indice et la $\sigma$-additivité de $\mathbb{P}$,
+   nous avons que
    $$Q\Bigl(\bigcup_kA_k\Bigr)=\frac{\mathbb{P}\bigl(\bigcup_k(A_k\cap B)\bigr)}{\mathbb{P}(B)}=\frac{\sum_k\mathbb{P}(A_k\cap B)}{\mathbb{P}(B)}=\sum_kQ(A_k).$$
 
-Conséquence : toutes les règles de calcul (complément, union, Boole,
-etc.) valent aussi pour les probabilités conditionnelles.
+**Remarque :** par conséquent, toutes les règles de calcul
+(complémentarité, identité de Poincaré, inégalité de Boole, etc.) sont
+aussi valables pour les probabilités conditionnelles.
 :::
 
 ## Continuité des probabilités
 
 ### Exercice 9
 
-On tire indéfiniment une carte d'un jeu ordinaire de 52 cartes, en la
-remettant dans le jeu après chaque tirage. Les tirages sont
+On pige indéfiniment une carte d'un paquet régulier de 52 cartes, en la
+remettant dans le paquet après chaque tirage. Les tirages sont
 indépendants. À l'aide de la continuité des probabilités, montrez que la
-probabilité de ne jamais tirer d'as vaut 0.
+probabilité de ne jamais piger d'as vaut 0.
 
 ::: {.corrige}
-Chaque tirage donne un as avec probabilité $4/52=1/13$. Soit $A_n$
-l'événement « aucun as lors des $n$ premiers tirages ». Alors
+Chaque tirage donne un as avec une probabilité de $4/52=1/13$. Soit
+$A_n$ l'événement « aucun as lors des $n$ premiers tirages ». Nous avons
 $\mathbb{P}(A_n)=(12/13)^n$. La suite $A_1\supseteq A_2\supseteq\cdots$
-est décroissante, et son intersection est l'événement « jamais d'as ».
-Par continuité, sa probabilité est $\lim_{n\to\infty}(12/13)^n=0$.
+est décroissante, et son intersection est l'événement « ne jamais piger
+d'as ». D'après la continuité des probabilités, la probabilité de cet
+événement est $\lim_{n\to\infty}(12/13)^n=0$.
 :::
 
 ### Exercice 10
 
-Soit $\mathbb{P}$ une mesure de probabilité quelconque sur
-$(\mathbb{R},\mathcal{B}(\mathbb{R}))$ ; on peut penser à la loi de la
-perte d'un portefeuille. À l'aide de la continuité des probabilités,
-montrez que $\lim_{n\to\infty}\mathbb{P}([n,+\infty[)=0$.
+**La loi du résultat.** Le résultat d'un portefeuille sur un mois, en
+milliers de dollars, n'est pas connu à l'avance : c'est un nombre réel
+choisi au hasard. Un résultat positif est un gain et un résultat
+négatif est une perte. Par exemple, un résultat de $-2$ signifie une
+perte de 2 000 \$. On prend donc $\Omega=\mathbb{R}$, muni de la tribu
+des boréliens. Une mesure de probabilité $\mathbb{P}$ sur
+$(\mathbb{R},\mathcal{B}(\mathbb{R}))$ décrit le comportement de ce
+résultat : pour tout borélien $A$, $\mathbb{P}(A)$ est la probabilité
+que le résultat tombe dans $A$. On appelle $\mathbb{P}$ la **loi du
+résultat**. Par exemple, $\mathbb{P}(]0,+\infty[)$ est la probabilité de
+réaliser un gain, et $\mathbb{P}(]-\infty,-3])$ est la probabilité de
+perdre au moins 3 000 \$.
+
+Supposons que le résultat, arrondi au millier de dollars, vaut
+$k\in\mathbb{Z}=\{\dots,-2,-1,0,1,2,\dots\}$ avec une probabilité de
+$$p(k)=\frac13\Bigl(\frac12\Bigr)^{|k|}.$$
+Pour un borélien $A$, $\mathbb{P}(A)$ est la somme des $p(k)$ pour les
+entiers $k$ qui appartiennent à $A$.
+
+![Loi du résultat de l'exemple. Les barres foncées forment l'événement « perte d'au moins 3 ».](images/exercice-04-10.svg){fig-alt="Diagramme en bâtons des probabilités p(k) pour k de −5 à 5, symétrique autour de 0 : 1/3 en 0, 1/6 en −1 et en 1, puis des barres de plus en plus petites de chaque côté. Les valeurs négatives sont des pertes, les positives des gains. Les barres de −5 à −3 sont foncées et regroupées sous l'étiquette perte d'au moins 3, l'intervalle ]−infini, −3]." width="80%"}
+
+a) Vérifiez que la somme des poids $p(k)$ est égale à 1.
+b) Calculez la probabilité de réaliser un gain.
+c) Pour un entier $n\ge1$, calculez $\mathbb{P}(]-\infty,-n])$, la
+   probabilité d'une perte d'au moins $n$.
+d) Calculez $\displaystyle\lim_{n\to\infty}\mathbb{P}(]-\infty,-n])$.
 
 ::: {.corrige}
-Les intervalles $[n,+\infty[$ forment une suite décroissante, et leur
-intersection est vide : aucun réel n'est plus grand que tous les
-entiers. Par continuité, la limite vaut $\mathbb{P}(\emptyset)=0$.
+Nous utiliserons
+$\displaystyle\sum_{k=1}^{\infty}\Bigl(\frac12\Bigr)^{k}=\frac{1/2}{1-1/2}=1$.
 
-Autrement dit, quelle que soit la loi de la perte, la probabilité d'une
-perte d'au moins $n$ devient aussi petite que l'on veut lorsque $n$
-grandit.
+a) Séparons le cas $k=0$, les $k>0$ et les $k<0$. Comme $p(-k)=p(k)$,
+   $$\sum_{k\in\mathbb{Z}}p(k)=\frac13+2\sum_{k=1}^{\infty}\frac13\Bigl(\frac12\Bigr)^{k}=\frac13+\frac23\cdot1=1.$$
+b) Un gain correspond aux valeurs $k=1,2,3,\dots$ Ainsi,
+   $$\mathbb{P}(]0,+\infty[)=\sum_{k=1}^{\infty}\frac13\Bigl(\frac12\Bigr)^{k}=\frac13.$$
+   Par symétrie, la probabilité d'une perte est aussi $\frac13$, et
+   celle d'un résultat nul (au millier de dollars près) est
+   $p(0)=\frac13$.
+c) Les entiers de $]-\infty,-n]$ sont $-n,-n-1,-n-2,\dots$ Comme
+   $p(-k)=p(k)$,
+   $$\begin{aligned}
+   \mathbb{P}(]-\infty,-n])&=\sum_{k=n}^{\infty}\frac13\Bigl(\frac12\Bigr)^{k}\\
+   &=\frac13\Bigl(\frac12\Bigr)^{n}\sum_{j=0}^{\infty}\Bigl(\frac12\Bigr)^{j}\\
+   &=\frac13\Bigl(\frac12\Bigr)^{n}\cdot2=\frac23\Bigl(\frac12\Bigr)^{n}.
+   \end{aligned}$$
+   Par exemple, la probabilité de perdre au moins 3 000 \$ est
+   $\frac23\cdot\frac18=\frac1{12}$. C'est la somme des barres foncées
+   du graphique et de celles qui suivent, vers la gauche.
+d) $\displaystyle\lim_{n\to\infty}\frac23\Bigl(\frac12\Bigr)^{n}=0$.
+:::
+
+### Exercice 11
+
+Nous allons maintenant montrer que la limite obtenue à l'exercice 10 d)
+ne dépend pas de l'exemple. Soit $\mathbb{P}$ une loi du résultat
+quelconque, c'est-à-dire une mesure de probabilité quelconque sur
+$(\mathbb{R},\mathcal{B}(\mathbb{R}))$, et soit $A_n=]-\infty,-n]$
+l'événement « perte d'au moins $n$ », pour $n=1,2,3,\dots$
+
+a) Montrez que la suite $A_1,A_2,A_3,\dots$ est décroissante.
+b) Montrez que $\displaystyle\bigcap_{n=1}^{\infty}A_n=\emptyset$.
+c) À l'aide de la continuité des probabilités, montrez que
+   $\displaystyle\lim_{n\to\infty}\mathbb{P}(A_n)=0$.
+
+::: {.corrige}
+a) Si $x\in A_{n+1}$, alors $x\le-(n+1)\le-n$, d'où $x\in A_n$. Ainsi,
+   $A_{n+1}\subseteq A_n$ pour tout $n$, et la suite est décroissante.
+b) Soit $x$ un nombre réel. Il existe un entier $n>-x$ (par exemple,
+   l'entier qui suit la partie entière de $|x|$). Alors $x>-n$, donc
+   $x\notin A_n$, et $x$ n'appartient pas à l'intersection. Comme aucun
+   réel n'appartient à tous les $A_n$, l'intersection est vide.
+c) D'après a), la suite est décroissante. Le théorème de continuité
+   donne
+   $$\lim_{n\to\infty}\mathbb{P}(A_n)=\mathbb{P}\Bigl(\bigcap_{n=1}^{\infty}A_n\Bigr)=\mathbb{P}(\emptyset)=0,$$
+   la deuxième égalité découlant de b).
+
+**Remarque :** quelle que soit la loi du résultat, la probabilité d'une
+perte d'au moins $n$ milliers de dollars devient aussi petite que l'on
+veut lorsque $n$ grandit. Selon la loi, elle peut décroître lentement
+ou rapidement, mais elle finit toujours par tendre vers 0. Le même
+raisonnement, avec $[n,+\infty[$, montre que la probabilité d'un gain
+d'au moins $n$ tend aussi vers 0.
+:::
+
+## Questions d'examens antérieurs
+
+### Exercice 12
+
+Pour chacun des ensembles ci-dessous, dites s'il est dénombrable
+(**D**) ou non dénombrable (**ND**). Justifiez brièvement votre
+réponse.
+
+a) L'ensemble des droites du plan $(Oxy)$ qui passent par le point
+   $(1,2)$.
+b) L'ensemble des points de l'espace dont les coordonnées cartésiennes
+   sont des nombres entiers.
+c) L'ensemble des nombres de l'intervalle $[0,1[$ dont la représentation
+   décimale peut s'écrire uniquement à l'aide des chiffres 5 et 6.
+d) L'ensemble des solutions dans $\mathbb{R}$ de l'équation
+   $x(1-x)\sin(x)=0$.
+e) L'ensemble des circonférences qu'un cercle peut avoir si son rayon
+   doit être un nombre naturel.
+
+*(Tiré de l'examen 1 de l'hiver 2015. À l'examen, seule la réponse
+comptait : une bonne réponse donnait 1 point, une mauvaise réponse en
+faisait perdre 1. L'exercice 28 du module 02 raconte comment Diego s'en
+est tiré en répondant au hasard.)*
+
+::: {.corrige}
+a) **ND.** On peut choisir n'importe quel nombre réel comme pente de la
+   droite qui passe par $(1,2)$. Comme l'ensemble des nombres réels est
+   non dénombrable, l'ensemble décrit en a) est non dénombrable.
+b) **D.** Cet ensemble n'est nul autre que $\mathbb{Z}^3$, un ensemble
+   dénombrable puisqu'il est le produit cartésien d'un nombre fini
+   d'ensembles dénombrables.
+c) **ND.** Un tel nombre s'écrit $0{,}d_1d_2d_3\ldots$ avec chaque
+   $d_i\in\{5,6\}$ : c'est l'équivalent d'une suite infinie de piles et
+   de faces. L'argument de la diagonale de Cantor montre qu'on ne peut
+   pas énumérer cet ensemble. En effet, si $x_1,x_2,x_3,\dots$ était une
+   énumération, le nombre dont la $n$-ième décimale est différente de
+   la $n$-ième décimale de $x_n$ (un 6 à la place d'un 5, et
+   inversement) serait dans l'ensemble, mais différent de chacun des
+   $x_n$.
+d) **D.** L'ensemble solution de cette équation est
+   $\{n\pi:n\in\mathbb{Z}\}\cup\{1\}$. Une énumération possible de cet
+   ensemble est $(1,0,\pi,-\pi,2\pi,-2\pi,\ldots)$.
+e) **D.** L'ensemble $\{2\pi, 4\pi,6\pi,\ldots\}$ est en bijection avec
+   $\mathbb{N}^*$ par la fonction $f(n)=2\pi n$. C'est donc un ensemble
+   dénombrable.
 :::

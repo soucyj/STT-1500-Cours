@@ -12,7 +12,9 @@ Les outils de cette série sont la définition
 $\mathbb{P}(A\mid B)=\mathbb{P}(A\cap B)/\mathbb{P}(B)$, la règle de
 multiplication, la loi des probabilités totales, le théorème de Bayes et
 la notion d'indépendance. Les techniques de dénombrement du module 02
-restent utiles pour calculer les probabilités de départ.
+restent utiles pour calculer les probabilités de départ. Dans vos
+solutions, prenez l'habitude de bien définir les événements pour
+lesquels vous calculez des probabilités.
 
 **Liens utiles.**
 [Le problème de Monty Hall](https://fr.wikipedia.org/wiki/Problème_de_Monty_Hall)
@@ -24,7 +26,7 @@ reviennent au problème des rencontres (module 02).
 
 ### Exercice 1
 
-On lance deux dés équilibrés.
+On lance deux dés réguliers à 6 faces.
 
 a) Sachant que la somme vaut 8, quelle est la probabilité qu'au moins un
    des dés montre un 6 ?
@@ -35,11 +37,13 @@ b) Sachant qu'au moins un des dés montre un 6, quelle est la probabilité
 Les 36 couples $(i,j)$ sont équiprobables. Dans ce cas,
 $\mathbb{P}(A\mid B)=|A\cap B|/|B|$.
 
-a) $B=\{(2,6),(3,5),(4,4),(5,3),(6,2)\}$ contient 5 couples, dont 2
-   comportent un 6. La probabilité est $2/5$.
-b) « Au moins un 6 » contient $36-25=11$ couples. Parmi eux, ceux dont
-   la somme est au moins 10 sont $(4,6),(6,4),(5,6),(6,5),(6,6)$. La
-   probabilité est $5/11$.
+a) L'événement $B=\{(2,6),(3,5),(4,4),(5,3),(6,2)\}$ contient 5
+   couples, dont 2 comportent un 6. La probabilité cherchée est donc
+   $2/5$.
+b) L'événement « au moins un 6 » contient $36-25=11$ couples. Parmi
+   eux, ceux dont la somme est au moins 10 sont $(4,6)$, $(6,4)$,
+   $(5,6)$, $(6,5)$ et $(6,6)$. La probabilité cherchée est donc
+   $5/11$.
 :::
 
 ### Exercice 2
@@ -55,22 +59,23 @@ b) Sachant que l'aînée est une fille, quelle est la probabilité que la
 c) Expliquez en une phrase pourquoi les deux réponses diffèrent.
 
 ::: {.corrige}
-On note $\Omega=\{F,G\}^3$, la première lettre désignant l'aîné.
+Prenons $\Omega=\{F,G\}^3$, la première lettre désignant l'aîné.
 
-a) « Au moins une fille » contient les 7 cas autres que $GGG$. Parmi
-   eux, « au moins deux filles » en contient 4 : $FFF$, $FFG$, $FGF$,
-   $GFF$. La probabilité est $4/7$.
-b) « L'aînée est une fille » $=\{FFF,FFG,FGF,FGG\}$, dont 3 cas ont au
-   moins deux filles. La probabilité est $3/4$.
-c) Les ensembles par lesquels on conditionne ne sont pas les mêmes :
-   savoir *quel* enfant est une fille laisse moins de cas possibles que
-   savoir seulement qu'il y a une fille, et les proportions de cas
-   favorables diffèrent.
+a) L'événement « au moins une fille » contient les 7 cas autres que
+   $GGG$. Parmi eux, 4 ont au moins deux filles : $FFF$, $FFG$, $FGF$ et
+   $GFF$. La probabilité cherchée est donc $4/7$.
+b) L'événement « l'aînée est une fille » est $\{FFF,FFG,FGF,FGG\}$, et
+   3 de ces cas ont au moins deux filles. La probabilité cherchée est
+   donc $3/4$.
+c) On ne conditionne pas par le même événement : savoir *quel* enfant
+   est une fille laisse moins de cas possibles que savoir seulement
+   qu'il y a une fille, et les proportions de cas favorables ne sont pas
+   les mêmes.
 :::
 
 ### Exercice 3
 
-On pige 3 cartes d'un paquet ordinaire de 52 cartes.
+On pige 3 cartes d'un paquet régulier de 52 cartes.
 
 a) Sachant que la main contient au moins un as, quelle est la
    probabilité qu'elle en contienne au moins deux ?
@@ -80,19 +85,21 @@ b) Sachant que la main contient l'as de pique, quelle est la
 ::: {.corrige}
 Il y a $\binom{52}{3}=22\,100$ mains équiprobables.
 
-a) Mains sans as : $\binom{48}{3}=17\,296$, donc
-   $|\text{au moins un as}|=4\,804$. Mains avec au moins deux as :
-   $\binom42\binom{48}1+\binom43=288+4=292$. Comme « au moins deux as »
-   est inclus dans « au moins un as »,
-   $$\mathbb{P}=\frac{292}{4\,804}=\frac{73}{1\,201}\approx 0{,}061.$$
-b) Les mains qui contiennent l'as de pique sont déterminées par les deux
-   autres cartes : $\binom{51}{2}=1\,275$ mains. Parmi elles, celles
-   sans autre as : $\binom{48}{2}=1\,128$. La probabilité est
+a) Il y a $\binom{48}{3}=17\,296$ mains sans as, donc $4\,804$ mains
+   avec au moins un as. Il y a
+   $\binom42\binom{48}1+\binom43=288+4=292$ mains avec au moins deux as.
+   Comme « au moins deux as » est inclus dans « au moins un as », la
+   probabilité cherchée est
+   $$\frac{292}{4\,804}=\frac{73}{1\,201}\approx 0{,}061.$$
+b) Une main qui contient l'as de pique est déterminée par ses deux
+   autres cartes, ce qui donne $\binom{51}{2}=1\,275$ mains. Parmi
+   elles, $\binom{48}{2}=1\,128$ ne contiennent aucun autre as. La
+   probabilité cherchée est donc
    $$\frac{1\,275-1\,128}{1\,275}=\frac{147}{1\,275}=\frac{49}{425}\approx 0{,}115.$$
 
-Savoir *quel* as a été pigé rend une deuxième carte as presque deux fois
-plus probable que savoir seulement qu'il y a un as. C'est le même
-phénomène qu'à l'exercice 2.
+**Remarque :** savoir *quel* as a été pigé rend un deuxième as presque
+deux fois plus probable que savoir seulement qu'il y a un as. C'est le
+même phénomène qu'à l'exercice 2.
 :::
 
 ### Exercice 4
@@ -106,17 +113,20 @@ c) Montrez que
    $\mathbb{P}(A\cup B\mid C)=\mathbb{P}(A\mid C)+\mathbb{P}(B\mid C)-\mathbb{P}(A\cap B\mid C)$.
 
 ::: {.corrige}
-a) $A\cap C$ et $A^c\cap C$ sont incompatibles et leur union est $C$.
-   Donc $\mathbb{P}(A\cap C)+\mathbb{P}(A^c\cap C)=\mathbb{P}(C)$ ; on
-   divise par $\mathbb{P}(C)$.
-b) Si $A\subseteq C$, alors $A\cap C=A$.
-c) On applique la formule de l'union aux événements $A\cap C$ et
-   $B\cap C$, dont l'union est $(A\cup B)\cap C$ et l'intersection
+a) Les événements $A\cap C$ et $A^c\cap C$ sont incompatibles et leur
+   union est $C$. Ainsi,
+   $\mathbb{P}(A\cap C)+\mathbb{P}(A^c\cap C)=\mathbb{P}(C)$, et il
+   suffit de diviser par $\mathbb{P}(C)$.
+b) Si $A\subseteq C$, alors $A\cap C=A$, et le résultat découle de la
+   définition.
+c) On applique l'identité de Poincaré aux événements $A\cap C$ et
+   $B\cap C$, dont l'union est $(A\cup B)\cap C$ et l'intersection est
    $(A\cap B)\cap C$, puis on divise par $\mathbb{P}(C)$.
 
-Plus généralement, $A\mapsto\mathbb{P}(A\mid C)$ est elle-même une
-probabilité (voir le module 04, exercice 8). Toutes les règles de calcul
-s'appliquent donc aux probabilités conditionnelles.
+**Remarque :** plus généralement, $A\mapsto\mathbb{P}(A\mid C)$ est
+elle-même une mesure de probabilité (voir le module 04, exercice 8).
+Toutes les règles de calcul s'appliquent donc aux probabilités
+conditionnelles.
 :::
 
 ### Exercice 5
@@ -125,22 +135,24 @@ On sait que $\mathbb{P}(A)=0{,}5$, $\mathbb{P}(B)=0{,}4$ et
 $\mathbb{P}(A\cup B)=0{,}6$. Calculez
 
 a) $\mathbb{P}(A\cap B)$ ;
-b) $\mathbb{P}(A\mid B)$ et $\mathbb{P}(B\mid A)$ ;
-c) $\mathbb{P}(A^c\mid B^c)$.
+b) $\mathbb{P}(A\mid B)$ ;
+c) $\mathbb{P}(B\mid A)$ ;
+d) $\mathbb{P}(A^c\mid B^c)$.
 
 ::: {.corrige}
-a) $\mathbb{P}(A\cap B)=0{,}5+0{,}4-0{,}6=0{,}3$.
-b) $\mathbb{P}(A\mid B)=0{,}3/0{,}4=0{,}75$ et
-   $\mathbb{P}(B\mid A)=0{,}3/0{,}5=0{,}6$.
-c) $A^c\cap B^c=(A\cup B)^c$ a probabilité $0{,}4$ et
-   $\mathbb{P}(B^c)=0{,}6$. Donc
-   $\mathbb{P}(A^c\mid B^c)=0{,}4/0{,}6=2/3$.
+a) D'après l'identité de Poincaré,
+   $\mathbb{P}(A\cap B)=0{,}5+0{,}4-0{,}6=0{,}3$.
+b) $\mathbb{P}(A\mid B)=0{,}3/0{,}4=0{,}75$.
+c) $\mathbb{P}(B\mid A)=0{,}3/0{,}5=0{,}6$.
+d) D'après l'identité de De Morgan, $A^c\cap B^c=(A\cup B)^c$, dont la
+   probabilité est $0{,}4$. Comme $\mathbb{P}(B^c)=0{,}6$, nous avons
+   que $\mathbb{P}(A^c\mid B^c)=0{,}4/0{,}6=2/3$.
 :::
 
 ### Exercice 6
 
-On lance une pièce équilibrée 10 fois. Sachant qu'on a obtenu exactement
-4 piles, calculez la probabilité que
+On lance une pièce de monnaie équilibrée 10 fois. Sachant qu'on a
+obtenu exactement 4 piles, calculez la probabilité que
 
 a) le premier lancer ait donné pile ;
 b) les deux premiers lancers aient donné pile.
@@ -149,12 +161,12 @@ b) les deux premiers lancers aient donné pile.
 Sachant qu'il y a 4 piles, les $\binom{10}{4}=210$ positions possibles
 des piles sont équiprobables.
 
-a) Le premier lancer est pile : il reste à placer 3 piles parmi 9
-   positions, soit $\binom93=84$ façons. Probabilité
-   $84/210=2/5=4/10$. C'est intuitif : chacun des 10 lancers a autant de
-   chances que les autres d'être l'un des 4 piles.
-b) Il reste à placer 2 piles parmi 8 positions :
-   $\binom82/\binom{10}4=28/210=2/15$.
+a) Si le premier lancer est pile, il reste à placer 3 piles parmi 9
+   positions, ce qui se fait de $\binom93=84$ façons. La probabilité
+   cherchée est donc $84/210=2/5=4/10$. C'est intuitif : chacun des 10
+   lancers a autant de chances que les autres d'être l'un des 4 piles.
+b) Il reste cette fois à placer 2 piles parmi 8 positions, d'où une
+   probabilité de $\binom82/\binom{10}4=28/210=2/15$.
 :::
 
 ## Règle de multiplication
@@ -170,16 +182,19 @@ b) Quelle est la probabilité que le premier jeton rouge soit obtenu au
 c) Quelle est la probabilité d'obtenir exactement un jeton rouge ?
 
 ::: {.corrige}
-On note $R_i$ (resp. $V_i$) l'événement « le $i$-ième jeton est rouge
-(resp. vert) ».
+Considérons les événements $R_i=$ « le $i$-ième jeton est rouge » et
+$V_i=$ « le $i$-ième jeton est vert ».
 
-a) $\mathbb{P}(V_1\cap V_2\cap V_3)=\dfrac38\cdot\dfrac27\cdot\dfrac16=\dfrac1{56}$.
-b) $\mathbb{P}(V_1\cap V_2\cap R_3)=\dfrac38\cdot\dfrac27\cdot\dfrac56=\dfrac5{56}$.
+a) D'après la règle de multiplication,
+   $\mathbb{P}(V_1\cap V_2\cap V_3)=\dfrac38\cdot\dfrac27\cdot\dfrac16=\dfrac1{56}$.
+b) De la même façon,
+   $\mathbb{P}(V_1\cap V_2\cap R_3)=\dfrac38\cdot\dfrac27\cdot\dfrac56=\dfrac5{56}$.
 c) Le jeton rouge peut sortir en position 1, 2 ou 3. Chacune des trois
-   suites $RVV$, $VRV$, $VVR$ a la même probabilité
-   $\frac{5\cdot3\cdot2}{8\cdot7\cdot6}=\frac5{56}$ (seul l'ordre des
-   facteurs du numérateur change). La probabilité est $15/56$.
-   Vérification par dénombrement : $\binom51\binom32/\binom83=15/56$.
+   suites $RVV$, $VRV$ et $VVR$ a la même probabilité,
+   $\frac{5\cdot3\cdot2}{8\cdot7\cdot6}=\frac5{56}$, puisque seul
+   l'ordre des facteurs du numérateur change. La probabilité cherchée
+   est donc $15/56$. On peut le vérifier par dénombrement :
+   $\binom51\binom32/\binom83=15/56$.
 :::
 
 ### Exercice 8
@@ -191,28 +206,34 @@ compte s'ouvre exactement au $k$-ième essai vaut $1/7$, pour
 $k=1,\dots,7$.
 
 ::: {.corrige}
-Par la règle de multiplication, les $k-1$ premiers essais échouent et
-le $k$-ième réussit avec probabilité
+Pour que le compte s'ouvre au $k$-ième essai, il faut et il suffit que
+les $k-1$ premiers essais échouent et que le $k$-ième réussisse.
+D'après la règle de multiplication, cela se produit avec une
+probabilité de
 $$\frac67\cdot\frac56\cdots\frac{7-k+1}{7-k+2}\cdot\frac{1}{7-k+1}.$$
 Le produit est télescopique : chaque numérateur se simplifie avec le
 dénominateur suivant, et il reste $1/7$.
 
-Autre point de vue : l'ordre dans lequel on essaie les mots de passe est
-une permutation au hasard des 7 mots de passe. Le bon occupe chacune des
-7 positions avec la même probabilité.
+**Remarque :** on peut aussi voir l'ordre des essais comme une
+permutation au hasard des 7 mots de passe. Le bon occupe alors chacune
+des 7 positions avec la même probabilité.
 :::
 
 ### Exercice 9
 
 Six amis choisissent chacun, au hasard et indépendamment, l'une des 10
-saveurs d'un bar laitier. Calculez, à l'aide de la règle de
-multiplication, la probabilité que les six saveurs choisies soient
-toutes différentes.
+saveurs d'un bar laitier. À l'aide de la règle de multiplication,
+calculez la probabilité que les six saveurs choisies soient toutes
+différentes.
 
 ::: {.corrige}
-Soit $E_i$ l'événement « le $i$-ième ami choisit une saveur différente
-de celles des $i-1$ premiers ». Alors
-$$\mathbb{P}(E_2\cap\dots\cap E_6)=1\cdot\frac9{10}\cdot\frac8{10}\cdot\frac7{10}\cdot\frac6{10}\cdot\frac5{10}=0{,}1512.$$
+Considérons les événements $E_i=$ « le $i$-ième ami choisit une saveur
+différente de celles des $i-1$ premiers ». D'après la règle de
+multiplication,
+$$\begin{aligned}
+\mathbb{P}(E_2\cap\dots\cap E_6)&=1\cdot\frac9{10}\cdot\frac8{10}\cdot\frac7{10}\cdot\frac6{10}\cdot\frac5{10}\\
+&=0{,}1512.
+\end{aligned}$$
 C'est le même calcul que $10\cdot9\cdot8\cdot7\cdot6\cdot5/10^6$ par
 dénombrement. Même avec 10 saveurs pour 6 personnes, une répétition est
 très probable.
@@ -231,13 +252,17 @@ c) Comparez cette probabilité avec la probabilité que la première boule
    soit blanche.
 
 ::: {.corrige}
-a) $\mathbb{P}(B_1\cap B_2)=\mathbb{P}(B_1)\,\mathbb{P}(B_2\mid B_1)=\dfrac35\cdot\dfrac57=\dfrac37$.
-b) Par la loi des probabilités totales, en conditionnant sur la première
-   boule :
+Considérons les événements $B_i=$ « la $i$-ième boule pigée est
+blanche », pour $i=1,2$.
+
+a) D'après la règle de multiplication,
+   $\mathbb{P}(B_1\cap B_2)=\mathbb{P}(B_1)\,\mathbb{P}(B_2\mid B_1)=\dfrac35\cdot\dfrac57=\dfrac37$.
+b) D'après la loi des probabilités totales, en conditionnant sur la
+   couleur de la première boule,
    $$\mathbb{P}(B_2)=\frac35\cdot\frac57+\frac25\cdot\frac37=\frac{15}{35}+\frac{6}{35}=\frac35.$$
 c) C'est exactement $\mathbb{P}(B_1)$. Le résultat de la deuxième pige
-   dépend de la première, mais sa probabilité, quand on ne connaît pas
-   la première, est la même.
+   dépend de la première, mais quand on ne connaît pas la première, sa
+   probabilité est la même.
 :::
 
 ## Probabilités totales et théorème de Bayes
@@ -250,18 +275,23 @@ masques défectueux sont de 1 % chez $A$, 2 % chez $B$ et 4 % chez $C$.
 
 a) Quelle est la probabilité qu'un masque choisi au hasard soit
    défectueux ?
-b) Un masque choisi au hasard est défectueux. Quelle est la probabilité
-   qu'il provienne de chacun des fournisseurs ?
+b) Un masque choisi au hasard est défectueux. Pour chacun des trois
+   fournisseurs, calculez la probabilité que le masque en provienne.
 
 ::: {.corrige}
-On note $D$ l'événement « le masque est défectueux ».
+Considérons l'événement $D=$ « le masque est défectueux », et notons
+$A$, $B$ et $C$ les événements « le masque provient de $A$ », « de
+$B$ » et « de $C$ ».
 
-a) Par la loi des probabilités totales,
-   $$\mathbb{P}(D)=0{,}45\cdot0{,}01+0{,}35\cdot0{,}02+0{,}2\cdot0{,}04=0{,}0045+0{,}007+0{,}008=0{,}0195.$$
-b) Par le théorème de Bayes,
+a) D'après la loi des probabilités totales,
+   $$\begin{aligned}
+   \mathbb{P}(D)&=0{,}45\cdot0{,}01+0{,}35\cdot0{,}02+0{,}2\cdot0{,}04\\
+   &=0{,}0045+0{,}007+0{,}008=0{,}0195.
+   \end{aligned}$$
+b) D'après le théorème de Bayes,
    $\mathbb{P}(A\mid D)=0{,}0045/0{,}0195=3/13\approx0{,}231$,
-   $\mathbb{P}(B\mid D)=14/39\approx0{,}359$ et
-   $\mathbb{P}(C\mid D)=16/39\approx0{,}410$.
+   $\mathbb{P}(B\mid D)=0{,}007/0{,}0195=14/39\approx0{,}359$ et
+   $\mathbb{P}(C\mid D)=0{,}008/0{,}0195=16/39\approx0{,}410$.
    Le fournisseur $C$ livre le moins de masques, mais c'est de lui que
    vient la plus grande part des masques défectueux.
 :::
@@ -281,33 +311,43 @@ c) L'athlète passe une contre-expertise. On suppose que, *sachant son
    probabilité qu'il soit dopé ?
 
 ::: {.corrige}
-On note $D$ l'événement « l'athlète est dopé » et $T$ l'événement
-« le test est positif ».
+Considérons les événements $D=$ « l'athlète est dopé » et
+$T=$ « le test est positif ».
 
-a) $\mathbb{P}(T)=0{,}02\cdot0{,}98+0{,}98\cdot0{,}03=0{,}0196+0{,}0294=0{,}049$.
-b) $\mathbb{P}(D\mid T)=0{,}0196/0{,}049=0{,}4$. Seulement 40 % des
+a) D'après la loi des probabilités totales,
+   $\mathbb{P}(T)=0{,}02\cdot0{,}98+0{,}98\cdot0{,}03=0{,}0196+0{,}0294=0{,}049$.
+b) D'après le théorème de Bayes,
+   $\mathbb{P}(D\mid T)=0{,}0196/0{,}049=0{,}4$. Seulement 40 % des
    athlètes positifs sont dopés, car les faux positifs (2,94 % des
    athlètes) sont plus nombreux que les vrais positifs (1,96 %).
-c) Sachant $D$, deux tests positifs ont probabilité $0{,}98^2$ ; sachant
-   $D^c$, ils ont probabilité $0{,}03^2$. Donc
-   $$\mathbb{P}(D\mid T_1\cap T_2)=\frac{0{,}02\cdot0{,}9604}{0{,}02\cdot0{,}9604+0{,}98\cdot0{,}0009}=\frac{0{,}019208}{0{,}02009}\approx0{,}956.$$
-   On obtient le même résultat en appliquant Bayes une deuxième fois, avec
-   $0{,}4$ comme nouvelle probabilité d'être dopé.
+c) Sachant $D$, deux tests positifs ont une probabilité de $0{,}98^2$ ;
+   sachant $D^c$, ils ont une probabilité de $0{,}03^2$. D'après la loi
+   des probabilités totales,
+   $$\mathbb{P}(T_1\cap T_2)=0{,}02\cdot0{,}9604+0{,}98\cdot0{,}0009=0{,}02009.$$
+   D'après le théorème de Bayes,
+   $$\mathbb{P}(D\mid T_1\cap T_2)=\frac{0{,}02\cdot0{,}9604}{0{,}02009}=\frac{0{,}019208}{0{,}02009}\approx0{,}956.$$
+   On obtient le même résultat en appliquant le théorème de Bayes une
+   deuxième fois, avec $0{,}4$ comme nouvelle probabilité d'être dopé.
 :::
 
 ### Exercice 13
 
 L'urne 1 contient 3 boules rouges et 2 noires ; l'urne 2 contient 1
-boule rouge et 4 noires. On lance une pièce équilibrée pour choisir une
-urne, puis on y pige une boule.
+boule rouge et 4 noires. On lance une pièce de monnaie équilibrée pour
+choisir une urne, puis on y pige une boule.
 
 a) Quelle est la probabilité de piger une boule rouge ?
 b) La boule pigée est rouge. Quelle est la probabilité qu'elle provienne
    de l'urne 1 ?
 
 ::: {.corrige}
-a) $\mathbb{P}(R)=\frac12\cdot\frac35+\frac12\cdot\frac15=\frac25$.
-b) $\mathbb{P}(U_1\mid R)=\dfrac{\frac12\cdot\frac35}{\frac25}=\dfrac34$.
+Considérons les événements $R=$ « la boule pigée est rouge » et
+$U_1=$ « on a choisi l'urne 1 ».
+
+a) D'après la loi des probabilités totales,
+   $\mathbb{P}(R)=\frac12\cdot\frac35+\frac12\cdot\frac15=\frac25$.
+b) D'après le théorème de Bayes,
+   $\mathbb{P}(U_1\mid R)=\dfrac{\frac12\cdot\frac35}{\frac25}=\dfrac34$.
 :::
 
 ### Exercice 14
@@ -321,12 +361,14 @@ b) Elle est rouge. Quelle est la probabilité que la boule transférée ait
    été rouge ?
 
 ::: {.corrige}
-On note $T_R$ l'événement « la boule transférée est rouge ». Après un
-transfert rouge, l'urne 2 contient 2 rouges et 4 noires ; après un
-transfert noir, elle contient 1 rouge et 5 noires.
+Considérons l'événement $T_R=$ « la boule transférée est rouge ». Après
+le transfert d'une boule rouge, l'urne 2 contient 2 rouges et 4 noires ;
+après le transfert d'une boule noire, elle contient 1 rouge et 5 noires.
 
-a) $\mathbb{P}(R)=\frac35\cdot\frac26+\frac25\cdot\frac16=\frac15+\frac1{15}=\frac4{15}$.
-b) $\mathbb{P}(T_R\mid R)=\dfrac{1/5}{4/15}=\dfrac34$.
+a) D'après la loi des probabilités totales,
+   $\mathbb{P}(R)=\frac35\cdot\frac26+\frac25\cdot\frac16=\frac15+\frac1{15}=\frac4{15}$.
+b) D'après le théorème de Bayes,
+   $\mathbb{P}(T_R\mid R)=\dfrac{1/5}{4/15}=\dfrac34$.
 :::
 
 ### Exercice 15
@@ -352,46 +394,48 @@ e) Quelle stratégie est la meilleure ?
 *Pour l'origine historique, voir [Sources et attributions](sources.qmd#monty-hall).*
 
 ::: {.corrige}
-a) Soit $V_i$ l'événement « la voiture est derrière la porte $i$ », de
-   probabilité $1/3$, et $O_3$ l'événement « l'animateur ouvre la porte
-   3 ». On a $\mathbb{P}(O_3\mid V_1)=1/2$ (il a le choix),
-   $\mathbb{P}(O_3\mid V_2)=1$ (il n'a pas le choix) et
-   $\mathbb{P}(O_3\mid V_3)=0$. Donc
+a) Considérons les événements $V_i=$ « la voiture est derrière la porte
+   $i$ », de probabilité $1/3$, et $O_3=$ « l'animateur ouvre la porte
+   3 ». Nous avons $\mathbb{P}(O_3\mid V_1)=1/2$, puisqu'il a le choix,
+   $\mathbb{P}(O_3\mid V_2)=1$, puisqu'il n'a pas le choix, et
+   $\mathbb{P}(O_3\mid V_3)=0$. D'après le théorème de Bayes,
    $$\mathbb{P}(V_2\mid O_3)=\frac{\frac13\cdot1}{\frac13\cdot\frac12+\frac13\cdot1+0}=\frac23.$$
-b) Oui : la voiture est derrière votre porte avec probabilité
+b) Oui. La voiture est derrière votre porte avec une probabilité de
    $\mathbb{P}(V_1\mid O_3)=1-\frac23=\frac13$. Changer de porte double
-   vos chances : $2/3$ contre $1/3$.
-c) Vous gagnez seulement si votre premier choix était mauvais
-   (probabilité $4/5$). Dans ce cas, la voiture est derrière l'une des
-   trois portes fermées restantes et vous la trouvez avec probabilité
-   $1/3$. La probabilité est $\frac45\cdot\frac13=\frac4{15}$.
-d) Vous gagnez si votre premier choix était le bon : $1/5=3/15$.
-e) Changer de porte : $4/15>3/15$.
+   donc vos chances : $2/3$ contre $1/3$.
+c) Vous gagnez seulement si votre premier choix était mauvais, ce qui
+   arrive avec une probabilité de $4/5$. Dans ce cas, la voiture est
+   derrière l'une des trois portes fermées restantes et vous la trouvez
+   avec une probabilité de $1/3$. La probabilité cherchée est donc
+   $\frac45\cdot\frac13=\frac4{15}$.
+d) Vous gagnez si votre premier choix était le bon, ce qui arrive avec
+   une probabilité de $1/5=3/15$.
+e) Il vaut mieux changer de porte, puisque $4/15>3/15$.
 :::
 
 ### Exercice 16
 
 À un jeu-questionnaire, chaque question a 5 choix de réponse. Une
-candidate connaît la réponse à une question avec probabilité $0{,}7$ ;
-sinon, elle répond au hasard. Elle a bien répondu à une question. Quelle
-est la probabilité qu'elle ait connu la réponse ?
+candidate connaît la réponse à une question avec une probabilité de
+$0{,}7$ ; sinon, elle répond au hasard. Elle a bien répondu à une
+question. Quelle est la probabilité qu'elle ait connu la réponse ?
 
 ::: {.corrige}
-On note $C$ l'événement « elle connaît la réponse » et $B$ l'événement
-« elle répond correctement ».
+Considérons les événements $C=$ « elle connaît la réponse » et
+$B=$ « elle répond correctement ». D'après le théorème de Bayes,
 $$\mathbb{P}(C\mid B)=\frac{0{,}7\cdot1}{0{,}7\cdot1+0{,}3\cdot\frac15}=\frac{0{,}7}{0{,}76}=\frac{35}{38}\approx0{,}921.$$
 :::
 
 ### Exercice 17
 
-Un sac contient quatre dés : trois dés ordinaires et un dé truqué dont
+Un sac contient quatre dés : trois dés réguliers et un dé truqué dont
 les six faces portent un 6. On choisit un dé au hasard et on le lance
 deux fois. On obtient deux 6. Quelle est la probabilité d'avoir choisi
 le dé truqué ?
 
 ::: {.corrige}
-On note $T$ l'événement « on a choisi le dé truqué » et $S$ l'événement
-« on obtient deux 6 ».
+Considérons les événements $T=$ « on a choisi le dé truqué » et
+$S=$ « on obtient deux 6 ». D'après le théorème de Bayes,
 $$\mathbb{P}(T\mid S)=\frac{\frac14\cdot1}{\frac14\cdot1+\frac34\cdot\frac1{36}}=\frac{1/4}{13/48}=\frac{12}{13}\approx0{,}923.$$
 :::
 
@@ -399,21 +443,23 @@ $$\mathbb{P}(T\mid S)=\frac{\frac14\cdot1}{\frac14\cdot1+\frac34\cdot\frac1{36}}
 
 ### Exercice 18
 
-On lance deux dés équilibrés. On note $A$ l'événement « le premier dé
-montre un nombre pair », $B$ l'événement « la somme vaut 7 » et $C$
-l'événement « la somme vaut 8 ».
+On lance deux dés réguliers à 6 faces. On note $A$ l'événement « le
+premier dé montre un nombre pair », $B$ l'événement « la somme vaut 7 »
+et $C$ l'événement « la somme vaut 8 ».
 
 a) Les événements $A$ et $B$ sont-ils indépendants ?
 b) Les événements $A$ et $C$ sont-ils indépendants ?
 
 ::: {.corrige}
-a) $\mathbb{P}(A)=1/2$ et $\mathbb{P}(B)=6/36=1/6$. $A\cap B=\{(2,5),(4,3),(6,1)\}$,
-   donc $\mathbb{P}(A\cap B)=3/36=1/12=\mathbb{P}(A)\,\mathbb{P}(B)$.
-   Ils sont indépendants : savoir que le premier dé est pair ne change
-   rien aux chances d'obtenir une somme de 7.
-b) $\mathbb{P}(C)=5/36$ et $A\cap C=\{(2,6),(4,4),(6,2)\}$, donc
-   $\mathbb{P}(A\cap C)=3/36=6/72$, alors que
-   $\mathbb{P}(A)\,\mathbb{P}(C)=5/72$. Ils ne sont pas indépendants.
+a) Nous avons $\mathbb{P}(A)=1/2$ et $\mathbb{P}(B)=6/36=1/6$. Comme
+   $A\cap B=\{(2,5),(4,3),(6,1)\}$,
+   $\mathbb{P}(A\cap B)=3/36=1/12=\mathbb{P}(A)\,\mathbb{P}(B)$. Les
+   événements sont donc indépendants : savoir que le premier dé est pair
+   ne change rien aux chances d'obtenir une somme de 7.
+b) Nous avons $\mathbb{P}(C)=5/36$ et $A\cap C=\{(2,6),(4,4),(6,2)\}$.
+   Ainsi, $\mathbb{P}(A\cap C)=3/36=6/72$, alors que
+   $\mathbb{P}(A)\,\mathbb{P}(C)=5/72$. Les événements ne sont donc pas
+   indépendants.
 :::
 
 ### Exercice 19
@@ -427,8 +473,9 @@ c) la probabilité qu'exactement un des deux se réalise.
 
 ::: {.corrige}
 a) $\mathbb{P}(A\cup B)=0{,}3+0{,}5-0{,}3\cdot0{,}5=0{,}65$.
-b) Par le principe de préservation, $A^c$ et $B^c$ sont indépendants :
-   $\mathbb{P}(A^c\cap B^c)=0{,}7\cdot0{,}5=0{,}35$. On a bien
+b) D'après le principe de préservation, $A^c$ et $B^c$ sont
+   indépendants. Ainsi,
+   $\mathbb{P}(A^c\cap B^c)=0{,}7\cdot0{,}5=0{,}35$. On retrouve bien
    $1-0{,}65=0{,}35$.
 c) $\mathbb{P}(A\cap B^c)+\mathbb{P}(A^c\cap B)=0{,}3\cdot0{,}5+0{,}7\cdot0{,}5=0{,}5$.
 :::
@@ -442,20 +489,21 @@ b) Montrez qu'un événement $A$ tel que $\mathbb{P}(A)=0$ ou
    $\mathbb{P}(A)=1$ est indépendant de tout événement $B$.
 
 ::: {.corrige}
-a) $\mathbb{P}(A\cap B)=\mathbb{P}(\emptyset)=0$, alors que
+a) Nous avons $\mathbb{P}(A\cap B)=\mathbb{P}(\emptyset)=0$, alors que
    $\mathbb{P}(A)\,\mathbb{P}(B)>0$. Intuitivement, savoir que $B$ s'est
-   réalisé nous apprend que $A$ ne s'est pas réalisé : c'est tout le
+   réalisé nous apprend que $A$ ne s'est pas réalisé, ce qui est tout le
    contraire de l'indépendance.
 b) Si $\mathbb{P}(A)=0$, alors $0\le\mathbb{P}(A\cap B)\le\mathbb{P}(A)=0$,
-   donc $\mathbb{P}(A\cap B)=0=\mathbb{P}(A)\,\mathbb{P}(B)$. Si
-   $\mathbb{P}(A)=1$, alors $\mathbb{P}(A^c)=0$, donc $A^c$ est
-   indépendant de $B$ et, par préservation, $A$ l'est aussi.
+   d'où $\mathbb{P}(A\cap B)=0=\mathbb{P}(A)\,\mathbb{P}(B)$. Si
+   $\mathbb{P}(A)=1$, alors $\mathbb{P}(A^c)=0$. Par ce qui précède,
+   $A^c$ est indépendant de $B$ et, d'après le principe de préservation,
+   $A$ l'est aussi.
 :::
 
 ### Exercice 21
 
 Un réseau est formé de composantes qui fonctionnent indépendamment les
-unes des autres, chacune avec probabilité $0{,}8$.
+unes des autres, chacune avec une probabilité de $0{,}8$.
 
 a) Le réseau est formé de la composante 1 *en parallèle* avec une
    branche qui contient les composantes 2 et 3 *en série*. Il fonctionne
@@ -467,16 +515,17 @@ b) Le réseau est formé de deux blocs placés en série. Chaque bloc
    4 dans le second. Quelle est la probabilité qu'il fonctionne ?
 
 ::: {.corrige}
-On note $F_i$ l'événement « la composante $i$ fonctionne ».
+Considérons les événements $F_i=$ « la composante $i$ fonctionne ».
 
-a) L'événement est $F_1\cup(F_2\cap F_3)$. Par préservation de
-   l'indépendance, $F_1^c$ et $(F_2\cap F_3)^c$ sont indépendants, et
-   $\mathbb{P}(F_2\cap F_3)=0{,}64$. La probabilité que le réseau tombe
-   en panne est $0{,}2\cdot0{,}36=0{,}072$ ; il fonctionne avec
-   probabilité $0{,}928$.
-b) L'événement est $(F_1\cup F_2)\cap(F_3\cup F_4)$. Chaque bloc
-   fonctionne avec probabilité $1-0{,}2^2=0{,}96$, et les deux blocs
-   sont indépendants. La probabilité est $0{,}96^2=0{,}9216$.
+a) L'événement qui nous intéresse est $F_1\cup(F_2\cap F_3)$. D'après le
+   principe de préservation, $F_1^c$ et $(F_2\cap F_3)^c$ sont
+   indépendants. Comme $\mathbb{P}(F_2\cap F_3)=0{,}64$, la probabilité
+   que le réseau tombe en panne est $0{,}2\cdot0{,}36=0{,}072$. Le
+   réseau fonctionne donc avec une probabilité de $0{,}928$.
+b) L'événement qui nous intéresse est
+   $(F_1\cup F_2)\cap(F_3\cup F_4)$. Chaque bloc fonctionne avec une
+   probabilité de $1-0{,}2^2=0{,}96$, et les deux blocs sont
+   indépendants. La probabilité cherchée est donc $0{,}96^2=0{,}9216$.
 :::
 
 ### Exercice 22
@@ -487,61 +536,656 @@ paris est le plus avantageux :
 - obtenir au moins un 6 en 4 lancers d'un dé ;
 - obtenir au moins un double 6 en 24 lancers d'une paire de dés.
 
-Calculez les deux probabilités, en supposant les lancers indépendants.
+On suppose les lancers indépendants.
+
+a) Calculez la probabilité de gagner le premier pari.
+b) Calculez la probabilité de gagner le second pari.
 
 *Pour l'origine historique, voir [Sources et attributions](sources.qmd#mere).*
 
 ::: {.corrige}
-On passe par le complément.
+Dans les deux cas, on passe par le complémentaire.
 
-- $1-(5/6)^4=1-625/1\,296\approx0{,}518$.
-- $1-(35/36)^{24}\approx1-0{,}509=0{,}491$.
+a) $1-(5/6)^4=1-625/1\,296\approx0{,}518$.
+b) $1-(35/36)^{24}\approx1-0{,}509=0{,}491$.
 
-Le premier pari est favorable, le second ne l'est pas, même si
+Le premier pari est favorable, alors que le second ne l'est pas, même si
 $4/6=24/36$.
 :::
 
 ### Exercice 23
 
-On lance deux dés équilibrés. On note $A$ l'événement « le premier dé
-donne un nombre pair », $B$ l'événement « le deuxième dé donne un nombre
-pair » et $C$ l'événement « la somme des deux dés est paire ».
+On lance deux dés réguliers à 6 faces. On note $A$ l'événement « le
+premier dé donne un nombre pair », $B$ l'événement « le deuxième dé
+donne un nombre pair » et $C$ l'événement « la somme des deux dés est
+paire ».
 
 a) Montrez que $A$, $B$ et $C$ sont indépendants deux à deux.
-b) Sont-ils indépendants ?
+b) Les événements $A$, $B$ et $C$ sont-ils (mutuellement) indépendants ?
 
 ::: {.corrige}
-Chacun des trois événements a probabilité $1/2$ (pour $C$ : la somme
-est paire quand les deux dés ont la même parité, soit $9+9=18$ cas sur
-36).
+Chacun des trois événements a une probabilité de $1/2$. Pour $C$, la
+somme est paire lorsque les deux dés ont la même parité, ce qui
+correspond à $9+9=18$ cas sur 36.
 
-a) $A\cap B$ (« deux nombres pairs ») contient $3\cdot3=9$ cas ;
-   $A\cap C$ et $B\cap C$ sont aussi égaux à « deux nombres pairs ».
-   Chacun a probabilité $9/36=1/4=\frac12\cdot\frac12$.
-b) Non : $A\cap B\cap C$ est encore « deux nombres pairs », de
-   probabilité $1/4\ne1/8$. Si $A$ et $B$ se réalisent, $C$ se réalise
-   forcément. C'est le même phénomène que dans l'exemple de Bernstein vu
-   en classe.
+a) L'événement $A\cap B$ (« deux nombres pairs ») contient $3\cdot3=9$
+   cas. Les événements $A\cap C$ et $B\cap C$ sont aussi égaux à « deux
+   nombres pairs ». Chacune de ces intersections a donc une probabilité
+   de $9/36=1/4=\frac12\cdot\frac12$.
+b) Non. L'événement $A\cap B\cap C$ est encore « deux nombres pairs »,
+   dont la probabilité est $1/4\ne1/8$. Si $A$ et $B$ se réalisent, $C$
+   se réalise forcément. C'est le même phénomène que dans l'exemple de
+   Bernstein vu en classe.
 :::
 
 ### Exercice 24
 
 Anne et Bruno lancent à tour de rôle une fléchette vers une cible, en
 commençant par Anne. Chaque lancer atteint le centre de la cible avec
-probabilité $1/4$, indépendamment des autres. Le premier qui atteint le
-centre gagne. Quelle est la probabilité qu'Anne gagne ?
+une probabilité de $1/4$, indépendamment des autres. Le premier qui
+atteint le centre gagne. Quelle est la probabilité qu'Anne gagne ?
 
 *Indice : partitionnez selon le numéro du lancer où le centre est
 atteint pour la première fois, puis utilisez une série géométrique.*
 
 ::: {.corrige}
 Anne gagne si le centre est atteint pour la première fois à l'un des
-lancers $1,3,5,\dots$ Cela se produit au lancer $2k+1$ avec probabilité
-$(3/4)^{2k}\cdot\frac14$ (indépendance des lancers). Ces événements sont
-incompatibles, donc
+lancers $1,3,5,\dots$ Cela se produit au lancer $2k+1$ avec une
+probabilité de $(3/4)^{2k}\cdot\frac14$, par indépendance des lancers.
+Ces événements sont incompatibles, donc
 $$\mathbb{P}(\text{Anne gagne})=\sum_{k=0}^\infty\frac14\left(\frac{9}{16}\right)^{k}=\frac14\cdot\frac{1}{1-9/16}=\frac47.$$
-Autre méthode : soit $a$ la probabilité cherchée. Si Anne rate son
-premier lancer (probabilité $3/4$), c'est Bruno qui se retrouve dans la
-position d'Anne. Donc $a=\frac14+\frac34(1-a)$, d'où $a=4/7$.
+
+**Remarque :** on peut aussi raisonner ainsi. Soit $a$ la probabilité
+cherchée. Si Anne rate son premier lancer (probabilité $3/4$), c'est
+Bruno qui se retrouve dans la position d'Anne. Ainsi,
+$a=\frac14+\frac34(1-a)$, d'où $a=4/7$.
 :::
 
+## Questions d'examens antérieurs
+
+### Exercice 25
+
+Au jeu-questionnaire *Le Tricheur*, cinq personnes participent. Les
+mêmes personnes s'affrontent lors d'une partie chaque soir d'une semaine
+de cinq jours. Au début de chaque partie, on choisit au hasard une
+personne qui sera désignée *le tricheur* durant la partie. Le choix du
+tricheur se fait de façon indépendante d'un soir à l'autre. Quelle est
+la probabilité qu'un participant donné, disons Marcel Leboeuf, soit le
+tricheur lors d'au moins deux parties, sachant que c'était lui le
+tricheur lundi soir ?
+
+*(Tiré de l'examen 1 de l'hiver 2015. La première partie de cette
+question est l'exercice 25 du module 02. Une fois l'exercice terminé,
+vous pouvez lire l'article [ChatGPT et le problème du
+Tricheur](https://mathematiques.art/posts/chatgpt-tricheur/index.html).)*
+
+::: {.corrige}
+Pour que Marcel Leboeuf soit le tricheur au moins deux fois durant la
+semaine, sachant qu'il était le tricheur le lundi, il faut et il suffit
+qu'il soit le tricheur au moins une fois durant les quatre derniers
+soirs de la semaine. Soit $A$ l'événement « Marcel Leboeuf est le
+tricheur au moins une fois parmi les 4 dernières parties ». Nous avons
+que
+$$\mathbb{P}(A)=1-\mathbb{P}(A^c)=1-\left(\frac{4}{5}\right)^4=0{,}5904.$$
+Au passage, nous avons utilisé la propriété de complémentarité, le fait
+que le tricheur est déterminé de façon indépendante lors de chaque
+partie et le fait qu'une personne n'est pas le tricheur lors d'une
+partie avec une probabilité de $\frac45$.
+:::
+
+### Exercice 26
+
+Lors d'une partie de la saison régulière de la Ligue nationale de hockey
+(LNH), deux équipes s'affrontent. Une équipe gagne en temps
+réglementaire si, après 60 minutes de jeu, elle a inscrit plus de buts
+que l'adversaire. En cas d'égalité, une prolongation débute. Dès qu'une
+équipe marque un but, elle gagne en prolongation. Si aucun but n'est
+marqué après 5 minutes, la partie se termine en tirs de barrage.
+
+Le tableau suivant donne les probabilités des différentes issues d'une
+partie des Canadiens selon le gardien de but qui commence la partie. Le
+gardien partant est Carey Price avec une probabilité de 80 % et Dustin
+Tokarski dans 20 % des cas.
+
+| Issue de la partie | Carey Price | Dustin Tokarski |
+|:--|:-:|:-:|
+| Victoire en temps réglementaire | 45 % | 40 % |
+| Défaite en temps réglementaire | 36 % | 39 % |
+| Victoire en prolongation | 3 % | 4 % |
+| Défaite en prolongation | 3 % | 6 % |
+| Victoire en tirs de barrage | 8 % | 6 % |
+| Défaite en tirs de barrage | 5 % | 5 % |
+
+a) Sachant qu'une partie ne s'est pas conclue en temps réglementaire,
+   quelle est la probabilité qu'une séance de tirs de barrage soit
+   nécessaire pour déterminer l'équipe gagnante ?
+b) Sachant que les Canadiens de Montréal viennent de gagner une partie
+   en prolongation, quelle est la probabilité que le gardien partant
+   ait été Carey Price ?
+
+*(Tiré de l'examen 1 de l'hiver 2015. Une fois l'exercice terminé, vous
+pouvez lire l'article [Carey Price, Dustin Tokarski et le théorème de
+Bayes](https://mathematiques.art/posts/chatgpt-hockey/index.html).)*
+
+::: {.corrige}
+Considérons les événements suivants :
+
+- $A=$ « la partie ne s'est pas conclue en temps réglementaire » ;
+- $B=$ « la partie s'est terminée en tirs de barrage » ;
+- $C=$ « les Canadiens de Montréal ont gagné en prolongation » ;
+- $G=$ « le gardien partant était Carey Price ».
+
+a) Nous devons calculer $\mathbb{P}(B\mid A)$. Une partie qui se
+   termine en tirs de barrage ne s'est pas terminée en temps
+   réglementaire, donc $B\subseteq A$. D'après la définition d'une
+   probabilité conditionnelle,
+   $$\mathbb{P}(B\mid A)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(A)}=\frac{\mathbb{P}(B)}{\mathbb{P}(A)}.$$
+   D'après la loi des probabilités totales,
+   $$\begin{aligned}
+   \mathbb{P}(A)&=\mathbb{P}(A\mid G)\,\mathbb{P}(G)+\mathbb{P}(A\mid G^c)\,\mathbb{P}(G^c)\\
+   &=(3\,\%+3\,\%+8\,\%+5\,\%)\cdot 80\,\%\\
+   &\qquad+(4\,\%+6\,\%+6\,\%+5\,\%)\cdot 20\,\%\\
+   &=0{,}194,\\
+   \mathbb{P}(B)&=\mathbb{P}(B\mid G)\,\mathbb{P}(G)+\mathbb{P}(B\mid G^c)\,\mathbb{P}(G^c)\\
+   &=(8\,\%+5\,\%)\cdot 80\,\%+(6\,\%+5\,\%)\cdot 20\,\%=0{,}126.
+   \end{aligned}$$
+   Ainsi, $\mathbb{P}(B\mid A)=\frac{0{,}126}{0{,}194}=\frac{63}{97}\approx 64{,}95\,\%$.
+b) Nous devons calculer $\mathbb{P}(G\mid C)$. D'après le théorème de
+   Bayes,
+   $$\begin{aligned}
+   \mathbb{P}(G\mid C)&=\frac{\mathbb{P}(C\mid G)\,\mathbb{P}(G)}{\mathbb{P}(C\mid G)\,\mathbb{P}(G)+\mathbb{P}(C\mid G^c)\,\mathbb{P}(G^c)}\\
+   &=\frac{3\,\%\cdot 80\,\%}{3\,\%\cdot 80\,\%+4\,\%\cdot 20\,\%}=75\,\%.
+   \end{aligned}$$
+:::
+
+### Exercice 27
+
+a) Donnez la définition de deux événements indépendants.
+b) Soit $A$ et $B$ deux événements indépendants. Montrez que $A^c$ et
+   $B^c$ sont aussi des événements indépendants. Justifiez chacune des
+   étapes de votre démonstration.
+
+*(Tiré de l'examen 1 de l'hiver 2015. Une fois l'exercice terminé, vous
+pouvez lire l'article [ChatGPT et l'indépendance en
+probabilités](https://mathematiques.art/posts/chatgpt-independance/index.html).)*
+
+::: {.corrige}
+a) Deux événements $A$ et $B$ sont indépendants si
+   $\mathbb{P}(A\cap B)=\mathbb{P}(A)\,\mathbb{P}(B)$.
+b) Il nous faut montrer que
+   $\mathbb{P}(A^c\cap B^c)=\mathbb{P}(A^c)\,\mathbb{P}(B^c)$. Nous
+   avons que
+   $$\begin{aligned}
+   \mathbb{P}(A^c\cap B^c)&=\mathbb{P}\big((A\cup B)^c\big)\quad\text{(De Morgan)}\\
+   &=1-\mathbb{P}(A\cup B)\quad\text{(complémentarité)}\\
+   &=1-\big(\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)\big)\quad\text{(Poincaré)}\\
+   &=1-\big(\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A)\,\mathbb{P}(B)\big)\quad\text{(indépendance)}\\
+   &=1-\mathbb{P}(A)-\mathbb{P}(B)\big(1-\mathbb{P}(A)\big)\\
+   &=\big(1-\mathbb{P}(A)\big)\big(1-\mathbb{P}(B)\big)\\
+   &=\mathbb{P}(A^c)\,\mathbb{P}(B^c).\quad\text{(complémentarité)}
+   \end{aligned}$$
+:::
+
+### Exercice 28
+
+Dans le jeu *Magic The Gathering*, un paquet est composé de 60 cartes.
+On retrouve, dans le paquet de Bob, 20 cartes identiques appelées
+*Terrain* et 4 cartes identiques appelées *Paladin du Nord*. Pour
+débuter la partie, Bob pige 7 cartes afin de former sa main de départ.
+Sachant que la main de 7 cartes de Bob contient exactement deux cartes
+appelées Terrain, quelle est la probabilité qu'elle contienne au moins
+un Paladin du Nord ?
+
+*(Tiré de l'examen 1 de l'hiver 2023. La première partie de cette
+question est l'exercice 29 du module 02.)*
+
+::: {.corrige}
+Soit $E$ l'événement « la main contient exactement deux Terrains » et
+$F$ l'événement « la main contient au moins un Paladin du Nord ». Nous
+cherchons $\mathbb{P}(F\mid E)$. Sachant que $E$ s'est réalisé, les
+5 cartes qui ne sont pas des Terrains forment un sous-ensemble choisi
+au hasard parmi les 40 cartes qui ne sont pas des Terrains, dont 4 sont
+des Paladins du Nord. En passant par le complémentaire,
+$$\begin{aligned}
+\mathbb{P}(F\mid E)&=1-\mathbb{P}(F^c\mid E)=1-\frac{\binom{36}{5}}{\binom{40}{5}}\\
+&=1-\frac{36\cdot 35\cdot 34\cdot 33\cdot 32}{40\cdot 39\cdot 38\cdot 37\cdot 36}\approx 0{,}4271.
+\end{aligned}$$
+:::
+
+### Exercice 29
+
+Vrai ou faux ? Soit $A$, $B$ et $C$ des événements tels que $A$ et $B$
+sont indépendants, $B$ et $C$ sont indépendants, et $A$ et $C$ sont
+indépendants. Alors $\mathbb{P}(A\cap B\cap C)=0$. Justifiez votre
+réponse.
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Faux. Il suffit de trouver un contre-exemple. Lançons une pièce de
+monnaie deux fois et considérons les événements
+$A=$ « obtenir pile au premier lancer », $B=$ « obtenir pile au
+deuxième lancer » et $C=$ « obtenir le même résultat aux deux
+lancers ». Chacun de ces événements a une probabilité de $\frac12$, et
+chacune des intersections $A\cap B$, $A\cap C$ et $B\cap C$ est égale à
+$\{PP\}$, dont la probabilité est $\frac14=\frac12\cdot\frac12$. Les
+trois événements sont donc indépendants deux à deux. Pourtant,
+$A\cap B\cap C=\{PP\}$, d'où $\mathbb{P}(A\cap B\cap C)=\frac14\neq0$.
+
+**Remarque :** c'est le même phénomène qu'à l'exercice 23. Attention au
+piège : prendre $C=A$ ne fonctionne pas, puisque $A$ n'est pas
+indépendant de lui-même (à moins que sa probabilité soit 0 ou 1).
+:::
+
+### Exercice 30
+
+Jasmine possède 70 % de ses actions dans le secteur minier et 30 % dans
+le secteur technologique. Le 12 janvier 2023, le cours d'une action du
+secteur minier termine la journée en hausse avec une probabilité de
+55 %, alors que le cours d'une action du secteur technologique ne
+termine en hausse qu'avec une probabilité de 48 %. On a choisi une
+action au hasard dans le portefeuille de Jasmine et on a constaté
+qu'elle avait terminé en hausse. Quelle est la probabilité qu'il
+s'agisse d'une action du secteur technologique ?
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Considérons les événements $A=$ « l'action choisie termine en hausse »
+et $B=$ « l'action choisie vient du secteur technologique ». Nous
+cherchons $\mathbb{P}(B\mid A)$. D'après la loi des probabilités
+totales,
+$$\begin{aligned}
+\mathbb{P}(A)&=\mathbb{P}(A\mid B)\,\mathbb{P}(B)+\mathbb{P}(A\mid B^c)\,\mathbb{P}(B^c)\\
+&=0{,}48\cdot 0{,}3+0{,}55\cdot 0{,}7=0{,}529.
+\end{aligned}$$
+D'après le théorème de Bayes,
+$$\begin{aligned}
+\mathbb{P}(B\mid A)&=\frac{\mathbb{P}(A\mid B)\,\mathbb{P}(B)}{\mathbb{P}(A)}\\
+&=\frac{0{,}48\cdot 0{,}3}{0{,}529}=\frac{0{,}144}{0{,}529}\approx 0{,}2722.
+\end{aligned}$$
+:::
+
+### Exercice 31
+
+Le carré d'As (les quatre finalistes) du tournoi de pétanque de la
+résidence Déziel est maintenant connu. En demi-finale, Henri-Paul
+affrontera Victor. De son côté, Muguette affrontera Yvon. Les gagnants
+de chacune de ces deux parties s'affronteront en finale. Le tableau
+ci-dessous donne les probabilités des différentes issues possibles. On
+suppose que les résultats des deux demi-finales sont indépendants.
+
+| Joueur 1 | Joueur 2 | Probabilité que le joueur 1 gagne |
+|:--|:--|:-:|
+| Henri-Paul | Muguette | 0,3 |
+| Henri-Paul | Yvon | 0,7 |
+| Henri-Paul | Victor | 0,5 |
+| Muguette | Yvon | 0,8 |
+| Muguette | Victor | 0,6 |
+| Yvon | Victor | 0,4 |
+
+Quelle est la probabilité qu'Henri-Paul gagne le tournoi ?
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Considérons les événements suivants :
+
+- $A=$ « Henri-Paul gagne son match contre Victor » ;
+- $B=$ « Muguette gagne son match contre Yvon » ;
+- $C=$ « Henri-Paul gagne la finale ».
+
+D'après la loi des probabilités totales,
+$$\mathbb{P}(C)=\mathbb{P}(C\mid A)\,\mathbb{P}(A)+\mathbb{P}(C\mid A^c)\,\mathbb{P}(A^c).$$
+Or, $\mathbb{P}(C\mid A^c)=0$, car Henri-Paul ne peut pas gagner la
+finale s'il perd sa demi-finale. En conditionnant ensuite sur l'issue
+de l'autre demi-finale,
+$$\begin{aligned}
+\mathbb{P}(C)&=\big(\mathbb{P}(C\mid A\cap B)\,\mathbb{P}(B)\\
+&\qquad+\mathbb{P}(C\mid A\cap B^c)\,\mathbb{P}(B^c)\big)\,\mathbb{P}(A)\\
+&=(0{,}3\cdot 0{,}8+0{,}7\cdot 0{,}2)\cdot 0{,}5=0{,}19.
+\end{aligned}$$
+Henri-Paul gagne donc le tournoi avec une probabilité de 19 %.
+:::
+
+### Exercice 32
+
+Les questions suivantes demandent une réponse courte.
+
+a) Vous jouez à pile ou face 100 fois en choisissant toujours pile.
+   Sachant que votre premier succès est survenu au deuxième lancer,
+   quelle est la probabilité que votre deuxième succès survienne au
+   cinquième lancer ?
+b) Vous lancez deux dés réguliers à 6 faces. Votre ami vous annonce que
+   la somme des dés est supérieure ou égale à 10. Quelle est la
+   probabilité que vous ayez obtenu deux six ?
+
+*(Tiré de l'examen 1 de l'hiver 2025.)*
+
+::: {.corrige}
+a) Pour que cet événement survienne, il faut et il suffit que face soit
+   obtenu aux troisième et quatrième lancers, et que pile soit obtenu au
+   cinquième. En utilisant la règle de multiplication et l'indépendance
+   des lancers, on trouve que la probabilité cherchée est de
+   $\frac12\cdot\frac12\cdot\frac12=\frac18$.
+b) Soit $A$ l'événement « obtenir deux six » et $B$ l'événement
+   « obtenir une somme d'au moins dix ». Dans le cas équiprobable,
+   $\mathbb{P}(A\mid B)=\frac{|A\cap B|}{|B|}$. Les événements
+   élémentaires qui appartiennent à $B$ sont $(4,6)$, $(6,4)$, $(5,5)$,
+   $(5,6)$, $(6,5)$ et $(6,6)$. Le seul événement élémentaire qui
+   appartient à $A\cap B$ est $(6,6)$. Il y a donc une chance sur six
+   que l'événement se produise, étant donné l'information fournie.
+:::
+
+### Exercice 33
+
+Les actions de deux entreprises, AlphaCorp et BetaInc, sont suivies par
+un analyste financier. AlphaCorp représente 40 % du portefeuille d'un
+investisseur, tandis que BetaInc en représente 60 %. Chaque jour, une
+action peut soit augmenter (A), soit stagner (S), soit diminuer (D) en
+valeur. Les probabilités de ces variations dépendent de l'entreprise
+concernée et sont données dans le tableau ci-dessous.
+
+| | Augmentation (A) | Stagnation (S) | Diminution (D) |
+|:--|:-:|:-:|:-:|
+| AlphaCorp | 0,50 | 0,30 | 0,20 |
+| BetaInc | 0,40 | 0,35 | 0,25 |
+
+a) Quelle est la probabilité qu'une action prise au hasard dans le
+   portefeuille augmente en valeur lors d'une journée donnée ?
+b) Un investisseur remarque qu'une action de son portefeuille a augmenté
+   en valeur aujourd'hui. Quelle est la probabilité qu'il s'agisse d'une
+   action de AlphaCorp ?
+
+*(Tiré de l'examen 1 de l'hiver 2025.)*
+
+::: {.corrige}
+Considérons les événements suivants :
+
+- $E=$ « l'action choisie est une action de AlphaCorp » ;
+- $F=$ « l'action choisie est une action de BetaInc » ;
+- $A=$ « l'action choisie augmente en valeur la journée considérée ».
+
+a) D'après la loi des probabilités totales,
+   $$\begin{aligned}
+   \mathbb{P}(A)&=\mathbb{P}(A\mid E)\,\mathbb{P}(E)+\mathbb{P}(A\mid F)\,\mathbb{P}(F)\\
+   &=0{,}50\cdot0{,}40+0{,}40\cdot0{,}60=0{,}2+0{,}24=0{,}44.
+   \end{aligned}$$
+b) On cherche $\mathbb{P}(E\mid A)$. D'après le théorème de Bayes,
+   $$\begin{aligned}
+   \mathbb{P}(E\mid A)&=\frac{\mathbb{P}(A\mid E)\,\mathbb{P}(E)}{\mathbb{P}(A\mid E)\,\mathbb{P}(E)+\mathbb{P}(A\mid F)\,\mathbb{P}(F)}\\
+   &=\frac{0{,}2}{0{,}44}=\frac{5}{11}\approx0{,}455.
+   \end{aligned}$$
+:::
+
+### Exercice 34
+
+a) Un investisseur analyse la performance de ses placements et
+   s'intéresse aux variations du cours d'une action. Il définit les
+   événements $A=$ « l'action a augmenté de valeur aujourd'hui » et
+   $B=$ « l'action a clôturé au-dessus de sa moyenne mobile des 10
+   derniers jours ». À partir des données historiques, il estime que
+   $\mathbb{P}(A)=0{,}6$, $\mathbb{P}(B)=0{,}5$ et
+   $\mathbb{P}(A\cap B)=0{,}35$. Les événements $A$ et $B$ sont-ils
+   indépendants ?
+b) Supposons que $A$, $B$ et $C$ soient des événements tels que
+   $\mathbb{P}(A\cap B\cap C)=0$. Lequel des énoncés suivants est vrai ?
+
+   - (i) $A$ et $B$ sont incompatibles.
+   - (ii) $A$ et $B$ sont mutuellement exclusifs.
+   - (iii) $A$ et $B$ sont indépendants.
+   - (iv) $\mathbb{P}(A\cap B\cap C)=\mathbb{P}(A)\,\mathbb{P}(B)\,\mathbb{P}(C)$.
+   - (v) Les quatre énoncés précédents sont faux.
+
+*(Tiré de l'examen 1 de l'hiver 2025.)*
+
+::: {.corrige}
+a) Deux événements $A$ et $B$ sont indépendants si
+   $\mathbb{P}(A\cap B)=\mathbb{P}(A)\,\mathbb{P}(B)$. Dans le cas
+   présent, $\mathbb{P}(A\cap B)=0{,}35$, alors que
+   $\mathbb{P}(A)\,\mathbb{P}(B)=0{,}3$. Par conséquent, les événements
+   $A$ et $B$ ne sont pas indépendants.
+b) C'est l'énoncé (v). Pour le voir, considérons une expérience aléatoire
+   qui consiste à lancer un dé régulier à 6 faces, et définissons les
+   événements $A=$ « le dé tombe sur la face 1 », $B=$ « le dé tombe
+   sur un nombre impair » et $C=$ « le dé tombe sur un nombre pair ».
+   Nous avons bien $\mathbb{P}(A\cap B\cap C)=0$. Les événements $A$ et
+   $B$ ne sont manifestement pas incompatibles, puisque $A\subseteq B$ et
+   que $A$ n'est pas vide. Être mutuellement exclusifs étant synonyme
+   d'être incompatibles, l'énoncé (ii) est faux lui aussi. De plus, $A$ et
+   $B$ ne sont pas indépendants, car
+   $\mathbb{P}(A\cap B)=\mathbb{P}(A)=\frac16$, tandis que
+   $\mathbb{P}(A)\,\mathbb{P}(B)=\frac16\cdot\frac12=\frac1{12}$. Enfin,
+   $\mathbb{P}(A\cap B\cap C)=0$, alors que
+   $\mathbb{P}(A)\,\mathbb{P}(B)\,\mathbb{P}(C)=\frac16\cdot\frac12\cdot\frac12=\frac1{24}$.
+   Aucun des quatre premiers énoncés n'est donc vrai en général.
+:::
+
+### Exercice 35
+
+Achille et Basile jouent au jeu suivant : ils retournent, à tour de
+rôle, les cartes d'un paquet régulier de 52 cartes, Achille commençant.
+**Chaque joueur utilise son propre paquet de cartes.**
+
+- Lorsqu'Achille retourne une carte, il tente d'en deviner la couleur
+  parmi cœur, carreau, trèfle et pique.
+- Lorsque c'est le tour de Basile, celui-ci doit deviner précisément de
+  quelle carte il s'agit (par exemple l'as de trèfle).
+
+Achille possède une mémoire de poisson : il choisit une couleur au
+hasard sans tenir compte des cartes déjà pigées. En revanche, Basile
+adopte une stratégie plus rationnelle : il choisit au hasard une carte
+parmi celles qui n'ont pas encore été révélées. Dès qu'un joueur devine
+correctement, il est déclaré gagnant et la partie est terminée.
+
+a) Sommes-nous certains qu'un gagnant aura été déterminé au plus tard
+   lorsque toutes les cartes des paquets auront été révélées ?
+b) Quelle est la probabilité que Basile soit déclaré gagnant lorsqu'il
+   retourne une carte pour la première fois ?
+c) Quelle est la probabilité que Basile soit déclaré gagnant lors d'une
+   partie donnée ?
+
+*Indice pour c) : pour obtenir la valeur exacte sous une forme close,
+vous aurez sans doute besoin de la formule
+$\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$, valable pour tous les
+$r\neq 1$ et tous les $n\in\mathbb{N}$.*
+
+*(Tiré de l'examen 1 de l'hiver 2025.)*
+
+::: {.corrige}
+a) Oui. Si Basile n'a pas deviné correctement une des 51 premières
+   cartes qu'il a retournées, il connaît ces 51 cartes et peut donc
+   déduire la dernière carte du paquet. Un gagnant sera assurément
+   déclaré au cours de la partie.
+b) Définissons l'événement $G_k=$ « Basile est déclaré gagnant lors de
+   sa $k$-ième prédiction ». Pour que l'événement $G_1$ se réalise, il
+   faut et il suffit qu'Achille rate sa première tentative et que
+   Basile réussisse la sienne. Ainsi,
+   $\mathbb{P}(G_1)=\frac{3}{4}\cdot\frac{1}{52}=\frac{3}{208}$.
+c) Pour $k\in\{1,2,\ldots,52\}$, considérons les événements suivants :
+
+   - $A_k=$ « Achille rate ses $k$ premières tentatives » ;
+   - $B_k=$ « Basile rate ses $k-1$ premières tentatives et réussit la
+     $k$-ième ».
+
+   Comme les deux joueurs utilisent chacun leur paquet, nous avons
+   $\mathbb{P}(G_k)=\mathbb{P}(A_k)\,\mathbb{P}(B_k)$, avec
+   $\mathbb{P}(A_k)=\left(\frac{3}{4}\right)^k$. D'après la règle de
+   multiplication,
+   $$\mathbb{P}(B_k)=\frac{51}{52}\cdot\frac{50}{51}\cdots\frac{53-k}{54-k}\cdot\frac{1}{53-k}=\frac{1}{52}.$$
+   C'est le même produit télescopique qu'à l'exercice 8. Les événements
+   $G_k$ étant incompatibles, la probabilité que Basile soit déclaré
+   gagnant est
+   $$\begin{aligned}
+   \sum_{k=1}^{52}\mathbb{P}(G_k)&=\sum_{k=1}^{52}\left(\frac{3}{4}\right)^k\frac{1}{52}\\
+   &=\frac{1}{52}\left(-1+\sum_{k=0}^{52}\left(\frac{3}{4}\right)^k\right)\\
+   &=\frac{1}{52}\left(-1+\frac{1-\left(\frac{3}{4}\right)^{53}}{1-\frac{3}{4}}\right)\\
+   &=\frac{1}{52}\left(3-4\left(\frac{3}{4}\right)^{53}\right)\approx 5{,}77\,\%.
+   \end{aligned}$$
+
+**Remarque :** malgré sa stratégie rationnelle, Basile gagne rarement.
+Avec ses chances d'une sur quatre à chaque tour, Achille règle
+habituellement le sort de la partie bien avant que la mémoire de Basile
+fasse une différence.
+:::
+
+### Exercice 36
+
+Vous jouez à pile ou face jusqu'à obtenir pile une première fois.
+Quelle est la probabilité que cela nécessite un nombre de lancers
+supérieur ou égal à 4 ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+Pour que cet événement survienne, il faut et il suffit que face soit
+obtenu aux trois premiers lancers. En utilisant la règle de
+multiplication et l'indépendance des lancers, on trouve que la
+probabilité cherchée est
+$\frac{1}{2}\cdot\frac{1}{2}\cdot\frac{1}{2}=\frac{1}{8}$.
+:::
+
+### Exercice 37
+
+Pour accéder à la salle VIP d'un casino, il faut choisir entre deux
+expériences aléatoires :
+
+- option 1 : lancer un dé régulier à 6 faces 4 fois ; l'entrée est
+  accordée si aucun 1 n'apparaît ;
+- option 2 : lancer une pièce de monnaie 4 fois ; l'entrée est accordée
+  si le nombre de piles est égal au nombre de faces.
+
+a) Calculez la probabilité d'accéder à la salle VIP avec l'option 1.
+b) Calculez la probabilité d'accéder à la salle VIP avec l'option 2.
+c) Quelle option maximise la probabilité d'accéder à la salle VIP ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+a) Désignons par $E_i$ l'événement « ne pas obtenir de 1 au lancer
+   $i$ ». On cherche $\mathbb{P}(E_1\cap E_2\cap E_3\cap E_4)$. Comme
+   les événements $E_i$ sont indépendants et que chacun a une
+   probabilité de $\frac56$, la probabilité cherchée est
+   $$\left(\frac{5}{6}\right)^4=\frac{625}{1296}\approx 0{,}482.$$
+b) Désignons par $F$ l'événement « le nombre de faces est égal au
+   nombre de piles ». Pour que $F$ se réalise, il faut obtenir
+   exactement 2 piles parmi les 4 lancers, ce qui se fait de
+   $\binom{4}{2}=6$ façons. Comme les $2^4=16$ résultats sont
+   équiprobables, la probabilité cherchée est
+   $$\frac{6}{16}=\frac{3}{8}=0{,}375.$$
+c) Puisque $\frac{625}{1296}>\frac38$, il est préférable de choisir
+   l'option 1 si on veut maximiser nos chances d'accéder à la salle VIP
+   du casino.
+
+**Remarque :** l'option 2 a l'air équitable (autant de piles que de
+faces, c'est « ce qui devrait arriver »), mais on obtient exactement
+2 piles moins d'une fois sur deux.
+:::
+
+### Exercice 38
+
+Une banque d'investissement modélise le risque de défaut d'une
+entreprise cotée en bourse sur un horizon d'un an. L'analyse
+macroéconomique identifie trois scénarios possibles pour l'économie : la
+récession, la croissance modérée et l'expansion. Les probabilités
+respectives de ces trois scénarios sont de 0,25, 0,55 et 0,20. Le
+département quantitatif estime que les probabilités conditionnelles de
+défaut de l'entreprise sont de 0,12 en période de récession, de 0,03 en
+croissance modérée et de 0,01 en période d'expansion.
+
+a) Calculez la probabilité que l'entreprise fasse défaut au cours de
+   l'année.
+b) À la fin de l'année, on apprend que l'entreprise a effectivement fait
+   défaut. Quelle est la probabilité que l'économie ait été en récession
+   durant cette période ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+Considérons les événements suivants :
+
+- $D=$ « l'entreprise fait défaut au cours de l'année » ;
+- $R=$ « l'économie est en récession » ;
+- $M=$ « l'économie est en croissance modérée » ;
+- $E=$ « l'économie est en expansion ».
+
+a) En appliquant la loi des probabilités totales, nous obtenons que
+   $$\begin{aligned}
+   \mathbb{P}(D)&=\mathbb{P}(D\mid R)\,\mathbb{P}(R)+\mathbb{P}(D\mid M)\,\mathbb{P}(M)\\
+   &\qquad+\mathbb{P}(D\mid E)\,\mathbb{P}(E)\\
+   &=0{,}12\cdot0{,}25+0{,}03\cdot0{,}55+0{,}01\cdot0{,}20\\
+   &=0{,}0485\approx 0{,}049.
+   \end{aligned}$$
+b) En utilisant le théorème de Bayes et le résultat de a), nous avons
+   que
+   $$\begin{aligned}
+   \mathbb{P}(R\mid D)&=\frac{\mathbb{P}(D\mid R)\,\mathbb{P}(R)}{\mathbb{P}(D)}\\
+   &=\frac{0{,}12\cdot0{,}25}{0{,}0485}=\frac{60}{97}\approx 0{,}619.
+   \end{aligned}$$
+
+**Remarque :** la récession n'arrive qu'une année sur quatre, mais elle
+explique près de deux défauts sur trois.
+:::
+
+### Exercice 39
+
+Un réseau informatique relie deux serveurs $A$ et $B$ par
+l'intermédiaire de trois routeurs $R_1$, $R_2$ et $R_3$ selon la
+configuration suivante. Chaque lien du réseau fonctionne de manière
+indépendante avec la probabilité indiquée sur le schéma.
+
+![Réseau reliant les serveurs A et B par trois chemins.](images/exercice-03-39.svg){fig-alt="Schéma d'un réseau. Trois chemins vont du serveur A au serveur B. Le chemin 1 passe par le routeur R1, avec des liens qui fonctionnent avec probabilité 0,9 (de A à R1) et 0,95 (de R1 à B). Le chemin 2 passe par R2, avec 0,8 et 0,9. Le chemin 3 passe par R3, avec 0,85 et 0,85." width="70%"}
+
+Le protocole de routage utilise un système de priorité : l'information
+tente d'abord de transiter par le chemin 1 ($A \to R_1 \to B$). Si ce
+chemin échoue, elle tente le chemin 2 ($A \to R_2 \to B$). Si ce chemin
+échoue également, elle tente finalement le chemin 3
+($A \to R_3 \to B$).
+
+a) Quelle est la probabilité que l'information puisse transiter de $A$
+   vers $B$ ?
+b) Sachant que l'information a réussi à transiter de $A$ vers $B$,
+   quelle est la probabilité qu'elle soit passée par le routeur $R_2$ ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+Désignons par $C_i$ l'événement « le chemin $i$ est fonctionnel », pour
+$i=1,2,3$. Comme les liens fonctionnent de manière indépendante,
+$\mathbb{P}(C_1)=0{,}9\cdot0{,}95=0{,}855$,
+$\mathbb{P}(C_2)=0{,}8\cdot0{,}9=0{,}72$ et
+$\mathbb{P}(C_3)=0{,}85\cdot0{,}85=0{,}7225$. De plus, les trois chemins
+n'ont aucun lien en commun, de sorte que $C_1$, $C_2$ et $C_3$ sont
+indépendants.
+
+a) On cherche $\mathbb{P}(C_1\cup C_2\cup C_3)$. En utilisant
+   l'identité de Poincaré, puis l'indépendance des chemins, nous
+   obtenons que
+   $$\begin{aligned}
+   \mathbb{P}(C_1\cup C_2\cup C_3)&=\mathbb{P}(C_1)+\mathbb{P}(C_2)+\mathbb{P}(C_3)\\
+   &\qquad-\mathbb{P}(C_1)\mathbb{P}(C_2)-\mathbb{P}(C_1)\mathbb{P}(C_3)\\
+   &\qquad-\mathbb{P}(C_2)\mathbb{P}(C_3)+\mathbb{P}(C_1)\mathbb{P}(C_2)\mathbb{P}(C_3)\\
+   &=0{,}9887335\approx 0{,}989.
+   \end{aligned}$$
+   On peut aussi passer par le complémentaire : l'information ne passe
+   pas si et seulement si les trois chemins échouent, d'où
+   $1-(0{,}145)(0{,}28)(0{,}2775)=0{,}9887335$.
+b) L'information passe par $R_2$ si et seulement si le chemin 1 est
+   non fonctionnel et le chemin 2 l'est. On cherche donc
+   $\mathbb{P}(C_1^c\cap C_2\mid C_1\cup C_2\cup C_3)$. Comme
+   $C_1^c\cap C_2\subseteq C_1\cup C_2\cup C_3$, la définition d'une
+   probabilité conditionnelle et l'indépendance de $C_1^c$ et $C_2$
+   donnent
+   $$\begin{aligned}
+   \mathbb{P}(C_1^c\cap C_2\mid C_1\cup C_2\cup C_3)&=\frac{\mathbb{P}(C_1^c\cap C_2)}{\mathbb{P}(C_1\cup C_2\cup C_3)}\\
+   &=\frac{\mathbb{P}(C_1^c)\,\mathbb{P}(C_2)}{\mathbb{P}(C_1\cup C_2\cup C_3)}.
+   \end{aligned}$$
+   Le dénominateur a été calculé en a), et
+   $\mathbb{P}(C_1^c)=1-0{,}855=0{,}145$. La probabilité cherchée est
+   donc
+   $$\frac{0{,}145\cdot 0{,}72}{0{,}9887335}\approx 0{,}106.$$
+
+**Remarque :** même si le chemin 2 fonctionne près de trois fois sur
+quatre, l'information n'y passe qu'une fois sur dix environ, car le
+chemin 1 a la priorité et fonctionne la plupart du temps.
+:::

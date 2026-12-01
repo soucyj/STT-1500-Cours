@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="80" y1="206.5" x2="724" y2="206.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="72" y="211.5" font-size="14" text-anchor="end" fill="#6b7280">1/12</text>
+<line x1="80" y1="151.0" x2="724" y2="151.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="72" y="156.0" font-size="14" text-anchor="end" fill="#6b7280">1/6</text>
+<line x1="80" y1="95.5" x2="724" y2="95.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="72" y="100.5" font-size="14" text-anchor="end" fill="#6b7280">1/4</text>
+<line x1="80" y1="40.0" x2="724" y2="40.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="72" y="45.0" font-size="14" text-anchor="end" fill="#6b7280">1/3</text>
+<text x="72" y="267" font-size="14" text-anchor="end" fill="#6b7280">0</text>
+<path d="M130,262 V259.1 Q130,255.1 134,255.1 H166 Q170,255.1 170,259.1 V262 Z" fill="#1d4ed8"/>
+<text x="150.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">−5</text>
+<path d="M184,262 V252.1 Q184,248.1 188,248.1 H220 Q224,248.1 224,252.1 V262 Z" fill="#1d4ed8"/>
+<text x="204.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">−4</text>
+<path d="M238,262 V238.2 Q238,234.2 242,234.2 H274 Q278,234.2 278,238.2 V262 Z" fill="#1d4ed8"/>
+<text x="258.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">−3</text>
+<path d="M292,262 V210.5 Q292,206.5 296,206.5 H328 Q332,206.5 332,210.5 V262 Z" fill="#93c5fd"/>
+<text x="312.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">−2</text>
+<path d="M346,262 V155.0 Q346,151.0 350,151.0 H382 Q386,151.0 386,155.0 V262 Z" fill="#93c5fd"/>
+<text x="366.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">−1</text>
+<path d="M400,262 V44.0 Q400,40.0 404,40.0 H436 Q440,40.0 440,44.0 V262 Z" fill="#93c5fd"/>
+<text x="420.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">0</text>
+<path d="M454,262 V155.0 Q454,151.0 458,151.0 H490 Q494,151.0 494,155.0 V262 Z" fill="#93c5fd"/>
+<text x="474.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">1</text>
+<path d="M508,262 V210.5 Q508,206.5 512,206.5 H544 Q548,206.5 548,210.5 V262 Z" fill="#93c5fd"/>
+<text x="528.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">2</text>
+<path d="M562,262 V238.2 Q562,234.2 566,234.2 H598 Q602,234.2 602,238.2 V262 Z" fill="#93c5fd"/>
+<text x="582.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">3</text>
+<path d="M616,262 V252.1 Q616,248.1 620,248.1 H652 Q656,248.1 656,252.1 V262 Z" fill="#93c5fd"/>
+<text x="636.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">4</text>
+<path d="M670,262 V259.1 Q670,255.1 674,255.1 H706 Q710,255.1 710,259.1 V262 Z" fill="#93c5fd"/>
+<text x="690.0" y="284" font-size="15" text-anchor="middle" fill="#1f2937">5</text>
+<text x="110" y="284" font-size="15" text-anchor="middle" fill="#1f2937">…</text>
+<text x="730" y="284" font-size="15" text-anchor="middle" fill="#1f2937">…</text>
+<line x1="80" y1="262" x2="724" y2="262" stroke="#6b7280" stroke-width="1.5"/>
+<text x="366.0" y="143.0" font-size="14" text-anchor="middle" fill="#1f2937">1/6</text>
+<text x="420.0" y="32.0" font-size="14" text-anchor="middle" fill="#1f2937">1/3</text>
+<text x="474.0" y="143.0" font-size="14" text-anchor="middle" fill="#1f2937">1/6</text>
+<line x1="100" y1="200.2" x2="282" y2="200.2" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="282" y1="195.2" x2="282" y2="205.2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="191.0" y="176.2" font-size="15" text-anchor="middle" fill="#1f2937">perte d’au moins 3 :</text>
+<text x="191.0" y="193.2" font-size="15" text-anchor="middle" fill="#1f2937">l’intervalle ]−∞, −3]</text>
+<text x="406.0" y="306" font-size="15" text-anchor="end" fill="#6b7280">← perte</text>
+<text x="434.0" y="306" font-size="15" text-anchor="start" fill="#6b7280">gain →</text>
+<text x="420.0" y="332" font-size="15" text-anchor="middle" fill="#1f2937">résultat k (en milliers de dollars)</text>
+<text x="22" y="151.0" font-size="15" text-anchor="middle" fill="#1f2937" transform="rotate(-90 22 151.0)">probabilité p(k)</text>
+</svg>

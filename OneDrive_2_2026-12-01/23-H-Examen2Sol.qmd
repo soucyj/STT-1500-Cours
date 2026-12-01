@@ -1,0 +1,194 @@
+# Examen 2 {.unnumbered}
+
+## Question 1
+
+Convenons de représenter le montant (en dollars) de l'avoir d'une personne choisie au hasard dans un groupe par la variable aléatoire $X$. Une valeur de $X$ négative devra être interprétée comme une dette. On estime que la densité de probabilité de $X$ est donnée par $$f(x)=\begin{cases}
+        \frac{x}{50^2}\exp\left(-\frac{x^2}{50^2}\right)& \text{si $x\geq 0$},\\[10pt]
+        -\frac{x}{50^2}\exp\left(-\frac{x^2}{50^2}\right)& \text{si $x< 0$}.
+        \end{cases}$$ Quelle est la probabilité que la personne ait un avoir dans l'intervalle $]-50,100[$?
+
+::: solutions
+**Solution.** En posant $u=-\frac{x^2}{50^2}$, nous avons que $-\frac{1}{2}du=\frac{x\,dx}{50^2}$. On trouve ainsi que $-\frac{1}{2}\exp\left(-\frac{x^2}{50^2}\right)$ est une primitive de $\frac{x}{50^2}\exp\left(-\frac{x^2}{50^2}\right)$. Notons cette primitive $H(x)$. Ainsi,
+
+\begin{align*}
+\mathbb{P}(-50<X<100)&=\int_{-50}^{100}f(x)dx\\[10pt]
+                    &=-\int_{-50}^{0}\frac{x}{50^2}e^{-\frac{x^2}{50^2}}dx+\int_{0}^{100}\frac{x}{50^2}e^{-\frac{x^2}{50^2}}dx\\[10pt]
+                    &=-\left(H(0)-H(-50)\right)+H(100)-H(0)\\[10pt]
+                    &=H(100)+H(-50)-2H(0)\\[10pt]
+                    &=-\frac{1}{2}e^{-4}-\frac{1}{2}e^{-1}+1\\[10pt]
+                    &\approx 0,8069.
+\end{align*} **Remarque.** On peut aussi trouver $F(x)$, la fonction de répartition de $X$. En intégrant de la même manière, on obtient que $$F(x)=\int_{-\infty}^x f(x)dx=\begin{cases}
+        1-\frac{1}{2}\exp\left(-\frac{x^2}{50^2}\right)& \text{si $x\geq 0$},\\[10pt]
+        \frac{1}{2}\exp\left(-\frac{x^2}{50^2}\right)& \text{si $x< 0$}.
+        \end{cases}$$ On trouve alors que $\mathbb{P}(-50<X<100)=F(100)-F(-50)\approx 0,8069.$
+:::
+
+## Question 2
+
+### Partie (a)
+
+On lance une pièce de monnaie jusqu'à ce qu'on obtienne face. On note $X$ le nombre de fois où pile a été obtenu. Quelle est l'espérance de $X$?
+
+::: solutions
+**Solution 1.** L'espérance du nombre d'épreuves nécessaires pour obtenir face une première fois suit une loi géométrique de paramètre $\frac{1}{2}$. Son espérance est donc de $2$. Par conséquent, le nombre de piles espéré est un de moins, soit $1$.
+
+**Solution 2.** D'abord, on constate que pour $k\in\{0,1,2,\ldots,\}, \mathbb{P}(X=k)=\frac{1}{2^{k+1}}$. Ainsi,
+
+\begin{align*}
+\mathbb{E}(X)&=\sum_{k=0}^{\infty}k\cdot \mathbb{P}(X=k)\\[10pt]
+              &=\sum_{k=1}^{\infty}k\cdot \frac{1}{2^{k+1}}\\[10pt]
+              &=\frac{1}{2}\sum_{k=1}^{\infty}k\cdot\frac{1}{2^{k}}\\[10pt]
+              &=\frac{1}{2}\frac{1/2}{(1-1/2)^2}\\[10pt]
+              &=1.
+\end{align*} Au passage, nous avons utilisé la formule $\sum_{k=1}^{\infty}kx^k=\frac{x}{(1-x)^2}$, qui est valable pour $|x|<1$.
+:::
+
+### Partie (b)
+
+On lance une pièce de monnaie jusqu'à ce qu'on obtienne face pour la dixième fois. On note $X$ le nombre de fois où pile a été obtenu. Que vaut $\mathbb{P}(X=11)$?
+
+::: solutions
+**Solution.** La probabilité que $X$ prenne la valeur de $11$ correspond à la probabilité que la dixième occurence de face (qu'on considère comme un succès) survienne lors de la $21^{\text{e}}$ épreuve. Cela correspond à la probabilité qu'une variable aléatoire suivant une loi binomiale négative de paramètres $10$ et $\frac{1}{2}$ prenne la valeur $21$. En utilisant la fonction de masse de cette loi, on obtient que
+
+$$\mathbb{P}(X=21)=\binom{20}{11}\left(\frac{1}{2}\right)^{11}\left(\frac{1}{2}\right)^{10}=\frac{\binom{20}{11}}{2^{21}}\approx 0,0801.$$
+:::
+
+## Question 3
+
+### Partie (a)
+
+Vous lancez un dé à $6$ faces jusqu'à ce que vous obteniez un $5$. On note $X$ le nombre de lancers nécessaires. Quelle est l'espérance de $X$?
+
+::: solutions
+**Solution.** $X$ suit une loi géométrique de paramètre $1/6$. Par conséquent, son espérance est $6$.
+:::
+
+### Partie (b)
+
+Le 21 février 2021, on a enregistré un nombre record[^index-1] de transactions à la bourse de Montréal. Cette journée-là, $1\,498\,529$ ont été effectuées[^index-2]. Supposons que du nombre, $2000$ transactions impliquaient la compagnie pharmaceutique Pilulorama[^index-3]. On a identifié au hasard $1000$ transactions effectuées au cours de cette journée pour les analyser, afin de s'assurer qu'il n'y ait pas eu de délit de marché. **Estimez, avec une loi de Poisson de paramètre approprié**, la probabilité que parmi les $1000$ transactions analysées, il y en ait au moins une impliquant la compagnie Pilulorama.
+
+[^index-1]: En date du 17 mars 2023.
+
+[^index-2]: C'est vrai, voir <https://m-x.ca/fr/trading/data/market-records>.
+
+[^index-3]: Cette compagnie est fictive.
+
+::: solutions
+**Solution.** Le nombre de transactions choisies étant négligeable par rapport au nombre total de transaction, on peut estimer qu'il y aura en moyenne $$1000\cdot\frac{2000}{1\,498\,529}\approx 1,3346$$ transactions analysées impliquant la compagnie Pilulorama. Ici, $n=1000$ et $p=\frac{2000}{1\,498\,529}$. Ces conditions justifient l'emploi d'une Poisson de paramètre $1,3346$ pour modéliser la situation décrite. Si $X$ correspond au nombre de transactions impliquant la compagnie Pilulorama qui seront analysées, la réponse cherchée est $$\mathbb{P}(X>0)=1-\mathbb{P}(X=0)\approx 1-\frac{e^{-1,3346}\cdot 1,3346^0}{0!}\approx 0,7367.$$
+:::
+
+### Partie (c)
+
+Au party de Noël de la compagnie Pilulorama, les employés pigent deux cartes cadeaux dans une urne. Lorsque c'est à votre tour de piger, il reste $8$ cartes cadeaux des Galeries de la Capitale et $12$ cartes cadeaux de la Librairie Pantoute. Quelle est la probabilité que vous pigiez au moins une carte cadeau de la Librairie Pantoute?
+
+::: solutions
+**Solution.** Le nombre de cartes cadeaux de la Librairie Pantoute pigées suit une loi hypergéométrique de paramètres $2, 12$ et $8$. Ainsi, la probabilité d'en piger au moins une correspond à $$1-\frac{\binom{8}{2}\binom{12}{0}}{\binom{12+8}{2}}=\frac{81}{95}\approx 0,8526.$$
+:::
+
+### Partie (d)
+
+Trouvez une valeur de $a$ telle que la fonction
+
+$$
+f(x)=\begin{cases}
+        -\frac{2}{9}x(x-a)& \text{si $0\leq x\leq a$},\\
+        0& \text{sinon}
+        \end{cases}
+$$ soit une fonction de densité de probabilité.
+
+::: solutions
+**Solution.** Il faut trouver $a$ tel que $$\int_{0}^{a}-\frac{2}{9}x(x-a)\,dx=1.$$ Après intégration, cette équation devient $\frac{a^3}{27}=1$. Comme $a=3$ est le seul nombre réel satisfaisant cette équation, la réponse est $3$.
+:::
+
+## Question 4
+
+### Partie (a)
+
+Vrai ou faux : La seule loi de probabilité discrète sans mémoire est la loi de Poisson.
+
+::: solutions
+**Réponse :** Faux, la seule loi de probabilité discrète sans mémoire est la loi géométrique.
+:::
+
+### Partie (b)
+
+Vrai ou faux : La seule loi de probabilité absolument continue sans mémoire est la loi exponentielle.
+
+::: solutions
+**Réponse :** Vrai.
+:::
+
+### Partie (c)
+
+Vrai ou faux : Soit $X$ une variable aléatoire absolument continue dont la fonction de répartition est $F$ et la fonction de densité $f$. Soit $a$ et $b$ des nombres réels tels que $a<b$. Alors $$f(a)\leq f(b).$$
+
+::: solutions
+**Réponse :** Faux, à titre d'exemple, la fonction de densité d'une variable aléatoire suivant une loi exponentielle de paramètre $1$ prend la valeur $e^{-1}$ en $1$ et la valeur $e^{-2}$ en $2$. On a bien que $1<2$ mais $e^{-1}\not\leq e^{-2}$. Notons que si on avait remplacé la fonction de densité par la fonction de répartition, alors l'énoncé aurait été vrai.
+:::
+
+## Question 5
+
+Un machiniste doit usiner une pièce de tôle en forme de demi-disque. Le *diamètre* du demi-disque est une variable aléatoire uniforme sur l'intervalle $\left]\frac{9}{10},\frac{11}{10}\right[$. Ici, les bornes de l'intervalle sont exprimées en mètres. On définit $X$, la variable aléatoire qui correspond à la superficie (en mètres carrés) que peut recouvrir le demi-disque de tôle. Déterminez $F_X(x)$, la fonction de répartition de la variable aléatoire $X$.
+
+::: solutions
+**Solution.** Notons $U$ la v.a. uniforme dont il est question ici. Il nous faudra connaître sa fonction de répartition. La fonction de densité d'une uniforme sur l'intervalle $\left]\frac{9}{10},\frac{11}{10}\right[$ vaut $10/2=5$ sur $\left]\frac{9}{10},\frac{11}{10}\right[$ et $0$ ailleurs. On intègre facilement cette fonction, et on trouve que $$F_U(u)=\begin{cases}
+        0                   & \text{si $u\leq \frac{9}{10}$},\\[10pt]
+        5u-\frac{9}{2}      & \text{si $\frac{9}{10}<u< \frac{11}{10}$},\\[10pt]
+        1                   & \text{si $u\geq \frac{11}{10}$}.
+        \end{cases}$$ L'aire d'un cercle de rayon $r$ étant $\pi r^2$, l'aire d'un demi-cercle de *diamètre* $U$ sera $\frac{\pi U^2}{8}$. La valeur minimale que peut prendre $X$ est l'aire d'un demi-disque de rayon $\frac{9}{10}$, soit $\frac{81\pi}{800}$, et sa valeur maximale est l'aire d'un demi-disque de rayon $\frac{11}{10}$, soit $\frac{121\pi}{800}$. Ainsi, pour $X\leq \frac{81\pi}{800}$ on a que $F_X(x)=0$ alors que pour $X\geq \frac{121\pi}{800}$ on a que $F_X(x)=1.$ Pour $\frac{81\pi}{800}<x<\frac{121\pi}{800}$, nous avons que \begin{align*}
+F_X(x)&=\mathbb{P}(X\leq x)\\[10pt]
+      &=\mathbb{P}\left(\frac{\pi U^2}{8}\leq x\right)\\[10pt]
+      &=\mathbb{P}\left(U^2\leq \frac{8x}{\pi}\right)\\[10pt]
+      &=\mathbb{P}\left(|U|\leq \sqrt{\frac{8x}{\pi}}\right)\\[10pt]
+      &=\mathbb{P}\left(-\sqrt{\frac{8x}{\pi}}\leq U\leq \sqrt{\frac{8x}{\pi}}\right)\\[10pt]
+      &=\mathbb{P}\left(U\leq \sqrt{\frac{8x}{\pi}}\right)\qquad\text{(car $U$ ne prend pas de valeurs négatives)}\\[10pt]
+      &=F_U\left(\sqrt{\frac{8x}{\pi}}\right)\\[10pt]
+      &=5\sqrt{\frac{8x}{\pi}}-\frac{9}{2}.
+\end{align*} Si on résume : $$F_X(x)=\begin{cases}
+        0                   & \text{si $x\leq \frac{81\pi}{800}$},\\[10pt]
+        5\sqrt{\frac{8x}{\pi}}-\frac{9}{2}      & \text{si $\frac{81\pi}{800}<x< \frac{121\pi}{800}$},\\[10pt]
+        1                   & \text{si $x\geq \frac{121\pi}{800}$}.
+        \end{cases}$$
+:::
+
+## Question 6
+
+Soit $n\in\mathbb{N}^{\star}$. Pour les $j\in\{1,2,\ldots,n\}$, on définit des variables aléatoires (indépendantes) $X_j$ telles que $$X_j\sim \text{exponentielle}\,(j)\qquad\forall~j\in\{1,2,\ldots,n\}.$$ On définit ensuite la variable aléatoire $Y_n$ de la manière suivante: $$Y_n=\min\{X_1,X_2,\ldots,X_n\}.$$
+
+### Partie (a)
+
+Trouvez la fonction de répartition de $Y_n$ et déduisez-en l'espérance.
+
+::: solutions
+Comme les $X_j$ prennent toutes des valeurs non négatives, on en déduit que $F_{Y_n}(y)=0$ pour $y<0$. Désignons par $F_{X_j}(x)$ la fonction de répartition de $X_j$. Pour $x\geq 0$, nous avons que $$ F_{X_j}(x)=1-e^{jx}.$$ Si on ne se souvient plus de cette fonction, on peut la retrouver en intégrant la fonction de densité de l'exponentielle de paramètre $j$. Nous avons que \begin{align*}
+F_{Y_n}(y)&=\mathbb{P}(Y_n\leq y)\\[10pt]
+      &=1-\mathbb{P}(Y_n> y)\\[10pt]
+      &=1-\mathbb{P}(\{X_1>y\}\cap \{X_2>y\}\cap\ldots\cap\{X_n>y\})\\[10pt]
+      &=1-\mathbb{P}(\{X_1>y\})\cdot\mathbb{P}(\{X_2>y\})\cdot\ldots\cdot\mathbb{P}(\{X_n>y\})\\[10pt]
+      &=1-(1-\mathbb{P}(\{X_1\leq y\}))\cdot(1-\mathbb{P}(\{X_2\leq y\}))\cdot\ldots\cdot(1-\mathbb{P}(\{X_n\leq y\}))\\[10pt]
+      &=1-(1-F_{X_1}(y))\cdot(1-F_{X_2}(y))\cdot\ldots\cdot(1-F_{X_n}(y))\\[10pt]
+      &=1-e^{-y}\cdot e^{-2y}\cdot\ldots\cdot e^{-ny}\\[10pt]
+      &=1-e^{-y(1+2+\ldots+n)}\\[10pt]
+      &=1-e^{-y\frac{n(n+1)}{2}}.
+\end{align*} Si on résume, $$F_{Y_n}(y)=\begin{cases}
+        0                   & \text{si $y<0$},\\[10pt]
+        1-e^{-y\frac{n(n+1)}{2}}     & \text{si $y\geq 0$}.
+        \end{cases}$$
+
+Comme il s'agit de la fonction de répartition d'une exponentielle de paramètre $\frac{n(n+1)}{2}$, on en déduit que l'espérance de $Y_n$ est $\frac{2}{n(n+1)}$.
+:::
+
+### Partie (b)
+
+Soit $F_n(x)$ la fonction de répartition de $Y_n$. Dessinez le graphique de la fonction $F(x)$ où $$F(x)=\lim_{n\rightarrow\infty} F_n(x).$$ *Remarque* : vous pouvez déduire ce graphique même si vous n'avez pas fait la sous-question (a). Dans tous les cas, justifiez votre raisonnement.
+
+::: solutions
+**Solution 1.** Si vous avez obtenu la fonction de répartition à la sous question précédente, il est facile de constater que $F(x)=0$ pour $x<0$. Maintenant, si on fixe un $x\geq 0$ et qu'on fait tendre $n$ vers l'infini dans l'expression $1-e^{-x\frac{n(n+1)}{2}}$, on obtient facilement $1$ comme résultat. Ainsi, $$F(x)=\begin{cases}
+        0                   & \text{si $x<0$},\\[10pt]
+        1     & \text{si $x\geq 0$}.
+        \end{cases}$$
+
+**Solution 2.** Puisque $Y_n\leq X_n$, on en conclut que l'espérance de $\mathbb{E}(Y_n)\leq \mathbb{E}(X_n)$. L'espérance de $X_n$ est $1/n$. C'est donc dire que lorsque $n$ tend vers l'infini, son espérance tend vers $0$. On peut voir la fonction $F(x)$ comme étant la fonction de répartition de la variable aléatoire obtenue en prenant la limite des $Y_n$. La seule façon de construire une fonction de répartition qui vaut $0$ pour des valeurs négatives et qui a une espérance nulle est de concentrer sa masse à l'origine, ce qui mène à la fonction $F$ décrite dans la solution 1.
+
+Dans le jargon de la théorie des probabilités, on dit que la suite de variables aléatoires $Y_n$ *converge en loi* vers la variable aléatoire $Y$ qui prend la valeur $0$ avec probabilité $1$. C'est donc un exemple d'une suite de variables aléatoires continues qui converge en loi vers une variable aléatoire discrète.
+:::

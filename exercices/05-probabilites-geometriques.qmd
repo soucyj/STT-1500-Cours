@@ -8,11 +8,11 @@ format:
   fiche-typst: default
 ---
 
-Pour un point choisi au hasard dans une région $\Omega$,
+Pour un point choisi au hasard dans une région $\Omega$, nous avons
 $\mathbb{P}(A)=\lambda(A)/\lambda(\Omega)$, où $\lambda$ désigne la
 longueur, l'aire ou le volume. La première étape consiste presque
 toujours à **dessiner** $\Omega$ et la région $A$. Pour une densité
-$f$, $\mathbb{P}(A)=\int_Af(x)\,\mathrm{d}x$.
+$f$, nous avons plutôt $\mathbb{P}(A)=\int_Af(x)\,\mathrm{d}x$.
 
 ## Sur une droite
 
@@ -27,14 +27,17 @@ c) $x$ soit à une distance inférieure à $0{,}1$ de l'entier le plus
    proche.
 
 ::: {.corrige}
-On a $\lambda(\Omega)=10$.
+Nous avons $\lambda(\Omega)=10$.
 
-a) $3/10$.
-b) $x\in[0,1[\cup[2,3[\cup[4,5[\cup[6,7[\cup[8,9[$, de longueur totale
-   5. La probabilité est $1/2$.
-c) La région est $]0\,;0{,}1[$, puis $]k-0{,}1\,;k+0{,}1[$ pour
-   $k=1,\dots,9$, puis $]9{,}9\,;10[$. Sa longueur est
-   $0{,}1+9\cdot0{,}2+0{,}1=2$, d'où une probabilité de $1/5$.
+a) L'intervalle $[2,5]$ a une longueur de 3, d'où une probabilité de
+   $3/10$.
+b) Il faut que
+   $x\in\,]0,1[\,\cup[2,3[\cup[4,5[\cup[6,7[\cup[8,9[$, un ensemble
+   de longueur totale 5. La probabilité cherchée est donc $1/2$.
+c) La région est formée de $]0\,;0{,}1[$, des intervalles
+   $]k-0{,}1\,;k+0{,}1[$ pour $k=1,\dots,9$ et de $]9{,}9\,;10[$. Sa
+   longueur est $0{,}1+9\cdot0{,}2+0{,}1=2$, d'où une probabilité de
+   $1/5$.
 :::
 
 ### Exercice 2
@@ -50,7 +53,8 @@ b) Vous attendez depuis 3 minutes. Quelle est la probabilité d'attendre
 Le temps d'attente $W$ est choisi au hasard dans $]0,15[$.
 
 a) $\mathbb{P}(W<5)=5/15=1/3$.
-b) $\mathbb{P}(W>8\mid W>3)=\dfrac{\mathbb{P}(W>8)}{\mathbb{P}(W>3)}=\dfrac{7/15}{12/15}=\dfrac7{12}$.
+b) D'après la définition d'une probabilité conditionnelle,
+   $\mathbb{P}(W>8\mid W>3)=\dfrac{\mathbb{P}(W>8)}{\mathbb{P}(W>3)}=\dfrac{7/15}{12/15}=\dfrac7{12}$.
    Sachant qu'on a déjà attendu 3 minutes, l'attente restante est
    uniforme sur $]0,12[$.
 :::
@@ -65,14 +69,14 @@ b) Quelle est la probabilité que le morceau le plus long mesure au moins
    le double du plus court ?
 
 ::: {.corrige}
-Soit $x\in]0,1[$ le point de rupture. Le morceau le plus court mesure
+Soit $x\in\,]0,1[$ le point de rupture. Le morceau le plus court mesure
 $\min(x,1-x)$.
 
-a) $\min(x,1-x)<0{,}1$ si et seulement si $x<0{,}1$ ou $x>0{,}9$ : la
-   probabilité est $0{,}2$.
-b) Si le plus court mesure $s$, le plus long mesure $1-s$, et
-   $1-s\ge2s\iff s\le1/3$. Donc $x\le1/3$ ou $x\ge2/3$ : la probabilité
-   est $2/3$.
+a) Nous avons $\min(x,1-x)<0{,}1$ si et seulement si $x<0{,}1$ ou
+   $x>0{,}9$. La probabilité cherchée est donc $0{,}2$.
+b) Si le morceau le plus court mesure $s$, le plus long mesure $1-s$, et
+   $1-s\ge2s$ si et seulement si $s\le1/3$. Il faut donc que $x\le1/3$
+   ou que $x\ge2/3$, ce qui donne une probabilité de $2/3$.
 :::
 
 ### Exercice 4
@@ -81,15 +85,16 @@ On choisit un nombre $b$ au hasard dans $]0,3[$. Quelle est la
 probabilité que l'équation $t^2+bt+1=0$ ait des racines réelles ?
 
 ::: {.corrige}
-Il faut $b^2-4\ge0$, c'est-à-dire $b\ge2$ (car $b>0$). La probabilité est
-$\lambda(]2,3[)/\lambda(]0,3[)=1/3$.
+Il faut que le discriminant soit positif ou nul, c'est-à-dire que
+$b^2-4\ge0$. Comme $b>0$, cela revient à $b\ge2$. La probabilité
+cherchée est donc $\lambda(]2,3[)/\lambda(]0,3[)=1/3$.
 :::
 
 ### Exercice 5
 
 Le polynôme $p(x)=x^3-3x+1$ a exactement deux racines $r_1<r_2$ dans
-l'intervalle $]0,2[$, et il est négatif entre elles. On choisit un nombre
-au hasard dans $]0,2[$ et on note $A$ l'événement « le nombre est
+l'intervalle $]0,2[$, et il est négatif entre elles. On choisit un
+nombre au hasard dans $]0,2[$ et on note $A$ l'événement « le nombre est
 dans $]r_1,r_2[$ ».
 
 a) Évaluez $p$ en $0{,}3$, $0{,}4$, $1{,}5$ et $1{,}6$.
@@ -98,12 +103,14 @@ b) Déduisez-en une minoration et une majoration de $\mathbb{P}(A)$.
 ::: {.corrige}
 a) $p(0{,}3)=0{,}127>0$, $p(0{,}4)=-0{,}136<0$, $p(1{,}5)=-0{,}125<0$ et
    $p(1{,}6)=0{,}296>0$.
-b) Les changements de signe donnent $0{,}3<r_1<0{,}4$ et
-   $1{,}5<r_2<1{,}6$. Donc $]0{,}4\,;1{,}5[\subseteq A\subseteq]0{,}3\,;1{,}6[$
-   et, par monotonicité,
+b) Les changements de signe nous apprennent que $0{,}3<r_1<0{,}4$ et que
+   $1{,}5<r_2<1{,}6$. Ainsi,
+   $]0{,}4\,;1{,}5[\,\subseteq A\subseteq\,]0{,}3\,;1{,}6[$ et, par
+   monotonie,
    $$\frac{1{,}1}{2}=0{,}55\le\mathbb{P}(A)\le\frac{1{,}3}{2}=0{,}65.$$
-   (Les racines valent $2\cos(4\pi/9)\approx0{,}347$ et
-   $2\cos(2\pi/9)\approx1{,}532$, d'où $\mathbb{P}(A)\approx0{,}592$.)
+
+**Remarque :** les racines valent en fait $2\cos(4\pi/9)\approx0{,}347$
+et $2\cos(2\pi/9)\approx1{,}532$, d'où $\mathbb{P}(A)\approx0{,}592$.
 :::
 
 ## Dans le plan
@@ -120,14 +127,17 @@ d) le point soit à une distance inférieure à $\frac12$ d'au moins un des
    quatre sommets du carré.
 
 ::: {.corrige}
-L'aire du carré vaut 1, donc chaque probabilité est une aire.
+L'aire du carré vaut 1, donc chaque probabilité est simplement une
+aire.
 
-a) Triangle de sommets $(0,0)$, $(\frac12,0)$ et $(0,\frac12)$ :
+a) La région est le triangle de sommets $(0,0)$, $(\frac12,0)$ et
+   $(0,\frac12)$, dont l'aire est
    $\frac12\cdot\frac12\cdot\frac12=\frac18$.
-b) Carré $[0,\frac12]^2$ : $\frac14$.
+b) La région est le carré $[0,\frac12]^2$, dont l'aire est $\frac14$.
 c) $\int_0^1x^2\,\mathrm{d}x=\frac13$.
-d) Quatre quarts de disque de rayon $\frac12$, disjoints : en tout un
-   disque de rayon $\frac12$, d'aire $\pi/4\approx0{,}785$.
+d) La région est formée de quatre quarts de disque de rayon $\frac12$,
+   disjoints. Ensemble, ils forment un disque de rayon $\frac12$, dont
+   l'aire est $\pi/4\approx0{,}785$.
 :::
 
 ### Exercice 7
@@ -141,10 +151,10 @@ qu'ils se rencontrent ?
 $[0,60]^2$.*
 
 ::: {.corrige}
-Avec des heures d'arrivée $(x,y)\in[0,60]^2$ (en minutes), ils se
-rencontrent si $|x-y|\le10$. Le complément est formé de deux triangles
-rectangles isocèles de côté 50, d'aire totale $50^2=2\,500$. La
-probabilité est
+Notons $(x,y)\in[0,60]^2$ les heures d'arrivée, en minutes après midi.
+Les deux amis se rencontrent si $|x-y|\le10$. La région complémentaire
+est formée de deux triangles rectangles isocèles de côté 50, d'aire
+totale $50^2=2\,500$. La probabilité cherchée est donc
 $$1-\frac{2\,500}{3\,600}=\frac{11}{36}\approx0{,}306.$$
 :::
 
@@ -160,14 +170,16 @@ c) l'abscisse du point soit supérieure à $\frac12$.
 ::: {.corrige}
 L'aire du disque vaut $\pi$.
 
-a) $\pi(1/2)^2/\pi=1/4$.
+a) La probabilité cherchée est $\pi(1/2)^2/\pi=1/4$.
 b) Le carré inscrit a une diagonale de 2, donc un côté de $\sqrt2$ et
-   une aire de 2. La probabilité est $2/\pi\approx0{,}637$.
+   une aire de 2. La probabilité cherchée est donc
+   $2/\pi\approx0{,}637$.
 c) La région est un segment circulaire. La corde $x=\frac12$ intercepte
-   un angle au centre de $2\pi/3$. Aire du segment = aire du secteur
-   moins aire du triangle :
+   un angle au centre de $2\pi/3$. L'aire du segment est l'aire du
+   secteur moins l'aire du triangle, soit
    $$\frac12\cdot\frac{2\pi}3-\frac12\cdot\sin\frac{2\pi}3=\frac\pi3-\frac{\sqrt3}4.$$
-   La probabilité est $\frac13-\frac{\sqrt3}{4\pi}\approx0{,}196$.
+   La probabilité cherchée est donc
+   $\frac13-\frac{\sqrt3}{4\pi}\approx0{,}196$.
 :::
 
 ### Exercice 9
@@ -177,23 +189,25 @@ de tuiles rectangulaires de 20 cm sur 30 cm, avec $d<20$.
 
 a) Quelle est la probabilité que la rondelle ne touche aucun joint entre
    les tuiles ?
-b) Quel est le plus grand diamètre pour lequel cette probabilité est au
-   moins $1/2$ ?
+b) Quel est le plus grand diamètre pour lequel cette probabilité est
+   d'au moins $1/2$ ?
 
 ::: {.corrige}
-a) On suppose que le centre de la rondelle tombe au hasard dans une
-   tuile. La rondelle ne touche aucun joint si son centre est à une
-   distance d'au moins $d/2$ des quatre côtés. Ces points forment un
-   rectangle de $20-d$ sur $30-d$. La probabilité est
+a) Supposons que le centre de la rondelle tombe au hasard dans une
+   tuile. La rondelle ne touche aucun joint si et seulement si son
+   centre est à une distance d'au moins $d/2$ des quatre côtés. Ces
+   points forment un rectangle de $20-d$ sur $30-d$. La probabilité
+   cherchée est donc
    $$\frac{(20-d)(30-d)}{600}.$$
-b) $(20-d)(30-d)\ge300\iff d^2-50d+300\ge0$. Les racines de
-   $d^2-50d+300$ sont $25\pm\sqrt{325}$, et seule
-   $25-\sqrt{325}\approx6{,}97$ est inférieure à 20. Le plus grand
-   diamètre est donc d'environ $6{,}97$ cm.
+b) Il faut que $(20-d)(30-d)\ge300$, c'est-à-dire que
+   $d^2-50d+300\ge0$. Les racines de $d^2-50d+300$ sont
+   $25\pm\sqrt{325}$, et seule $25-\sqrt{325}\approx6{,}97$ est
+   inférieure à 20. Le plus grand diamètre est donc d'environ
+   $6{,}97$ cm.
 
-Comparez avec le plancher à planches vu en classe : on passe d'une
-contrainte dans une seule direction à une contrainte dans deux
-directions, d'où le rectangle.
+**Remarque :** comparez avec le plancher à planches vu en classe. On
+passe d'une contrainte dans une seule direction à une contrainte dans
+deux directions, d'où le rectangle.
 :::
 
 ### Exercice 10
@@ -233,24 +247,26 @@ b) Calculez la probabilité que l'aiguille croise un joint.
 *Pour l'origine historique, voir [Sources et attributions](sources.qmd#buffon).*
 
 ::: {.corrige}
-a) La demi-aiguille qui pointe vers le joint le plus proche s'en
-   approche, dans la direction perpendiculaire aux joints, de
-   $\frac L2\sin\theta$. Elle l'atteint si cette distance est au moins
-   $x$.
+a) Dans la direction perpendiculaire aux joints, la demi-aiguille qui
+   pointe vers le joint le plus proche s'en approche de
+   $\frac L2\sin\theta$. Elle l'atteint si et seulement si cette
+   distance est au moins $x$.
 b) L'aire de la région $\{x\le\frac L2\sin\theta\}$ est
-   $\int_0^\pi\frac L2\sin\theta\,\mathrm{d}\theta=L$. L'aire du
-   rectangle est $\pi\ell/2$. La probabilité est donc
+   $\int_0^\pi\frac L2\sin\theta\,\mathrm{d}\theta=L$, alors que l'aire
+   du rectangle est $\pi\ell/2$. La probabilité cherchée est donc
    $$\frac{L}{\pi\ell/2}=\frac{2L}{\pi\ell}.$$
    Ce résultat permet d'estimer $\pi$ en lançant un grand nombre
-   d'aiguilles !
+   d'aiguilles. Prévoyez beaucoup d'aiguilles et un plancher que vous
+   n'aimez pas trop !
 :::
 
 ## Densités de probabilité
 
 ### Exercice 12
 
-Lesquelles des fonctions suivantes sont des densités de probabilité ?
-Chaque fonction est nulle en dehors de l'intervalle indiqué.
+Pour chacune des fonctions suivantes, dites s'il s'agit d'une densité
+de probabilité. Chaque fonction est nulle en dehors de l'intervalle
+indiqué.
 
 a) $f(x)=2x$ sur $[0,1]$ ;
 b) $f(x)=x-\frac12$ sur $[0,2]$ ;
@@ -259,12 +275,14 @@ d) $f(x)=1/x$ sur $[1,e]$ ;
 e) $f(x)=\dfrac{1}{\pi(1+x^2)}$ sur $\mathbb{R}$.
 
 ::: {.corrige}
-a) Oui : $f\ge0$ et $\int_0^12x\,\mathrm{d}x=1$.
-b) Non : $\int_0^2(x-\frac12)\,\mathrm{d}x=2-1=1$, mais $f(x)<0$ pour
-   $x<\frac12$.
-c) Oui : $\int_0^{1/3}3\,\mathrm{d}x=1$. Une densité peut dépasser 1.
-d) Oui : $\int_1^e\frac{\mathrm{d}x}x=\ln e-\ln1=1$.
-e) Oui : $\int_{-\infty}^\infty\frac{\mathrm{d}x}{\pi(1+x^2)}=\frac1\pi\bigl[\arctan x\bigr]_{-\infty}^{\infty}=\frac1\pi\cdot\pi=1$.
+a) Oui, puisque $f\ge0$ et $\int_0^12x\,\mathrm{d}x=1$.
+b) Non. Nous avons bien $\int_0^2(x-\frac12)\,\mathrm{d}x=2-1=1$, mais
+   $f(x)<0$ pour $x<\frac12$.
+c) Oui, puisque $\int_0^{1/3}3\,\mathrm{d}x=1$. Remarquez qu'une densité
+   peut dépasser 1.
+d) Oui, puisque $\int_1^e\frac{\mathrm{d}x}x=\ln e-\ln1=1$.
+e) Oui, puisque
+   $\int_{-\infty}^\infty\frac{\mathrm{d}x}{\pi(1+x^2)}=\frac1\pi\bigl[\arctan x\bigr]_{-\infty}^{\infty}=\frac1\pi\cdot\pi=1$.
 :::
 
 ### Exercice 13
@@ -277,10 +295,12 @@ b) Un nombre est choisi selon la densité $f$. Calculez la probabilité
 c) Calculez la probabilité qu'il soit dans $]-\frac12,\frac12[$.
 
 ::: {.corrige}
-a) $\int_{-1}^1(1-x^2)\,\mathrm{d}x=2-\frac23=\frac43$, donc $c=\frac34$.
+a) Comme $\int_{-1}^1(1-x^2)\,\mathrm{d}x=2-\frac23=\frac43$, il faut
+   que $c=\frac34$.
 b) $\displaystyle\frac34\int_{1/2}^1(1-x^2)\,\mathrm{d}x=\frac34\left(\frac12-\frac{1-1/8}3\right)=\frac34\cdot\frac5{24}=\frac5{32}$.
-c) Par symétrie, $\mathbb{P}(<-\frac12)=\frac5{32}$ aussi. La probabilité
-   est $1-2\cdot\frac5{32}=\frac{11}{16}$.
+c) Par symétrie, la probabilité que le nombre soit inférieur à
+   $-\frac12$ vaut aussi $\frac5{32}$. La probabilité cherchée est donc
+   $1-2\cdot\frac5{32}=\frac{11}{16}$.
 :::
 
 ### Exercice 14
@@ -293,9 +313,11 @@ b) Un nombre $X$ est choisi selon $f$. Calculez $\mathbb{P}(X>t)$ pour
 c) Calculez $\mathbb{P}(X>4\mid X>2)$.
 
 ::: {.corrige}
-a) $f\ge0$ et $\int_1^\infty x^{-2}\,\mathrm{d}x=\bigl[-1/x\bigr]_1^\infty=1$.
-b) $\int_t^\infty x^{-2}\,\mathrm{d}x=1/t$.
-c) $\dfrac{\mathbb{P}(X>4)}{\mathbb{P}(X>2)}=\dfrac{1/4}{1/2}=\dfrac12$.
+a) Nous avons $f\ge0$ et
+   $\int_1^\infty x^{-2}\,\mathrm{d}x=\bigl[-1/x\bigr]_1^\infty=1$.
+b) $\mathbb{P}(X>t)=\int_t^\infty x^{-2}\,\mathrm{d}x=1/t$.
+c) Comme l'événement $\{X>4\}$ est inclus dans $\{X>2\}$,
+   $\mathbb{P}(X>4\mid X>2)=\dfrac{\mathbb{P}(X>4)}{\mathbb{P}(X>2)}=\dfrac{1/4}{1/2}=\dfrac12$.
 :::
 
 ### Exercice 15
@@ -314,13 +336,17 @@ d) Montrez que
 e) Interprétez le résultat de d).
 
 ::: {.corrige}
-a) $f\ge0$ et $\int_0^\infty\lambda e^{-\lambda x}\,\mathrm{d}x=\bigl[-e^{-\lambda x}\bigr]_0^\infty=1$.
+a) Nous avons $f\ge0$ et
+   $\int_0^\infty\lambda e^{-\lambda x}\,\mathrm{d}x=\bigl[-e^{-\lambda x}\bigr]_0^\infty=1$.
 b) $\int_t^\infty\lambda e^{-\lambda x}\,\mathrm{d}x=e^{-\lambda t}$.
 c) $e^{-0{,}2\cdot10}=e^{-2}\approx0{,}135$.
-d) $\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}$.
+d) L'événement « attente $>s+t$ » est inclus dans « attente $>s$ ».
+   D'après b),
+   $\mathbb{P}(\text{attente}>s+t\mid\text{attente}>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=\mathbb{P}(\text{attente}>t)$.
 e) Avoir déjà attendu $s$ minutes ne change rien à l'attente qui reste :
    tout se passe comme si l'appel venait de commencer. On parle
-   d'*absence de mémoire*.
+   d'*absence de mémoire*. C'est une bien mince consolation quand on
+   écoute la musique d'attente depuis vingt minutes !
 :::
 
 ### Exercice 16
@@ -335,35 +361,36 @@ c) L'abscisse est-elle uniforme dans $[0,1]$ ?
 
 ::: {.corrige}
 a) Le triangle a une aire de $\frac12$. La partie où $x>t$ est un
-   triangle de côtés $1-t$, d'aire $\frac{(1-t)^2}2$. Donc
+   triangle de côtés $1-t$, dont l'aire est $\frac{(1-t)^2}2$. Ainsi,
    $\mathbb{P}(X\le t)=1-(1-t)^2$.
-b) En dérivant : $f(x)=2(1-x)$ sur $[0,1]$, et $0$ ailleurs.
-c) Non : les petites abscisses sont plus probables, car le triangle est
-   plus « haut » près de $x=0$. C'est le même phénomène que la distance
-   au centre dans le disque, vue en classe.
+b) En dérivant, on obtient $f(x)=2(1-x)$ sur $[0,1]$, et $0$ ailleurs.
+c) Non. Les petites abscisses sont plus probables, car le triangle est
+   plus « haut » près de $x=0$. C'est le même phénomène que pour la
+   distance au centre dans le disque, vue en classe.
 :::
 
 ### Exercice 17
 
 Un assureur constate que, pour un contrat donné, il n'y a aucune
-réclamation dans l'année avec probabilité $0{,}7$. Sinon, le montant
-réclamé est choisi au hasard dans $]0,1\,000[$ dollars.
+réclamation dans l'année avec une probabilité de $0{,}7$. Sinon, le
+montant réclamé est choisi au hasard dans $]0,1\,000[$ dollars.
 
 a) Calculez la probabilité que le montant réclamé dans l'année (0 s'il
-   n'y a pas de réclamation) soit d'au plus 200 $.
-b) Calculez la probabilité qu'il dépasse 500 $.
+   n'y a pas de réclamation) soit d'au plus 200 \$.
+b) Calculez la probabilité qu'il dépasse 500 \$.
 c) Expliquez pourquoi cette loi n'est ni discrète ni à densité.
 
 ::: {.corrige}
-On note $M$ le montant réclamé et $R$ l'événement « il y a une
-réclamation ».
+Notons $M$ le montant réclamé et considérons l'événement $R=$ « il y a
+une réclamation ».
 
-a) Par la loi des probabilités totales,
+a) D'après la loi des probabilités totales,
    $\mathbb{P}(M\le200)=0{,}7\cdot1+0{,}3\cdot\frac{200}{1\,000}=0{,}76$.
 b) $\mathbb{P}(M>500)=0{,}3\cdot\frac{500}{1\,000}=0{,}15$.
-c) $\mathbb{P}(M=0)=0{,}7>0$ : avec une densité, chaque point aurait
-   probabilité nulle. Par ailleurs, les montants positifs forment un
-   continuum dont chaque valeur a probabilité nulle : la loi n'est donc
-   pas discrète. C'est un mélange d'une loi discrète et d'une loi à
-   densité, comme pour le feu de circulation vu en classe.
+c) Nous avons $\mathbb{P}(M=0)=0{,}7>0$, alors qu'avec une densité,
+   chaque point aurait une probabilité nulle. Par ailleurs, les montants
+   positifs forment un continuum dont chaque valeur a une probabilité
+   nulle, de sorte que la loi n'est pas discrète non plus. C'est un
+   mélange d'une loi discrète et d'une loi à densité, comme pour le feu
+   de circulation vu en classe.
 :::

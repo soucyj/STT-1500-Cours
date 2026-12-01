@@ -8,11 +8,11 @@ format:
   fiche-typst: default
 ---
 
-Dans les problèmes de cette série, les résultats sont équiprobables :
-calculer une probabilité revient à compter, avec
-$\mathbb{P}(A)=|A|/|\Omega|$. Le plus important est de bien choisir
-$\Omega$ (ordonné ou non) et de garder le même choix au numérateur et
-au dénominateur.
+Dans les problèmes de cette série, les événements élémentaires sont
+équiprobables. Calculer une probabilité revient donc à compter, puisque
+$\mathbb{P}(A)=|A|/|\Omega|$. Prenez le temps de bien choisir $\Omega$
+(ordonné ou non) et gardez le même choix au numérateur et au
+dénominateur.
 
 **Lien utile :** le [problème des
 rencontres](https://fr.wikipedia.org/wiki/Problème_des_rencontres), qui
@@ -23,7 +23,7 @@ est le même que celui des téléphones vu en classe.
 ### Exercice 1
 
 On aligne au hasard 4 drapeaux rouges et 2 drapeaux bleus sur un mât à
-6 crochets. Les drapeaux d'une même couleur ne sont pas distingués (par
+6 crochets. On ne distingue pas les drapeaux d'une même couleur (par
 exemple, RBRRBR est un arrangement).
 
 a) Combien y a-t-il d'arrangements en tout ?
@@ -34,42 +34,48 @@ e) Combien d'arrangements ont les quatre drapeaux rouges ensemble ?
 
 ::: {.corrige}
 a) Un arrangement est déterminé par les positions des 2 drapeaux bleus
-   parmi les 6 : $\binom62=15$.
-b) Le bloc BB commence en position 1, 2, 3, 4 ou 5 : 5 arrangements.
-c) On retire de a) les arrangements de b) : $15-5=10$.
-d) BRRRRB : 1.
-e) Le bloc RRRR commence en position 1, 2 ou 3 : RRRRBB, BRRRRB et
-   BBRRRR, soit 3 arrangements.
+   parmi les 6 crochets. Il y en a donc $\binom62=15$.
+b) Le bloc BB peut commencer en position 1, 2, 3, 4 ou 5, ce qui donne
+   5 arrangements.
+c) Il suffit de retirer de a) les arrangements comptés en b), ce qui
+   donne $15-5=10$ arrangements.
+d) Un seul arrangement convient : BRRRRB.
+e) Le bloc RRRR peut commencer en position 1, 2 ou 3. On obtient
+   RRRRBB, BRRRRB et BBRRRR, soit 3 arrangements.
 :::
 
 ### Exercice 2
 
 Combien de mots différents (ayant un sens ou non) peut-on former en
-permutant les lettres de
+permutant les lettres
 
-a) CANADA ?
-b) PROBABILITE ?
+a) du mot CANADA ?
+b) du mot PROBABILITE ?
 
 ::: {.corrige}
-On divise $n!$ par les permutations de chaque lettre répétée, qui ne
-changent pas le mot.
+On divise $n!$ par le nombre de permutations de chaque lettre répétée,
+puisque ces permutations ne changent pas le mot.
 
-a) 6 lettres, dont trois A : $\dfrac{6!}{3!}=120$.
-b) 11 lettres : B deux fois, I deux fois, P, R, O, A, L, T, E une
-   fois : $\dfrac{11!}{2!\,2!}=9\,979\,200$.
+a) Le mot compte 6 lettres, dont trois A. On peut donc former
+   $\dfrac{6!}{3!}=120$ mots.
+b) Le mot compte 11 lettres. Le B et le I apparaissent deux fois, alors
+   que P, R, O, A, L, T et E n'apparaissent qu'une fois. On peut donc
+   former $\dfrac{11!}{2!\,2!}=9\,979\,200$ mots.
 :::
 
 ### Exercice 3
 
 Un mot de passe est formé de 6 lettres minuscules (parmi les 26 lettres
 de l'alphabet). Combien de mots de passe n'ont jamais deux lettres
-identiques côte à côte ? (Par exemple, « abacab » convient, mais pas
-« abbaca ».)
+identiques côte à côte ? Par exemple, « abacab » convient, mais pas
+« abbaca ».
 
 ::: {.corrige}
-Première lettre : 26 choix. Chacune des cinq lettres suivantes doit
-seulement différer de la précédente : 25 choix chaque fois. Total :
-$26\cdot 25^5=253\,906\,250$, soit environ 82 % des $26^6$ mots de passe.
+Il y a 26 choix pour la première lettre. Chacune des cinq lettres
+suivantes doit seulement être différente de la précédente, ce qui laisse
+25 choix chaque fois. D'après le principe de multiplication, il y a
+$26\cdot 25^5=253\,906\,250$ mots de passe qui conviennent, soit environ
+82 % des $26^6$ mots de passe possibles.
 :::
 
 ### Exercice 4
@@ -80,11 +86,14 @@ b) Combien de ces diviseurs sont pairs ?
 *Indice : décomposez-le en facteurs premiers.*
 
 ::: {.corrige}
-$10\,800=2^4\cdot 3^3\cdot 5^2$. Un diviseur est de la forme
-$2^a3^b5^c$ avec $0\le a\le 4$, $0\le b\le 3$, $0\le c\le 2$.
+Nous avons $10\,800=2^4\cdot 3^3\cdot 5^2$. Un diviseur positif est
+donc de la forme $2^a3^b5^c$, avec $0\le a\le 4$, $0\le b\le 3$ et
+$0\le c\le 2$.
 
-a) $5\cdot 4\cdot 3=60$ diviseurs.
-b) Un diviseur est pair si $a\ge1$ : $4\cdot 4\cdot 3=48$ diviseurs.
+a) D'après le principe de multiplication, il y a $5\cdot 4\cdot 3=60$
+   diviseurs.
+b) Un diviseur est pair si et seulement si $a\ge1$. Il y en a donc
+   $4\cdot 4\cdot 3=48$.
 :::
 
 ### Exercice 5
@@ -95,25 +104,28 @@ différentes, mais la première et la troisième peuvent être de la même
 couleur. En classe, on a compté $5\cdot 4\cdot 4=80$ drapeaux, en
 choisissant les bandes de gauche à droite.
 
-Une étudiante propose plutôt : « 5 choix pour la bande de gauche, 5
-pour celle de droite, puis 3 pour celle du milieu, puisqu'elle doit
-différer des deux autres, donc $5\cdot 5\cdot 3=75$. »
+Une étudiante propose plutôt le raisonnement suivant : « 5 choix pour
+la bande de gauche, 5 pour celle de droite, puis 3 pour celle du milieu,
+puisqu'elle doit différer des deux autres, donc $5\cdot 5\cdot 3=75$. »
 
 a) Où est l'erreur dans ce raisonnement ?
 b) Corrigez son raisonnement en gardant son ordre de choix.
 
 ::: {.corrige}
 a) Le nombre de choix pour la bande du milieu dépend des choix
-   précédents : si les bandes de gauche et de droite sont de la même
+   précédents. Si les bandes de gauche et de droite sont de la même
    couleur, une seule couleur est interdite au milieu et il reste 4
-   choix, pas 3. Le principe de multiplication exige que le nombre de
-   choix à chaque étape ne dépende pas des choix précédents.
-b) On sépare les deux cas :
+   choix, pas 3. Or, le principe de multiplication exige que le nombre
+   de choix à chaque étape ne dépende pas des choix faits aux étapes
+   précédentes.
+b) Il faut séparer les deux cas :
 
-   - gauche $=$ droite : $5\cdot 1\cdot 4=20$ drapeaux ;
-   - gauche $\neq$ droite : $5\cdot 4\cdot 3=60$ drapeaux.
+   - si la bande de gauche et celle de droite sont de la même couleur,
+     il y a $5\cdot 1\cdot 4=20$ drapeaux ;
+   - si elles sont de couleurs différentes, il y a $5\cdot 4\cdot 3=60$
+     drapeaux.
 
-   Total : $20+60=80$.
+   On retrouve bien $20+60=80$ drapeaux.
 :::
 
 ### Exercice 6
@@ -121,17 +133,18 @@ b) On sépare les deux cas :
 Huit stagiaires doivent être affectés à huit hôpitaux, un stagiaire par
 hôpital.
 
-a) De combien de façons peut-on faire les affectations ?
+a) De combien de manières différentes peut-on faire les affectations ?
 b) Combien d'affectations envoient Alice à l'hôpital de Rimouski ?
 c) Si les affectations sont faites au hasard, quelle est la probabilité
    qu'Alice soit envoyée à Rimouski ?
 
 ::: {.corrige}
-a) On aligne les hôpitaux dans un ordre fixe et on leur attribue les
-   stagiaires un à un : $8!=40\,320$ façons.
+a) Plaçons les hôpitaux dans un ordre fixe et attribuons-leur les
+   stagiaires un à un. Cela donne $8!=40\,320$ affectations.
 b) Une fois Alice placée, il reste à répartir 7 stagiaires dans 7
-   hôpitaux : $7!=5\,040$.
-c) $7!/8!=1/8$ : chaque hôpital a la même chance d'accueillir Alice.
+   hôpitaux, ce qui donne $7!=5\,040$ affectations.
+c) La probabilité cherchée est $7!/8!=1/8$. Cela n'a rien de
+   surprenant : chaque hôpital a la même chance d'accueillir Alice.
 :::
 
 ### Exercice 7
@@ -154,28 +167,29 @@ e) Sur une ligne de $n$ chaises, $k$ enfants et $n-k$ adultes
    soient jamais voisins ?
 
 ::: {.corrige}
-Seules comptent les chaises occupées par les enfants : les
+Seules les chaises occupées par les enfants nous intéressent. Les
 $\binom93=84$ ensembles de trois chaises sont équiprobables.
 
-a) Ligne : 7 blocs de trois chaises consécutives (le bloc commence en
-   position $1,\dots,7$), d'où $7/84=1/12$.
-b) Les enfants occupent trois des 7 chaises intérieures :
-   $\binom73/84=35/84=5/12$.
-c) Table ronde : 9 blocs de trois chaises consécutives, d'où
-   $9/84=3/28$.
-d) On fixe une chaise $c$. Si un enfant y est assis, ses deux voisines
-   sont occupées par des adultes et les deux autres enfants occupent
+a) Sur une ligne, il y a 7 blocs de trois chaises consécutives (le bloc
+   commence en position $1,\dots,7$). La probabilité cherchée est donc
+   $7/84=1/12$.
+b) Les enfants doivent occuper trois des 7 chaises intérieures. La
+   probabilité cherchée est donc $\binom73/84=35/84=5/12$.
+c) Autour d'une table ronde, il y a 9 blocs de trois chaises
+   consécutives, d'où une probabilité de $9/84=3/28$.
+d) Fixons une chaise $c$. Si un enfant y est assis, ses deux voisines
+   sont occupées par des adultes, et les deux autres enfants occupent
    deux chaises non voisines parmi les 6 chaises restantes, qui forment
-   une ligne : $\binom62-5=10$ façons. Chaque ensemble favorable est
-   ainsi compté une fois pour chacun de ses 3 enfants, et il y a 9
-   choix de $c$ : $9\cdot 10/3=30$ ensembles. Probabilité
-   $30/84=5/14$.
-e) Un ensemble de $k$ chaises sans voisines, $c_1<c_2<\dots<c_k$,
-   correspond à l'ensemble $\{c_1,\,c_2-1,\,c_3-2,\dots,c_k-(k-1)\}$ de
-   $k$ nombres distincts entre 1 et $n-k+1$, et réciproquement. La
-   probabilité est donc
+   une ligne. Cela peut se faire de $\binom62-5=10$ façons. Chaque
+   ensemble favorable est ainsi compté une fois pour chacun de ses 3
+   enfants, et il y a 9 choix pour $c$. Il y a donc $9\cdot 10/3=30$
+   cas favorables, et la probabilité cherchée est $30/84=5/14$.
+e) À un ensemble de $k$ chaises sans voisines, $c_1<c_2<\dots<c_k$, on
+   associe l'ensemble $\{c_1,\,c_2-1,\,c_3-2,\dots,c_k-(k-1)\}$, formé
+   de $k$ nombres distincts entre 1 et $n-k+1$. Cette correspondance est
+   une bijection. La probabilité cherchée est donc
    $$\binom{n-k+1}{k}\Big/\binom nk .$$
-   Avec $n=9$ et $k=3$ : $\binom73/84=35/84=5/12$.
+   Avec $n=9$ et $k=3$, on retrouve $\binom73/84=35/84=5/12$.
 :::
 
 ## Dérangements
@@ -197,64 +211,79 @@ e) Pour $n=4$, quelle est la probabilité qu'exactement une personne
 
 ::: {.corrige}
 a) Numérotons les personnes et leurs téléphones 1, 2, 3, 4. Une
-   redistribution est une permutation de $\{1,2,3,4\}$ ; on veut celles
-   sans point fixe :
+   redistribution est une permutation de $\{1,2,3,4\}$, et nous
+   cherchons celles qui n'ont aucun point fixe :
 
    2143, 2341, 2413, 3142, 3412, 3421, 4123, 4312, 4321.
-b) Il y en a $D_4=9$ sur $4!=24$, d'où $9/24=3/8=0{,}375$.
-c) $D_5=5!\left(1-1+\frac1{2!}-\frac1{3!}+\frac1{4!}-\frac1{5!}\right)=44$,
-   d'où $44/120\approx 0{,}3667$.
-d) $1/e\approx 0{,}3679$ : l'écart n'est que d'environ $0{,}001$. La
-   probabilité se stabilise très vite.
+b) Il y a $D_4=9$ cas favorables sur $4!=24$, d'où une probabilité de
+   $9/24=3/8=0{,}375$.
+c) Nous avons que
+   $D_5=5!\left(1-1+\frac1{2!}-\frac1{3!}+\frac1{4!}-\frac1{5!}\right)=44$,
+   d'où une probabilité de $44/120\approx 0{,}3667$.
+d) Comme $1/e\approx 0{,}3679$, l'écart n'est que d'environ $0{,}001$.
+   La probabilité se stabilise très rapidement.
 e) On choisit la personne qui reprend son téléphone (4 choix), puis les
-   3 autres doivent former un dérangement ($D_3=2$) : $4\cdot 2/24=1/3$.
+   3 autres doivent former un dérangement ($D_3=2$ façons). La
+   probabilité cherchée est donc $4\cdot 2/24=1/3$.
 :::
 
 ## Combinaisons
 
 ### Exercice 9
 
-Vous achetez un billet de la 6/49 (6 numéros parmi 1 à 49). Pour
-$k=0,1,\dots,6$, calculez la probabilité que la combinaison gagnante
-ait exactement $k$ numéros en commun avec la vôtre.
+Vous achetez un billet de la 6/49 (6 numéros parmi les nombres de 1 à
+49). Pour $k=0,1,\dots,6$, calculez la probabilité que la combinaison
+gagnante ait exactement $k$ numéros en commun avec la vôtre.
 
 ::: {.corrige}
-On choisit $k$ numéros parmi vos 6 et $6-k$ parmi les 43 autres :
+On choisit $k$ numéros parmi vos 6 et $6-k$ numéros parmi les 43
+autres. Ainsi,
 $$p_k=\frac{\binom6k\binom{43}{6-k}}{\binom{49}{6}},\qquad \binom{49}6=13\,983\,816.$$
 
 | $k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | $p_k$ | $0{,}4360$ | $0{,}4130$ | $0{,}1324$ | $0{,}0177$ | $0{,}00097$ | $1{,}8\times10^{-5}$ | $7{,}2\times10^{-8}$ |
+
+Remarquez qu'il y a environ une chance sur 14 millions de gagner le
+gros lot. Il vaut sans doute mieux étudier les probabilités !
 :::
 
 ### Exercice 10
 
-Une main de poker est formée de 5 cartes tirées au hasard dans un jeu de
-52 cartes (13 valeurs, 4 couleurs). Calculez la probabilité d'obtenir
+Une main de poker est formée de 5 cartes pigées au hasard dans un paquet
+régulier de 52 cartes (13 valeurs, 4 couleurs). Calculez la probabilité
+d'obtenir
 
 a) un carré (quatre cartes de même valeur) ;
 b) une main pleine (trois cartes d'une valeur et deux d'une autre) ;
 c) deux paires (deux valeurs présentes deux fois, la cinquième carte
-   d'une troisième valeur) ;
-d) une paire seulement (une valeur deux fois, les trois autres cartes de
-   valeurs différentes entre elles et de celle de la paire) ;
+   étant d'une troisième valeur) ;
+d) une paire seulement (une valeur deux fois, les trois autres cartes
+   étant de valeurs différentes entre elles et de celle de la paire) ;
 e) cinq cartes de la même couleur.
 
 ::: {.corrige}
-$|\Omega|=\binom{52}5=2\,598\,960$. On choisit d'abord les valeurs, puis
-les cartes de chaque valeur.
+Nous avons $|\Omega|=\binom{52}5=2\,598\,960$. Dans chaque cas, on
+choisit d'abord les valeurs, puis les cartes de chaque valeur.
 
-a) Valeur du carré : 13 ; cinquième carte : 48. $\frac{13\cdot 48}{2\,598\,960}=\frac{624}{2\,598\,960}\approx 0{,}00024$.
-b) $13\binom43\cdot 12\binom42=3744$, d'où $\approx 0{,}0014$.
-c) Les deux valeurs des paires : $\binom{13}2$ (non ordonnées) ; les
-   cartes : $\binom42^2$ ; la cinquième carte : 44.
-   $\binom{13}2\cdot 36\cdot 44=123\,552$, d'où $\approx 0{,}0475$.
-d) $13\binom42\cdot\binom{12}3\cdot 4^3=1\,098\,240$, d'où
-   $\approx 0{,}4226$.
-e) $4\binom{13}5=5148$, d'où $\approx 0{,}0020$.
+a) Il y a 13 choix pour la valeur du carré et 48 choix pour la
+   cinquième carte. La probabilité cherchée est donc
+   $\frac{13\cdot 48}{2\,598\,960}=\frac{624}{2\,598\,960}\approx 0{,}00024$.
+b) Il y a $13\binom43\cdot 12\binom42=3744$ cas favorables, d'où une
+   probabilité d'environ $0{,}0014$.
+c) Il y a $\binom{13}2$ choix pour les valeurs des deux paires (non
+   ordonnées), $\binom42^2$ choix pour les cartes des paires et 44
+   choix pour la cinquième carte. Cela fait
+   $\binom{13}2\cdot 36\cdot 44=123\,552$ cas favorables, d'où une
+   probabilité d'environ $0{,}0475$.
+d) Il y a $13\binom42\cdot\binom{12}3\cdot 4^3=1\,098\,240$ cas
+   favorables, d'où une probabilité d'environ $0{,}4226$.
+e) Il y a $4\binom{13}5=5148$ cas favorables, d'où une probabilité
+   d'environ $0{,}0020$.
 
-Remarquez en c) le $\binom{13}{2}$ : écrire $13\cdot 12$ compterait
-deux fois chaque main (« paire de 5 puis paire de valets » et l'inverse).
+**Remarque :** en c), on utilise $\binom{13}{2}$ et non $13\cdot 12$.
+Avec $13\cdot 12$, on compterait deux fois chaque main (« paire de 5
+puis paire de valets » et l'inverse).
 :::
 
 ### Exercice 11
@@ -268,12 +297,14 @@ b) Quelle est la probabilité que les 8 membres proviennent de 8 couples
    différents ?
 
 ::: {.corrige}
-$|\Omega|=\binom{60}{8}$.
+Nous avons $|\Omega|=\binom{60}{8}$.
 
-a) Complémentaire : aucun des 2 membres du couple Tremblay, soit
-   $\binom{58}{8}$ comités.
+a) Le complémentaire de cet événement est « aucun des deux membres du
+   couple Tremblay ne fait partie du comité », qui compte
+   $\binom{58}{8}$ comités. La probabilité cherchée est donc
    $$1-\frac{\binom{58}{8}}{\binom{60}{8}}=1-\frac{52\cdot 51}{60\cdot 59}=\frac{74}{295}\approx 0{,}251.$$
-b) On choisit les 8 couples, puis un des deux membres de chacun :
+b) On choisit les 8 couples, puis un des deux membres de chacun d'eux.
+   La probabilité cherchée est donc
    $$\frac{\binom{30}{8}\,2^{8}}{\binom{60}{8}}\approx 0{,}586.$$
 :::
 
@@ -288,11 +319,12 @@ b) Quelle est la probabilité d'obtenir exactement une ampoule
    défectueuse ?
 
 ::: {.corrige}
-$|\Omega|=\binom{20}4=4\,845$.
+Nous avons $|\Omega|=\binom{20}4=4\,845$.
 
-a) Par le complémentaire :
+a) En passant par le complémentaire, nous obtenons
    $$1-\frac{\binom{17}4}{\binom{20}4}=1-\frac{2\,380}{4\,845}=\frac{29}{57}\approx 0{,}509.$$
-b) Une défectueuse parmi 3 et trois bonnes parmi 17 :
+b) On choisit une ampoule défectueuse parmi 3 et trois bonnes parmi 17.
+   La probabilité cherchée est donc
    $$\frac{3\binom{17}3}{\binom{20}4}=\frac{2\,040}{4\,845}=\frac{8}{19}\approx 0{,}421.$$
 :::
 
@@ -312,14 +344,17 @@ au hasard parmi 20.*
 
 ::: {.corrige}
 Il y a $\binom{20}4=4\,845$ ensembles de places équiprobables pour les
-amis.
+quatre amis.
 
-a) Les 4 places doivent être dans une même équipe :
-   $4\binom54=20$, d'où $20/4\,845=4/969\approx 0{,}0041$.
-b) Une place dans chacune des 4 équipes : $5^4=625$, d'où
+a) Les 4 places doivent être dans une même équipe. Il y a
+   $4\binom54=20$ cas favorables, d'où une probabilité de
+   $20/4\,845=4/969\approx 0{,}0041$.
+b) Il faut une place dans chacune des 4 équipes. Il y a $5^4=625$ cas
+   favorables, d'où une probabilité de
    $625/4\,845=125/969\approx 0{,}129$.
 
-On pourra retrouver b) au module 03 avec la règle de multiplication :
+**Remarque :** au module 03, on pourra retrouver la réponse de b) avec
+la règle de multiplication :
 $1\cdot\frac{15}{19}\cdot\frac{10}{18}\cdot\frac5{17}=\frac{125}{969}$.
 :::
 
@@ -329,22 +364,24 @@ On choisit au hasard un code de trois chiffres parmi 000, 001, …, 999.
 
 a) Quelle est la probabilité que le chiffre du milieu soit strictement
    plus grand que chacun des deux autres ?
-b) Quelle est la probabilité que le code contienne au moins
-   un 0 et au moins un 1 ?
+b) Quelle est la probabilité que le code contienne au moins un 0 et au
+   moins un 1 ?
 
 ::: {.corrige}
 a) Si le chiffre du milieu vaut $m$, chacun des deux autres a $m$ choix
-   ($0,\dots,m-1$) : $m^2$ codes. Le nombre de cas favorables est
+   ($0,\dots,m-1$), ce qui donne $m^2$ codes. Le nombre de cas
+   favorables est donc
    $$\sum_{m=0}^{9}m^2=285,$$
    d'où une probabilité de $285/1\,000=0{,}285$.
-b) Soit $A_0$ et $A_1$ les ensembles de codes sans 0 et sans 1. On
-   cherche le complémentaire de $A_0\cup A_1$ :
-   $$|A_0\cup A_1|=9^3+9^3-8^3=729+729-512=946,$$
-   donc il reste $1\,000-946=54$ codes favorables : probabilité
-   $0{,}054$. (Vérification directe : le troisième chiffre est un 0, un
-   1 ou un autre chiffre ; on trouve $3\cdot 2\cdot 8=48$ codes formés
-   de 0, 1 et d'un autre chiffre, plus 6 codes formés uniquement de 0 et
-   de 1 avec les deux présents.)
+b) Soit $A_0$ et $A_1$ les ensembles de codes qui ne contiennent aucun
+   0 et aucun 1, respectivement. Nous cherchons le complémentaire de
+   $A_0\cup A_1$. D'après l'identité de Poincaré,
+   $$|A_0\cup A_1|=9^3+9^3-8^3=729+729-512=946.$$
+   Il reste donc $1\,000-946=54$ cas favorables, d'où une probabilité
+   de $0{,}054$. On peut le vérifier directement : il y a
+   $3\cdot 2\cdot 8=48$ codes formés d'un 0, d'un 1 et d'un autre
+   chiffre, et 6 codes formés uniquement de 0 et de 1 qui contiennent
+   les deux chiffres.
 :::
 
 ### Exercice 15
@@ -358,28 +395,32 @@ b) Si elle choisit un trajet au hasard, quelle est la probabilité
    qu'elle passe devant le café situé au coin $(2,3)$ ?
 
 ::: {.corrige}
-a) Un trajet est une suite de 9 déplacements, dont 4 vers le nord :
-   $\binom94=126$.
-b) De $(0,0)$ à $(2,3)$ : $\binom52=10$ trajets ; de $(2,3)$ à $(5,4)$ :
-   $\binom41=4$ trajets. Probabilité $40/126=20/63\approx0{,}317$.
+a) Un trajet est une suite de 9 déplacements, dont 4 vers le nord. Il y
+   a donc $\binom94=126$ trajets.
+b) Il y a $\binom52=10$ trajets de $(0,0)$ à $(2,3)$ et $\binom41=4$
+   trajets de $(2,3)$ à $(5,4)$. La probabilité cherchée est donc
+   $40/126=20/63\approx0{,}317$.
 :::
 
 ### Exercice 16
 
-On place au hasard 4 boules distinctes dans 3 boîtes (chaque boule
-choisit sa boîte au hasard, indépendamment des autres).
+On place au hasard 4 boules distinctes dans 3 boîtes : chaque boule
+choisit sa boîte au hasard, indépendamment des autres.
 
 a) Quelle est la probabilité qu'aucune boîte ne reste vide ?
 b) Même question avec $n+1$ boules et $n$ boîtes.
 
 ::: {.corrige}
-b) $|\Omega|=n^{n+1}$. Si aucune boîte n'est vide, une boîte contient
-   exactement 2 boules et toutes les autres en contiennent une. On
-   choisit les deux boules qui vont ensemble ($\binom{n+1}2$), puis on
-   répartit les $n$ « paquets » (la paire et les $n-1$ autres boules)
-   dans les $n$ boîtes, un par boîte ($n!$) :
+Commençons par le cas général.
+
+b) Nous avons $|\Omega|=n^{n+1}$. Si aucune boîte n'est vide, une boîte
+   contient exactement 2 boules et toutes les autres en contiennent une.
+   On choisit les deux boules qui vont ensemble ($\binom{n+1}2$ façons),
+   puis on répartit les $n$ « paquets » (la paire et les $n-1$ autres
+   boules) dans les $n$ boîtes, un par boîte ($n!$ façons). La
+   probabilité cherchée est donc
    $$\frac{\binom{n+1}2\,n!}{n^{n+1}}.$$
-a) Avec $n=3$ : $6\cdot 6/81=4/9$.
+a) Avec $n=3$, on trouve $6\cdot 6/81=4/9$.
 :::
 
 ## Binôme et multinôme
@@ -396,14 +437,16 @@ c) $\displaystyle\sum_{\substack{0\le k\le n\\ k\text{ pair}}}\binom nk$ pour $n
 $(1-1)^n$.*
 
 ::: {.corrige}
-Avec $(x+y)^n=\sum_{k=0}^n\binom nk x^ky^{n-k}$ :
+On utilise $(x+y)^n=\sum_{k=0}^n\binom nk x^ky^{n-k}$.
 
-a) $x=4$, $y=1$ : $5^n$.
-b) $x=-2$, $y=1$ : $(-1)^n$.
-c) $(1+1)^n+(1-1)^n=\sum_k\binom nk\big(1+(-1)^k\big)$ : les termes
-   impairs s'annulent et les termes pairs sont doublés. Donc la somme
-   vaut $\frac{2^n+0}{2}=2^{n-1}$. Autrement dit, un ensemble non vide a
-   autant de sous-ensembles de cardinal pair que de cardinal impair.
+a) Avec $x=4$ et $y=1$, la somme vaut $5^n$.
+b) Avec $x=-2$ et $y=1$, la somme vaut $(-1)^n$.
+c) Nous avons que
+   $(1+1)^n+(1-1)^n=\sum_k\binom nk\big(1+(-1)^k\big)$. Les termes
+   d'indice impair s'annulent et ceux d'indice pair sont doublés. La
+   somme cherchée vaut donc $\frac{2^n+0}{2}=2^{n-1}$. Autrement dit, un
+   ensemble non vide a autant de sous-ensembles de cardinalité paire que
+   de cardinalité impaire.
 :::
 
 ### Exercice 18
@@ -417,12 +460,13 @@ c) Quel est le coefficient de $xy^2z^3$ dans le développement de
 ::: {.corrige}
 a) $\binom85\,2^3=56\cdot 8=448$.
 b) $\binom73\,3^3\,(-1)^4=35\cdot 27=945$.
-c) $\dfrac{6!}{1!\,2!\,3!}\,2^1\,1^2\,(-1)^3=60\cdot 2\cdot(-1)=-120$.
+c) D'après le théorème multinomial, le coefficient est
+   $\dfrac{6!}{1!\,2!\,3!}\,2^1\,1^2\,(-1)^3=60\cdot 2\cdot(-1)=-120$.
 :::
 
 ### Exercice 19
 
-On considère les mots de 9 lettres formés avec les lettres A, B, C.
+On considère les mots de 9 lettres formés avec les lettres A, B et C.
 
 a) Combien y en a-t-il ?
 b) Combien contiennent exactement trois fois chacune des trois lettres ?
@@ -436,7 +480,8 @@ c) $\dfrac{9!}{4!\,3!\,2!}=1\,260$.
 
 ### Exercice 20
 
-On lance quatre dés. Calculez la probabilité d'obtenir
+On lance quatre dés réguliers à 6 faces. Calculez la probabilité
+d'obtenir
 
 a) quatre résultats identiques ;
 b) deux 3 et deux 5 ;
@@ -445,17 +490,22 @@ d) deux paires (deux valeurs différentes, présentes deux fois chacune) ;
 e) un triple seulement (une valeur trois fois, la quatrième différente).
 
 ::: {.corrige}
-$|\Omega|=6^4=1296$ suites équiprobables.
+L'espace fondamental contient $|\Omega|=6^4=1296$ suites équiprobables.
 
-a) $6/1296=1/216$.
-b) Choisir les 2 lancers qui donnent 3 : $\binom42=6$, d'où
+a) Il y a 6 cas favorables, d'où une probabilité de $6/1296=1/216$.
+b) Il suffit de choisir les 2 lancers qui donnent 3, ce qui se fait de
+   $\binom42=6$ façons. La probabilité cherchée est donc
    $6/1296=1/216$.
-c) Coefficient multinomial : $\dfrac{4!}{1!\,1!\,2!}=12$, d'où
+c) Le nombre de cas favorables est le coefficient multinomial
+   $\dfrac{4!}{1!\,1!\,2!}=12$, d'où une probabilité de
    $12/1296=1/108$.
-d) Valeurs des paires : $\binom62=15$ ; ordre des lancers comme en b) :
-   6. $15\cdot 6=90$, d'où $90/1296=5/72\approx 0{,}069$.
-e) Valeur du triple (6), valeur restante (5), position du lancer
-   différent (4) : $6\cdot 5\cdot 4=120$, d'où
+d) Il y a $\binom62=15$ choix pour les valeurs des paires et, comme en
+   b), 6 façons de placer ces valeurs dans les lancers. Cela fait
+   $15\cdot 6=90$ cas favorables, d'où une probabilité de
+   $90/1296=5/72\approx 0{,}069$.
+e) Il y a 6 choix pour la valeur du triple, 5 pour la valeur restante
+   et 4 pour la position du lancer différent. Cela fait
+   $6\cdot 5\cdot 4=120$ cas favorables, d'où une probabilité de
    $120/1296=5/54\approx 0{,}093$.
 :::
 
@@ -472,15 +522,16 @@ c) Vérifiez-la avec $m=4$, $n=3$ et $r=3$.
 d) Avec $m=n=r$, déduisez-en que $\sum_{k=0}^{n}\binom nk^2=\binom{2n}n$.
 
 ::: {.corrige}
-a) On choisit les $k$ femmes parmi $m$ et les $r-k$ hommes parmi $n$ :
-   $\binom mk\binom n{r-k}$ comités.
+a) On choisit les $k$ femmes parmi $m$ et les $r-k$ hommes parmi $n$,
+   ce qui donne $\binom mk\binom n{r-k}$ comités.
 b) Chaque comité de $r$ personnes contient un certain nombre $k$ de
    femmes, avec $0\le k\le r$. En classant les $\binom{m+n}r$ comités
-   selon $k$, on obtient la somme.
-c) $\binom73=35$ et
+   selon la valeur de $k$, on obtient la somme.
+c) D'un côté, $\binom73=35$. De l'autre,
    $\binom40\binom33+\binom41\binom32+\binom42\binom31+\binom43\binom30=1+12+18+4=35$.
-d) Avec $m=n=r$ : $\binom{2n}n=\sum_k\binom nk\binom n{n-k}=\sum_k\binom nk^2$,
-   car $\binom n{n-k}=\binom nk$.
+d) Avec $m=n=r$, nous avons que
+   $\binom{2n}n=\sum_k\binom nk\binom n{n-k}=\sum_k\binom nk^2$,
+   puisque $\binom n{n-k}=\binom nk$.
 :::
 
 ## Formule de Stirling
@@ -493,21 +544,25 @@ signifie que le quotient des deux membres tend vers 1.
 a) Cinq amis choisissent chacun au hasard l'un des 5 restaurants du
    quartier, indépendamment les uns des autres. Quelle est la
    probabilité que chaque restaurant reçoive exactement un ami ?
-b) On remplace 5 par $n$ : $n$ amis, $n$ restaurants. Quelle est la
-   probabilité $p_n$ que chaque restaurant reçoive exactement un ami ?
-c) Montrez que $p_n\sim C\sqrt n\,e^{-n}$ et déterminez la constante $C$.
+b) On remplace 5 par $n$ : il y a $n$ amis et $n$ restaurants. Quelle
+   est la probabilité $p_n$ que chaque restaurant reçoive exactement un
+   ami ?
+c) Montrez que $p_n\sim C\sqrt n\,e^{-n}$ pour une certaine constante
+   $C$, que vous devez déterminer.
 
 ::: {.corrige}
 a) Les $5^5$ choix sont équiprobables. Les choix favorables forment une
-   permutation des restaurants : $5!/5^5=120/3\,125\approx 0{,}038$.
+   permutation des restaurants, d'où une probabilité de
+   $5!/5^5=120/3\,125\approx 0{,}038$.
 b) $p_n=n!/n^n$.
-c) $p_n\sim\dfrac{\sqrt{2\pi n}\,n^ne^{-n}}{n^n}=\sqrt{2\pi}\,\sqrt n\,e^{-n}$,
-   donc $C=\sqrt{2\pi}\approx 2{,}507$.
+c) D'après la formule de Stirling,
+   $p_n\sim\dfrac{\sqrt{2\pi n}\,n^ne^{-n}}{n^n}=\sqrt{2\pi}\,\sqrt n\,e^{-n}$,
+   d'où $C=\sqrt{2\pi}\approx 2{,}507$.
 :::
 
 ### Exercice 23
 
-Léa et Malik lancent chacun une pièce équilibrée $n$ fois.
+Léa et Malik lancent chacun une pièce de monnaie équilibrée $n$ fois.
 
 a) Montrez que la probabilité qu'ils obtiennent le même nombre de piles
    est $\binom{2n}{n}\big/4^n$.
@@ -519,13 +574,16 @@ c) Comparez la valeur exacte et l'approximation pour $n=8$.
 de l'exercice 21 d).*
 
 ::: {.corrige}
-a) Il y a $4^n$ résultats équiprobables pour les $2n$ lancers. Les deux
-   obtiennent $k$ piles de $\binom nk\cdot\binom nk$ façons, donc
+a) Il y a $4^n$ résultats équiprobables pour les $2n$ lancers. Léa et
+   Malik obtiennent tous les deux $k$ piles de $\binom nk\cdot\binom nk$
+   façons. Ainsi,
    $$\mathbb{P}(\text{même nombre})=\frac{1}{4^n}\sum_{k=0}^n\binom nk^2=\frac{\binom{2n}n}{4^n}.$$
-b) $\displaystyle\binom{2n}n=\frac{(2n)!}{(n!)^2}\sim\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}=\frac{4^n}{\sqrt{\pi n}}$,
-   d'où la probabilité $\sim 1/\sqrt{\pi n}$.
-c) $n=8$ : valeur exacte $\binom{16}{8}/4^{8}=12\,870/65\,536\approx 0{,}1964$ ;
-   approximation $1/\sqrt{8\pi}\approx 0{,}1995$.
+b) D'après la formule de Stirling,
+   $\displaystyle\binom{2n}n=\frac{(2n)!}{(n!)^2}\sim\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}=\frac{4^n}{\sqrt{\pi n}}$,
+   d'où une probabilité équivalente à $1/\sqrt{\pi n}$.
+c) Pour $n=8$, la valeur exacte est
+   $\binom{16}{8}/4^{8}=12\,870/65\,536\approx 0{,}1964$, alors que
+   l'approximation donne $1/\sqrt{8\pi}\approx 0{,}1995$.
 :::
 
 ### Exercice 24
@@ -540,12 +598,362 @@ b) Avec la formule obtenue en b) de l'exercice précédent, donnez une
 c) Comparez l'approximation à la valeur exacte.
 
 ::: {.corrige}
-a) On choisit les 20 étudiants de la première section ; il faut 10
-   femmes parmi 20 et 10 hommes parmi 20 :
+a) On choisit les 20 étudiants de la première section. Il faut 10
+   femmes parmi 20 et 10 hommes parmi 20, d'où une probabilité de
    $$\frac{\binom{20}{10}^2}{\binom{40}{20}}\approx 0{,}2476.$$
-b) Avec $\binom{2n}n\approx 4^n/\sqrt{\pi n}$ pour $n=10$ et $n=20$ :
+b) En utilisant $\binom{2n}n\approx 4^n/\sqrt{\pi n}$ pour $n=10$ et
+   pour $n=20$, nous obtenons
    $$\frac{\left(4^{10}/\sqrt{10\pi}\right)^2}{4^{20}/\sqrt{20\pi}}=\frac{\sqrt{20\pi}}{10\pi}=\sqrt{\frac{1}{5\pi}}\approx 0{,}2523.$$
 c) L'approximation $0{,}2523$ dépasse la valeur exacte $0{,}2476$
-   d'environ $0{,}005$ : une erreur relative d'environ 2 %.
+   d'environ $0{,}005$, ce qui représente une erreur relative d'environ
+   2 %.
 :::
 
+## Questions d'examens antérieurs
+
+### Exercice 25
+
+Au jeu-questionnaire *Le Tricheur*, cinq personnes participent. Les
+mêmes personnes s'affrontent lors d'une partie chaque soir d'une semaine
+de cinq jours. Au début de chaque partie, on choisit au hasard une
+personne qui sera désignée *le tricheur* durant la partie. Le choix du
+tricheur se fait de façon indépendante d'un soir à l'autre. Quelle est
+la probabilité que tous les participants aient été tricheur au moins une
+fois durant la semaine ?
+
+*(Tiré de l'examen 1 de l'hiver 2015. Une fois l'exercice terminé, vous
+pouvez lire l'article [ChatGPT et le problème du
+Tricheur](https://mathematiques.art/posts/chatgpt-tricheur/index.html),
+qui montre comment l'IA s'en est tirée au fil des années.)*
+
+::: {.corrige}
+Il y a 5 participants et 5 soirs dans la semaine, il faudra donc un
+tricheur différent chaque soir. Nous avons 5 possibilités pour le
+tricheur du lundi, 4 possibilités pour celui du mardi, 3 pour celui du
+mercredi, 2 pour celui du jeudi et une seule pour celui du vendredi.
+D'après le principe de multiplication, cela fait $5!$ cas favorables.
+Comme il y a au total $5^5$ façons de choisir les tricheurs de la
+semaine, la probabilité cherchée est
+$$\frac{5!}{5^5}=\frac{24}{625}=0{,}0384.$$
+
+**Remarque :** la même question est revenue à l'examen 1 de l'hiver
+2025, dans un autre contexte : vous êtes inscrit à cinq cours et,
+chaque jour du lundi au vendredi, vous choisissez au hasard l'un d'eux
+pour l'étudier. La probabilité d'avoir étudié chacun des cinq cours au
+moins une fois dans la semaine est exactement la même. C'est aussi la
+réponse de l'exercice 22 a). Seul le contexte change !
+:::
+
+### Exercice 26
+
+Une compagnie de revêtement de toiture fait appel à vos services pour
+le party de Noël. Le patron souhaite distribuer 40 bouteilles de vin
+identiques à ses 20 employés. De combien de manières différentes
+peut-on distribuer les 40 bouteilles parmi les 20 employés, si on fait
+la seule hypothèse que personne ne peut recevoir les 40 bouteilles ?
+
+*(Tiré de l'examen 1 de l'hiver 2015. Une fois l'exercice terminé, vous
+pouvez lire l'article [ChatGPT et le
+dénombrement](https://mathematiques.art/posts/chatgpt-bouteilles/index.html).)*
+
+::: {.corrige}
+S'il s'agissait seulement de distribuer 40 objets indiscernables dans
+20 boîtes discernables, cela pourrait se faire de
+$$\binom{40+20-1}{20-1}=\binom{59}{19}=1\,397\,281\,501\,935\,165$$
+façons. Or, il faut exclure de ces situations celles où une personne
+reçoit toutes les bouteilles. Il y en a autant qu'il y a d'employés,
+soit 20. Le nombre cherché est donc
+$$\binom{59}{19}-20=1\,397\,281\,501\,935\,145.$$
+Comme les calculatrices permises n'affichent pas les nombres entiers à
+16 chiffres, la réponse $\binom{59}{19}-20$ est parfaitement acceptable.
+:::
+
+### Exercice 27
+
+Le *Omaha* est une des nombreuses variantes du poker. Dans ce jeu,
+chaque joueur reçoit quatre cartes choisies parmi les 52 cartes d'un
+paquet régulier. Dans une main où les cartes sont *assorties deux à
+deux*, il y a deux cartes d'une même couleur parmi pique, cœur, carreau
+et trèfle, et deux autres cartes d'une même couleur, mais différente de
+la couleur des deux cartes précédentes. Par exemple,
+5♠ 6♣ A♠ A♣ et 5♦ D♣ V♣ 2♦ sont deux telles mains. Quelle est la
+probabilité qu'un joueur reçoive une main où les cartes sont assorties
+deux à deux ?
+
+*(Tiré de l'examen 1 de l'hiver 2015. Une fois l'exercice terminé, vous
+pouvez lire l'article [ChatGPT et le poker
+Omaha](https://mathematiques.art/posts/chatgpt-omaha/index.html).)*
+
+::: {.corrige}
+On choisit d'abord les deux couleurs parmi les quatre possibles. Puis,
+pour chacune de ces couleurs, on choisit les deux cartes qui feront
+partie de la main parmi les treize cartes de cette couleur. Le nombre de
+mains favorables est donc
+$$\binom{4}{2}\binom{13}{2}\binom{13}{2}=36\,504.$$
+Par conséquent, la probabilité cherchée est
+$$\frac{36\,504}{\binom{52}{4}}=\frac{2808}{20\,825}\approx 13{,}48\,\%.$$
+
+**Remarque :** on choisit les deux couleurs avec $\binom42$, et non
+avec $4\cdot 3$, pour la même raison qu'à l'exercice 10 c) : les deux
+paires de cartes jouent le même rôle.
+:::
+
+### Exercice 28
+
+Diego est un étudiant du cours STT-1500 à l'hiver 2015. Ayant passé la
+dernière fin de semaine à célébrer la St-Valentin avec sa copine, il n'a
+pas beaucoup étudié les probabilités. À l'examen, une question lui
+demande de dire, pour chacun de cinq ensembles, s'il est dénombrable
+(**D**) ou non dénombrable (**ND**). Pour chaque sous-question, une
+bonne réponse donne 1 point, une absence de réponse donne 0 point et une
+mauvaise réponse fait perdre 1 point. La note minimale pour cette
+question est de 0.
+
+Diego décide de répondre aux cinq sous-questions de façon aléatoire :
+pour chacune, il répond **D** avec une probabilité de 1/2, sinon il
+répond **ND**. Quelle est la probabilité que Diego obtienne la note de 0
+à cette question ?
+
+*(Tiré de l'examen 1 de l'hiver 2015. La question sur les ensembles
+dénombrables est l'exercice 12 du module 04. Une fois l'exercice
+terminé, vous pouvez lire l'article [ChatGPT : Quand l'IA passe de 10 %
+à 100 % en trois
+ans](https://mathematiques.art/posts/chatgpt-diego/index.html).)*
+
+::: {.corrige}
+Soit $B$ et $M$ des symboles représentant respectivement une bonne
+réponse et une mauvaise réponse. L'espace fondamental de l'expérience
+aléatoire réalisée par Diego est
+$$\Omega=\{(x_1,x_2,x_3,x_4,x_5):x_i\in\{B,M\}\text{ pour }i=1,\dots,5\}.$$
+Nous avons donc $|\Omega|=2^5=32$, et ces 32 résultats sont
+équiprobables. Avec $k$ bonnes réponses, Diego obtient $k-(5-k)=2k-5$
+points, ou 0 si ce nombre est négatif. Il obtiendra donc la note de 0
+s'il a répondu correctement à 0, 1 ou 2 sous-questions. Il y a une seule
+façon de n'avoir aucune bonne réponse, il y a 5 façons d'en avoir une
+et il y a $\binom52=10$ façons d'en avoir deux. En effet, il suffit de
+choisir les sous-questions bien répondues, et les réponses aux autres
+sont forcément mauvaises. Cela fait un total de 16 cas favorables, et la
+probabilité cherchée est
+$$\frac{16}{32}=\frac12.$$
+:::
+
+### Exercice 29
+
+Dans le jeu *Magic The Gathering*, un paquet est composé de 60 cartes.
+On retrouve, dans le paquet de Bob, 20 cartes appelées *Terrain*. Pour
+débuter la partie, Bob pige 7 cartes afin de former sa main de départ.
+Quelle est la probabilité que la main de départ de Bob ne contienne
+aucune carte appelée Terrain ?
+
+*(Tiré de l'examen 1 de l'hiver 2023. La suite de cette question est
+l'exercice 28 du module 03.)*
+
+::: {.corrige}
+Il y a $\binom{60}{7}$ mains de départ équiprobables. Les cas
+favorables sont les mains formées de 7 cartes choisies parmi les 40
+cartes qui ne sont pas des Terrains. La probabilité cherchée est donc
+$$\frac{\binom{40}{7}}{\binom{60}{7}}=\frac{40\cdot 39\cdot 38\cdot 37\cdot 36\cdot 35\cdot 34}{60\cdot 59\cdot 58\cdot 57\cdot 56\cdot 55\cdot 54}\approx 0{,}0483.$$
+:::
+
+### Exercice 30
+
+Les questions suivantes demandent une réponse courte.
+
+a) Trouvez le coefficient de $x^2y^5$ dans le développement de
+   $(2x-3y)^7$.
+b) Combien d'anagrammes du mot MUGUETTE peut-on former ?
+c) De combien de manières différentes pouvez-vous piger deux cartes de
+   même couleur (pique, cœur, carreau, trèfle) à partir d'un paquet
+   régulier de 52 cartes ? L'ordre dans lequel les cartes sont pigées
+   n'est pas pris en compte.
+d) Vous lancez un dé régulier à 6 faces jusqu'à ce que vous obteniez la
+   face 3. Quelle est la probabilité que cela survienne au quatrième
+   lancer ?
+e) Vous devez répartir 12 personnes (distinguables) dans 3 équipes
+   (distinguables) comprenant chacune 4 personnes. De combien de
+   manières différentes pouvez-vous effectuer cette répartition ?
+f) Vous pigez une main de 4 cartes choisies au hasard dans un paquet
+   régulier de 52 cartes. Quelle est la probabilité d'avoir une main où
+   toutes les couleurs (pique, cœur, carreau, trèfle) sont présentes ?
+g) Vous pigez une main de 4 cartes choisies au hasard dans un paquet
+   régulier de 52 cartes. Quelle est la probabilité de piger des cartes
+   de valeurs différentes ? Cela signifie que la main ne doit contenir
+   ni paire, ni triple, ni quadruple. Par exemple, 3♡ 4♠ 8♠ A♡ est une
+   telle main.
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+a) D'après le binôme de Newton, le terme cherché est
+   $\binom72(2x)^2(-3y)^5=21\cdot 4\cdot(-243)\,x^2y^5$. Le coefficient
+   est donc $-20\,412$.
+b) Le mot compte 8 lettres, et le U, le E et le T apparaissent chacun
+   deux fois. On peut donc former $\dfrac{8!}{2!\,2!\,2!}=5\,040$
+   anagrammes.
+c) On choisit la couleur, puis les deux cartes parmi les 13 de cette
+   couleur : $\binom41\binom{13}2=4\cdot 78=312$.
+d) Il faut et il suffit que les trois premiers lancers ne donnent pas 3
+   et que le quatrième donne 3. Parmi les $6^4$ suites de quatre lancers,
+   équiprobables, il y en a $5^3$ qui conviennent. La probabilité
+   cherchée est donc $\dfrac{5^3}{6^4}=\dfrac{125}{1296}\approx 0{,}0965$.
+e) On choisit les 4 personnes de la première équipe, puis les 4 de la
+   deuxième parmi les 8 restantes. Les 4 dernières forment la troisième
+   équipe. Cela donne $\binom{12}4\binom84\binom44=495\cdot 70=34\,650$
+   répartitions.
+f) Il faut une carte de chaque couleur, ce qui laisse 13 choix pour
+   chacune. La probabilité cherchée est donc
+   $\dfrac{13^4}{\binom{52}4}=\dfrac{2197}{20\,825}\approx 0{,}1055$.
+g) On choisit les 4 valeurs parmi les 13, puis la couleur de chacune des
+   4 cartes. La probabilité cherchée est donc
+   $\dfrac{\binom{13}{4}\,4^4}{\binom{52}4}=\dfrac{2816}{4165}\approx 0{,}6761$.
+:::
+
+### Exercice 31
+
+Vous devez distribuer 60 bonbons identiques à Alice, Bernard et Corrine.
+De combien de manières différentes pouvez-vous effectuer cette
+distribution sachant que chaque enfant doit recevoir au moins le quart
+des bonbons ?
+
+*(Tiré de l'examen 1 de l'hiver 2023.)*
+
+::: {.corrige}
+Le quart de 60 est 15. Une fois qu'on a remis 15 bonbons à chaque
+enfant, il en reste 15 à distribuer, cette fois sans contrainte. Si on
+représente les bonbons par des 0 et les séparateurs par des 1, cela
+revient à énumérer les chaînes binaires de longueur $15+2=17$
+contenant exactement deux fois le chiffre 1. Il y en a
+$$\binom{17}{2}=\frac{17\cdot 16}{2}=136.$$
+On peut aussi voir ce problème comme le calcul du nombre de solutions
+dans $\mathbb{N}$ de l'équation $x_1+x_2+x_3=15$.
+:::
+
+### Exercice 32
+
+Les questions suivantes demandent une réponse courte.
+
+a) Trouvez le coefficient de $x^2y^3z$ dans le développement de
+   $(4x-3y+2z)^6$.
+b) De combien de façons peut-on distribuer 20 bonbons identiques entre
+   Pierre, Jean et Jacques, en s'assurant que chacun reçoive au moins 4
+   bonbons ?
+c) Vous jouez à pile ou face 100 fois et vous choisissez toujours pile.
+   Quelle est la probabilité que votre deuxième succès survienne au
+   cinquième lancer ?
+d) Vous choisissez 3 cartes au hasard dans un paquet régulier de 52
+   cartes. Quelle est la probabilité de piger 3 cartes d'une même
+   couleur ? On rappelle qu'il y a 4 couleurs dans un paquet de cartes :
+   pique, cœur, carreau et trèfle.
+
+*(Tiré de l'examen 1 de l'hiver 2025. La sous-question d) est revenue
+telle quelle à l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+a) En utilisant le théorème multinomial, on trouve que le coefficient
+   cherché est
+   $$\frac{6!}{2!\,3!\,1!}(4)^2(-3)^3(2)^1=-51\,840.$$
+b) On commence par donner 4 bonbons à chacun. Il reste alors 8 bonbons
+   à distribuer sans contrainte, ce qui correspond au nombre de
+   solutions dans $\mathbb{N}$ de l'équation $x+y+z=8$. Nous avons vu
+   en classe qu'il y a $\binom{8+2}{2}=45$ solutions à cette équation.
+   C'est donc le nombre de distributions cherché.
+c) Seuls les cinq premiers lancers comptent. Les cas favorables sont
+   les vecteurs à 5 composantes dont la cinquième composante est $P$ et
+   pour lesquels exactement une des quatre premières composantes est un
+   $P$. Il y a quatre manières de placer ce $P$, il y a donc 4 cas
+   favorables. Comme il y a $2^5=32$ éléments dans l'espace fondamental,
+   la probabilité cherchée est $\frac{4}{32}=\frac18$.
+d) On choisit la couleur parmi les quatre couleurs possibles. Ensuite,
+   parmi les treize cartes de la couleur choisie, on en sélectionne
+   trois. Ainsi, la probabilité cherchée est
+   $$\frac{\binom{4}{1}\binom{13}{3}}{\binom{52}{3}}=\frac{22}{425}\approx 5{,}18\,\%.$$
+
+**Remarque :** au *Stud*, une variante du poker, chaque joueur reçoit
+trois cartes : deux privées, visibles uniquement par leur propriétaire,
+et une face ouverte, visible par tous. À ce jeu, c'est donc en moyenne
+une fois toutes les vingt mains que vous recevrez trois cartes de la
+même couleur. Si vous attendez que cela arrive, vous ne jouerez pas
+beaucoup !
+:::
+
+### Exercice 33
+
+Les questions suivantes demandent une réponse courte.
+
+a) Trouvez le coefficient de $x^2y^2z$ dans le développement de
+   $(x-2y+z)^5$.
+b) Une chaîne de 8 bits (par exemple `00101001`) est choisie au hasard,
+   de sorte que toutes les chaînes de 8 bits aient la même probabilité
+   d'être choisies. Quelle est la probabilité que le nombre de symboles
+   `1` dans la chaîne soit le même que le nombre de symboles `0` ?
+c) À la patinoire du village, 20 enfants, dont Bérénice et Ahmed,
+   déposent chacun leur bâton au centre de la patinoire. Chaque enfant
+   pige ensuite exactement un bâton au hasard, sans remise. Quelle est
+   la probabilité qu'Ahmed pige le bâton de Bérénice et que,
+   simultanément, Bérénice pige le bâton d'Ahmed, c'est-à-dire qu'ils
+   échangent leurs bâtons ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+a) En utilisant le théorème multinomial, on trouve que le coefficient
+   cherché est
+   $$\frac{5!}{2!\,2!\,1!}(1)^2(-2)^2(1)^1=30\cdot 4=120.$$
+b) Pour qu'une telle chaîne ait autant de `1` que de `0`, elle doit
+   contenir exactement 4 symboles `1` (et donc 4 symboles `0`). Il
+   suffit de choisir les 4 positions des `1` parmi les 8, les autres
+   symboles étant alors déterminés. La probabilité cherchée est donc
+   $$\frac{\binom{8}{4}}{2^8}=\frac{70}{256}=\frac{35}{128}\approx 0{,}273.$$
+c) Parmi les $20!$ façons équiprobables de répartir les bâtons, il y en
+   a $18!$ où Ahmed et Bérénice échangent leurs bâtons : il reste
+   simplement à répartir les 18 autres bâtons parmi les 18 autres
+   enfants. La probabilité cherchée est donc
+   $$\frac{18!}{20!}=\frac{1}{20\cdot 19}=\frac{1}{380}\approx 0{,}003.$$
+   Au module 03, on pourra aussi utiliser la règle de multiplication.
+   Avec $E_1=$ « Bérénice pige le bâton d'Ahmed » et
+   $E_2=$ « Ahmed pige le bâton de Bérénice », nous avons
+   $\mathbb{P}(E_1\cap E_2)=\mathbb{P}(E_1)\,\mathbb{P}(E_2\mid E_1)=\frac{1}{20}\cdot\frac{1}{19}=\frac{1}{380}$.
+:::
+
+### Exercice 34
+
+Une grand-mère distribue 20 bons du Trésor identiques parmi ses 10
+petits-enfants. Elle choisit la répartition au hasard, de sorte que
+toutes les répartitions possibles (le nombre de bons reçus par chacun)
+soient équiprobables. Quelle est la probabilité que chacun reçoive au
+moins un bon ?
+
+*(Tiré de l'examen 1 de l'hiver 2026.)*
+
+::: {.corrige}
+Désignons par $x_i$, pour $i\in\{1,2,\ldots, 10\}$, le nombre de bons
+reçus par l'enfant $i$. Le nombre de répartitions possibles correspond
+au nombre de solutions dans $\mathbb{N}$ de l'équation
+$$x_1+x_2+\cdots+x_{10}=20.$$
+En voyant les bons comme des $\bullet$ et les séparateurs entre les
+enfants comme des $|$, on doit placer 9 séparateurs parmi
+$20+9=29$ positions. Il y a donc
+$$\binom{29}{9}=10\,015\,005$$
+répartitions possibles.
+
+Comptons maintenant les cas favorables. Distribuons d'abord un bon à
+chaque enfant, afin de respecter la contrainte. Il reste alors 10 bons
+à distribuer sans contrainte, ce qui revient à compter les solutions
+dans $\mathbb{N}$ de l'équation $y_1+y_2+\cdots+y_{10}=10$. Par le même
+raisonnement, on doit placer 9 séparateurs parmi $10+9=19$ positions.
+Par exemple, la chaîne
+$$\bullet\,|\,|\,\bullet\,\bullet\,|\,\bullet\,|\,|\,\bullet\,|\,\bullet\,\bullet\,|\,|\,|\,\bullet\,\bullet\,\bullet$$
+correspond à une répartition où l'enfant 1 reçoit 1 bon
+supplémentaire (donc 2 au total), l'enfant 2 n'en reçoit aucun de plus,
+et ainsi de suite jusqu'à l'enfant 10, qui reçoit 3 bons
+supplémentaires. Il y a $\binom{19}{9}=92\,378$ chaînes de ce type.
+Ainsi, la probabilité cherchée est
+$$\frac{\binom{19}{9}}{\binom{29}{9}}=\frac{92\,378}{10\,015\,005}=\frac{646}{70\,035}\approx 0{,}009.$$
+
+**Remarque :** l'hypothèse d'équiprobabilité des répartitions est
+importante. Si la grand-mère remettait plutôt chaque bon, un à la fois,
+à un petit-enfant choisi au hasard, les répartitions ne seraient pas
+équiprobables : la répartition où un seul enfant reçoit les 20 bons
+serait beaucoup moins probable que les autres, et la réponse serait
+différente.
+:::

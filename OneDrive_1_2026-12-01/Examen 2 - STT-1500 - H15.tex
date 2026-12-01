@@ -1,0 +1,326 @@
+\documentclass[11pt, french]{exam}
+
+\usepackage{newtxtext}				% Enlever cette commande pour conserver la police. ComputerModern
+
+\usepackage[latin1]{inputenc}		% Pour écrire les accents directement, sous Windows Attention sur Linux, utf8 est plus approprié.
+\usepackage{commandes}				% Pour lire le contenu du fichier commandes.sty, qui contient quelques raccourcis.
+\usepackage{graphicx}               % Pour inclure des images.
+\usepackage{pgf,tikz}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+
+\usepackage{color}					% Assez clair.
+
+\usepackage{array}					% Pour mon tableau de la question 6.
+\usepackage{multirow}				% Pour mon tableau de la question 6.
+
+% Ci-dessous on définit la couleur du texte de la solution.
+\definecolor{CouleurSolution}{RGB}{88,6,6}
+\SolutionEmphasis{\color{CouleurSolution}}
+\definecolor{qqwuqq}{rgb}{0.,0.39215686274509803,0.}
+\definecolor{uuuuuu}{rgb}{0.26666666666666666,0.26666666666666666,0.26666666666666666}
+\definecolor{xdxdff}{rgb}{0.49019607843137253,0.49019607843137253,1.}
+% Ci-dessous j'ai redéfi l'environnement solution pour qu'il prenne toute la largeur disponible.
+\newenvironment{mysol}
+{
+	\begin{EnvFullwidth}
+		\begin{solution}}
+		{\end{solution}
+	\end{EnvFullwidth}
+}
+
+
+% Ci-dessous j'ai personnalisé le titre de la solution et la façon dont les questions sont indiquées. 
+\renewcommand{\solutiontitle}{\textbf{Solution :}\par\noindent}
+
+\qformat{\noindent\textbf{Question \thequestion~(\totalpoints~points)}\hfill}
+
+% Ci-dessous je définis le pied de page. 
+\runningfooter{}{}{\scriptsize \sffamily Page \thepage\ de \numpages}
+\extrafootheight{-1.5 cm}
+
+
+\addpoints			% Pour que les points des sous-questions soient présent à côté de la question.
+\pointsinmargin		% Pour que les points des sous-questions apparaissent dans la marge.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IMPORTANT : Pour que les solutions soient affichées,
+% la commande ci-dessous est essentielle.
+%\printanswers
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{minipage}{0.5\textwidth}
+\includegraphics[width=40mm]{logo_ul}\\
+\small Département de mathématiques et statistique\\
+\large
+\end{minipage}
+\fboxsep0pt
+\colorbox{white}{
+\begin{minipage}{0.5\textwidth}
+\vspace{5pt}
+\textbf{STT-1500: Probabilités}\\
+\textbf{Examen 2}\\
+\textbf{Lundi le 30 mars à 8h30}\\
+\textbf{Enseignant: Jérôme Soucy}\\
+\end{minipage}}
+
+
+\Large
+\vfill
+\noindent \textbf{Identification (conformément à votre carte étudiante)}\\
+
+\noindent
+\fboxsep0pt
+\colorbox{gray!20}{
+\begin{minipage}{\textwidth}
+\vspace{5mm}
+\textsc{Prénom:} \hrulefill ~~\textsc{Nom:} \hrulefill\\
+\end{minipage}}
+\vspace{1cm}
+
+\normalsize
+\noindent \textbf{Détails sur les modalités d'évaluation}
+\begin{itemize}
+\item Cet examen comporte \numquestions ~questions, réparties sur \numpages ~pages. Il compte pour 35\% de votre note de session. Il est d'une durée de 110 minutes.\
+\item Veuillez déposer votre carte étudiante sur le coin du bureau où vous rédigez l'examen.\
+\item Sauf avis contraire, vous devez justifier votre raisonnement.\
+\item Une feuille-résumé recto-verso de format lettre (8"1/2 par 11", soit 216 mm par 279 mm) écrite à la main est permise.\
+\item Une calculatrice autorisée par la faculté des sciences et génie est permise.
+\item L'étudiant doit aussi d'avoir des crayons et une règle graduée.\\
+\end{itemize}
+
+\noindent \textbf{Politique sur le respect des directives de l'examen}\\
+Le refus d'obtempérer aux instructions de l'enseignant ou des surveillants lors d'un examen entraîne automatiquement une pénalité de 25\% de la note totale à cet examen. Par exemple, cette politique serait appliquée si
+
+\begin{itemize}
+\item Un étudiant continue d'écrire sur sa copie d'examen lorsque l'examen est réputé terminé;\
+\item Un étudiant commence à écrire sur sa copie d'examen alors que l'examen n'est pas débuté.\\
+\end{itemize}
+
+\noindent \textbf{Résultats}\\
+
+\begin{center}
+\hsword{Note:}
+\gradetable[h][questions]
+\end{center}
+
+\newpage
+\rmfamily
+\begin{questions}
+
+
+
+\newpage
+\question Soit $X$ une variable aléatoire dont la densité de probabilité nous est donnée par
+\[f_X(x)=\begin{cases}
+4x&\text{si $x\in\left]0,\frac{1}{2}\right],$}\\
+4-4x&\text{si $x\in\left]\frac{1}{2},1\right[,$}\\
+0&\text{sinon.}
+\end{cases}\]
+\begin{parts}
+%\part[3] Traçez le graphe de $f_X$ et précisez l'échelle des axes.\\
+%\begin{solutionordottedlines}[7cm]
+%Il y a 5 participants et 5 jours de la semaine, il y aura donc un tricheur différent chaque soir. Nous avons 5 possibilités pour le tricheur du lundi, 4 possibilités pour le tricheur du mardi, 3 possibilités pour le tricheur du mercredi, deux possibilités pour celui du jeudi, et une seule pour le vendredi. D'après le principe fondamental du dénombrement, cela fait au total $5!$ cas favorables. Il y a au total $5^5$ façons de choisir le tricheur, par conséquent, la probabilité cherchée est $\frac{5!}{5^5}=0,384.$
+%\end{solutionordottedlines}
+%\part[4] Montrez que $f$ est bien une densité de probabilité.
+%\begin{solution}[7cm]
+%\end{solution}
+\part[8] Trouvez $F_X$, la fonction de répartition de $X$, puis tracez son graphe en précisant l'échelle des axes.\\
+\vfill
+\begin{flushright}
+\begin{tikzpicture}[scale=2.25]
+\draw[step=0.5,black!20,thin] (-1.49,-1.2) grid (1.49,1.39);
+\draw[->,thick,color=black] (-1.5,0.) -- (1.5,0.) node[right] {$x$};
+\draw[->,thick,color=black] (0.,-1.2) -- (0.,1.4) node[above] {$y$};
+
+
+
+%\draw[thick] (1,-1pt) -- (1,0) node[below] {$1$};
+%\draw[thick] (-1,-1pt) -- (-1,0) node[below] {$-1$};
+%\draw[thick] (0.5,-1pt) -- (0.5,0) node[below] {$\frac{1}{2}$};
+%\draw[thick] (-0.5,-1pt) -- (-0.5,0) node[below] {$-\frac{1}{2}$};
+%\draw[thick] (-1pt,1) -- (0,1) node[left]{$1$};
+%\draw[thick] (-1pt,-1) -- (0,-1) node[left] {$-1$};
+%\draw[thick] (-1pt,0.5) -- (0,0.5) node[left]{$\frac{1}{2}$};
+%\draw[thick] (-1pt,-0.5) -- (0,-0.5) node[left] {$-\frac{1}{2}$};
+
+\end{tikzpicture}\\
+Graphique de la fonction $F_X$\hspace*{1.5cm}
+\end{flushright}
+\newpage
+\part[12] On considère la variable aléatoire définie par $Y=\min\{X,1-X\}$. Donnez l'ensemble des valeurs que peut prendre la valeur $Y$, puis calculez $\P\left[Y\leq \frac{1}{5}\right]$.
+\end{parts}
+%\question Vous êtes chargé de répartir des tâches parmi 16 employés d'une compagnie de revêtement de toiture. Alice, Bob et Rambo figurent parmi ces employés. Chaque employé doit se voir attribuer exactement une tâche.
+%\begin{parts}
+%\part[5] De combien de façons pouvez-vous répartir le travail sachant que
+%\begin{itemize}
+%\item Deux équipes indistinguables de trois personnes poseront des bardeaux d'asphalte;\
+%\item Trois équipes indistinguables de deux personnes poseront de la tôle galvanisée;\
+%\item Une équipe de quatre personnes fera la comptabilité de l'entreprise.\
+%\end{itemize}
+%\begin{EnvFullwidth}
+%\begin{solutionordottedlines}[7cm]
+%Choisissons les personnes qui feront la comptabilité. On peut le faire de $\binom{16}{4}=1820$ façons. Choisissons les trois équipes de poseurs de tôle. On peut le faire de $$\frac{\binom{12}{2}\binom{10}{2}\binom{8}{2}}{3!}=13\,860.$$
+%façons. En effet, on choisit la première équipe en prenant 2 personnes parmi les 12 qui n'ont pas encore de tâche d'attribuée, puis on choisit la seconde, et finalement la troisième. On doit diviser par 3!, car l'ordre dans lequel les équipes ont été formées n'est pas important, les équipes étant indistinguables. Des 6 personnes restantes on peut en choisir 3 qui formeront une équipe de poseurs de bardeaux, ce qui se fait de $\binom{6}{3}=20$ façons. Il restera alors 3 personnes qui formeront forcément l'autre équipe de poseurs de bardeaux. Encore une fois, il faut diviser 20 par 2!, car l'ordre dans lequel les deux équipes de poseurs de bardeaux ont été sélectionnées n'a pas d'importance. Au final le nombre de possibilités pour l'attribution est
+%\(1820\times 13\,860 \times 10=252\,252\,000.\)
+%\end{solutionordottedlines}
+%\end{EnvFullwidth}
+%\part[5]Même question qu'en (a), mais cette fois-ci on ajoute la condition Rambo doit faire partie de l'équipe de la comptabilité, et Alice et Bob doivent faire partie de la même équipe de poseurs de bardeaux.
+%\end{parts}
+%\begin{EnvFullwidth}
+%\begin{solutionordottedlines}[10cm]
+%Choisissons la personne qui fera partie de l'équipe qui doit contenir Alice et Bob. Ça ne peut pas être Rambo, car celui-ci doit faire la comptabilité. Il y a donc 13 choix possibles. Parmi les 12 personnes restantes, on en choisit trois qui formeront l'autre équipe de poseurs de bardeaux. Cela peut se faire de $\binom{12}{3}=220$ façons. Nous ne devons pas diviser par 2!, car cette fois-ci, les deux équipes de poseurs de bardeaux sont distinguables: il y a l'équipe contenant Bob et Alice, et il y a l'autre équipe. Choisissons maintenant les trois collègues de Rambo à la comptabilité. Cela peut se faire de $\binom{9}{3}=84$ façons. Choisissons finalement les trois équipes de poseurs de tôle. On peut le faire de $$\frac{\binom{6}{2}\binom{4}{2}\binom{2}{2}}{3!}=25$$
+%façons. En effet, on choisit la première équipe en prenant 2 personnes parmi les 6 qui n'ont pas encore de tâche d'attribuée, puis on choisit la seconde, et finalement la troisième. On doit diviser par 3!, car l'ordre dans lequel les équipes ont été formées n'est pas important, les équipes étant indistinguables. Le nombre de façons d'attribuer les tâches en respectant les conditions est donc de
+%\(13\times 220 \times 84\times 25=6\,006\,000.\)
+%\end{solutionordottedlines}
+%\end{EnvFullwidth}
+\newpage
+\question[12] Calculez la moyenne et l'écart-type de la variable aléatoire $X$, sachant que la fonction génératrice des moments de $X$ est donnée par
+\begin{align*}
+M(t)&=\frac{1}{1-9t^2}.
+\end{align*}
+\newpage
+\question[12] Une boîte contient trente clous de 4\,cm et cinquante clous de 8\,cm. Vous choisissez au hasard quatre clous. S'il y en a un de 4\,cm et trois de 8\,cm, vous les gardez et allez clouer votre planche. Sinon, vous les remettez dans la boîte, et choisissez à nouveau quatre clous au hasard, possiblement ceux que vous avez déjà choisis. Calculez l'espérance du nombre de piges nécessaires pour faire une sélection de clous correspondant à un clou de 4\,cm et trois clous de 8\,cm. \textbf{Justifiez votre raisonnement}.\\
+
+\newpage
+\question Soit $X$ une variable aléatoire dont la loi de distribution est la loi uniforme sur l'intervalle $(-1,1)$. Appelons $C$ le point de coordonnées cartésiennes $(X,0)$. Soit $\overline{ED}$ la corde du cercle de rayon 1 centré à l'origine qui est perpendiculaire à l'axe des $x$ et qui possède $C$ comme point milieu. À l'aide de résultats de géométrie élémentaire, il est facile de montrer que $L$, la longueur de la corde $\overline{ED}$, est égale à $2\sqrt{1-X^2}$ lorsque $X\in(-1,1)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw[->,thick,color=black] (-1.3895597946948364,0.) -- (1.4227880488025861,0.) node[right] {$x$};
+
+
+\draw[->,thick,color=black] (0.,-1.141883952505098) -- (0.,1.4057696041500685) node[above] {$y$};
+
+
+
+\draw[thick] (1,-3pt) -- (1,0) node[below left] {$1$};
+\draw[thick] (-1,-3pt) -- (-1,0) node[below left] {$-1$};
+\draw[thick] (-3pt,1) -- (0,1) node[above left]{$1$};
+\draw[thick] (-3pt,-1) -- (0,-1) node[above left] {$-1$};
+
+\clip(-1.3895597946948364,-1.141883952505098) rectangle (1.4227880488025861,1.4057696041500685);
+\draw[color=qqwuqq,fill=qqwuqq,fill opacity=0.1] (-0.6067675244330725,0.) -- (-0.6067675244330725,0.08773368667025253) -- (-0.694501211103325,0.08773368667025253) -- (-0.694501211103325,0.) -- cycle; 
+\draw[thick](0.,0.) circle (1.cm);
+\draw (-0.694501211103325,0.7194915341934295)-- (-0.694501211103325,-0.7194915341934294);
+
+\draw[fill]  (-0.694501211103325,0.) circle (.5pt);
+\draw[fill]  (-0.6492505829506618,-0.025217620854294617) node[below right] {$C(X,0)$};
+\draw[fill]   (-0.694501211103325,-0.7194915341934294) circle (.5pt);
+\draw[fill]  (-0.6657938055594702,-0.6621310100180864) node[below left] {$D$};
+\draw[fill]   (-0.694501211103325,0.7194915341934295) circle (.5pt);
+\draw[fill]  (-0.7319666959947038,0.7812636186712858) node[above left] {$E$};
+\end{tikzpicture}
+\end{center}
+\begin{parts}
+\part[6] Trouvez $f_X$, la fonction de densité de la variable aléatoire $X$, et $F_X$, sa fonction de répartition. Tracez ensuite le graphe de ces fonctions, en précisant l'échelle des axes.\\
+
+$f_X(x)=\begin{cases}~\\~\\~\\~\\~\\ \end{cases}$\hspace{6cm} $F_X(x)=\begin{cases}~\\~\\~\\~\\~\\ \end{cases}$
+\vfill
+\begin{flushright}
+\begin{tikzpicture}[scale=2.25]
+\draw[step=0.5,black!20,thin] (-1.49,-1.2) grid (1.49,1.39);
+\draw[->,thick,color=black] (-1.5,0.) -- (1.5,0.) node[right] {$x$};
+\draw[->,thick,color=black] (0.,-1.2) -- (0.,1.4) node[above] {$y$};
+
+
+
+%\draw[thick] (1,-1pt) -- (1,0) node[below] {$1$};
+%\draw[thick] (-1,-1pt) -- (-1,0) node[below] {$-1$};
+%\draw[thick] (0.5,-1pt) -- (0.5,0) node[below] {$\frac{1}{2}$};
+%\draw[thick] (-0.5,-1pt) -- (-0.5,0) node[below] {$-\frac{1}{2}$};
+%\draw[thick] (-1pt,1) -- (0,1) node[left]{$1$};
+%\draw[thick] (-1pt,-1) -- (0,-1) node[left] {$-1$};
+%\draw[thick] (-1pt,0.5) -- (0,0.5) node[left]{$\frac{1}{2}$};
+%\draw[thick] (-1pt,-0.5) -- (0,-0.5) node[left] {$-\frac{1}{2}$};
+
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=2.25]
+\draw[step=0.5,black!20,thin] (-1.49,-1.2) grid (1.49,1.39);
+\draw[->,thick,color=black] (-1.5,0.) -- (1.5,0.) node[right] {$x$};
+\draw[->,thick,color=black] (0.,-1.2) -- (0.,1.4) node[above] {$y$};
+
+
+%
+%\draw[thick] (1,-1pt) -- (1,0) node[below] {$1$};
+%\draw[thick] (-1,-1pt) -- (-1,0) node[below] {$-1$};
+%\draw[thick] (0.5,-1pt) -- (0.5,0) node[below] {$\frac{1}{2}$};
+%\draw[thick] (-0.5,-1pt) -- (-0.5,0) node[below] {$-\frac{1}{2}$};
+%\draw[thick] (-1pt,1) -- (0,1) node[left]{$1$};
+%\draw[thick] (-1pt,-1) -- (0,-1) node[left] {$-1$};
+%\draw[thick] (-1pt,0.5) -- (0,0.5) node[left]{$\frac{1}{2}$};
+%\draw[thick] (-1pt,-0.5) -- (0,-0.5) node[left] {$-\frac{1}{2}$};
+
+\end{tikzpicture}
+Graphique de la fonction de densité de $X$\hfill Graphique de la fonction de répartition de $X$
+\end{flushright}
+\newpage
+\part[10] Trouvez l'ensemble des valeurs possibles pour $L$, puis trouvez $F_L$, la fonction de répartition de la variable aléatoire $L$.
+\vfill
+\begin{flushleft}
+$F_L(\ell)=\begin{cases}~\\~\\~\\~\\~\\ \end{cases}$
+\end{flushleft}
+%\begin{EnvFullwidth}
+%\begin{solutionordottedlines}[22cm]
+%Considérons les événements ci-dessous:
+%\begin{align*}
+%C&=\text{Les Canadiens de Montréal ont gagné en prolongation};\\
+%G&=\text{Le gardien partant était Carey Price.}
+%\end{align*}
+%Nous devons calculer $\P[G|C]$. D'après le théorème de Bayes, nous avons que
+%\begin{align*}
+%\P[G|C]&=\frac{\P[C|G]\P[G]}{\P[C|G]\P[G]+\P[C|G\comp]\P[G\comp]}\\
+%&=\frac{3\%\times 80\%}{3\%\times 80\%+4\%\times 20\%}\\
+%&=75\%.\\
+%\end{align*}
+%\end{solutionordottedlines}
+%\end{EnvFullwidth}
+\part[8] Trouvez l'espérance de la variable aléatoire $L$.
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[22cm]
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\end{parts}
+\newpage
+\question Simon joue exactement une partie d'échecs chaque jour avec son père. La probabilité qu'il gagne une partie est de $1/3$.
+\begin{parts}
+\part[6] Déterminez la probabilité que Simon gagne au moins deux parties au cours des 6 prochains jours.
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[10cm]
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\part[6] Quelle est l'espérance du nombre de parties nécessaires qui devront être jouées pour que le père de Simon obtienne sa dixième victoire? \textbf{Justifiez.}
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[8cm]
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\newpage
+\part[6] Simon et son père s'affrontent dans une série 3 de 5. Le gagnant sera donc le premier à remporter 3 parties, et la série sera alors terminée. Quelle est la probabilité que Simon gagne la série?
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[10cm]
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\part[6] Quelle est la probabilité que le père de Simon gagne une série 7 de 13 lors du neuvième match?
+\begin{EnvFullwidth}
+\begin{solutionordottedlines}[10cm]
+\end{solutionordottedlines}
+\end{EnvFullwidth}
+\newpage
+\part[8] Nous sommes le 1$^{\text{er}}$ janvier 2015, qui est un jeudi. Quelle est la probabilité que la première victoire de Simon ait lieu un jeudi? \textbf{On veut la valeur exacte}.
+
+\begin{EnvFullwidth}
+	\begin{solutionordottedlines}[22cm]
+	\end{solutionordottedlines}
+\end{EnvFullwidth}
+\end{parts}
+%\textbf{Sondage si vous avez le temps:} De manière générale, préférez-vous avoir des lignes pour rédiger vos solutions dans un examen, où vous préférez qu'il n'y en ait pas? Encerclez votre préférence.
+%\begin{choices}
+%\choice Lignes pour écrire
+%\choice Aucune ligne\\
+%\end{choices}
+\end{questions}
+\end{document}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<line x1="117.5" y1="157.9" x2="315.3" y2="70.9" stroke="#374151" stroke-width="2" marker-end="url(#fl)"/>
+<text x="208.6" y="105.4" font-size="17" text-anchor="middle" fill="#1f2937">0,9</text>
+<line x1="120.0" y1="170.0" x2="313.0" y2="170.0" stroke="#374151" stroke-width="2" marker-end="url(#fl)"/>
+<text x="215.0" y="159.0" font-size="17" text-anchor="middle" fill="#1f2937">0,8</text>
+<line x1="117.5" y1="182.1" x2="315.3" y2="269.1" stroke="#374151" stroke-width="2" marker-end="url(#fl)"/>
+<text x="208.6" y="244.6" font-size="17" text-anchor="middle" fill="#1f2937">0,85</text>
+<line x1="363.8" y1="70.5" x2="561.6" y2="157.5" stroke="#374151" stroke-width="2" marker-end="url(#fl)"/>
+<text x="471.4" y="105.4" font-size="17" text-anchor="middle" fill="#1f2937">0,95</text>
+<line x1="366.0" y1="170.0" x2="559.0" y2="170.0" stroke="#374151" stroke-width="2" marker-end="url(#fl)"/>
+<text x="465.0" y="159.0" font-size="17" text-anchor="middle" fill="#1f2937">0,9</text>
+<line x1="363.8" y1="269.5" x2="561.6" y2="182.5" stroke="#374151" stroke-width="2" marker-end="url(#fl)"/>
+<text x="471.4" y="244.6" font-size="17" text-anchor="middle" fill="#1f2937">0,85</text>
+<circle cx="90" cy="170" r="28" fill="white" stroke="#1f2937" stroke-width="2"/>
+<text x="90" y="176" font-size="18" font-style="italic" text-anchor="middle" fill="#1f2937">A</text>
+<circle cx="340" cy="60" r="24" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<text x="340" y="66" font-size="18" font-style="italic" text-anchor="middle" fill="#1f2937">R₁</text>
+<circle cx="340" cy="170" r="24" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<text x="340" y="176" font-size="18" font-style="italic" text-anchor="middle" fill="#1f2937">R₂</text>
+<circle cx="340" cy="280" r="24" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<text x="340" y="286" font-size="18" font-style="italic" text-anchor="middle" fill="#1f2937">R₃</text>
+<circle cx="590" cy="170" r="28" fill="white" stroke="#1f2937" stroke-width="2"/>
+<text x="590" y="176" font-size="18" font-style="italic" text-anchor="middle" fill="#1f2937">B</text>
+</svg>
