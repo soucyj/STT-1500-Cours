@@ -1,11 +1,11 @@
 -- ═══════════════════════════════════════════════════════════════════════
 --  solutions.lua — contenu publié à partir d'une date et d'une heure
 --
---  1. Une page entière (les questions d'un laboratoire), dans l'en-tête :
+--  1. Une page entière (les questions d'une séance de travaux pratiques), dans l'en-tête :
 --       disponible: "2026-12-05 08:00"
 --     Avant ce moment, la page n'affiche que « Disponible le 5 décembre
 --     2026 à 8 h ». Le titre et la description restent visibles (liste
---     des laboratoires).
+--     des travaux pratiques).
 --
 --  2. Une solution, dans le texte :
 --       ::: {.corrige date="2026-12-05 18:00"}
@@ -24,7 +24,7 @@
 --  3. Le calendrier de publication _publication.yml (racine du dépôt, non
 --     publié sur le site) fixe ces moments sans toucher aux pages :
 --     diapositives, exercices et solutions de chaque module ; énoncé et
---     solution de chaque laboratoire. Une date donnée dans l'en-tête d'une
+--     solution de chaque séance de travaux pratiques. Une date donnée dans l'en-tête d'une
 --     page l'emporte sur _publication.yml.
 --
 --  Dates : "AAAA-MM-JJ" (minuit) ou "AAAA-MM-JJ HH:MM", heure de Québec.
@@ -95,13 +95,13 @@ local function champ(t, ...)
   return pandoc.utils.stringify(t)
 end
 
--- "veille 08:00" / "jour 10:30" (relatifs à la date du labo) ou date fixe
-local function resoudre(regle, date_labo)
+-- "veille 08:00" / "jour 10:30" (relatifs à la date du TP) ou date fixe
+local function resoudre(regle, date_tp)
   if not regle then return nil end
   local quand, heure = regle:match("^%s*(%a+)%s+(%d%d?:%d%d)%s*$")
   if quand == "veille" or quand == "jour" then
-    local a, m, j = date_labo:match("^%s*(%d%d%d%d)-(%d%d)-(%d%d)")
-    if not a then error("Date de laboratoire invalide : " .. date_labo) end
+    local a, m, j = date_tp:match("^%s*(%d%d%d%d)-(%d%d)-(%d%d)")
+    if not a then error("Date de TP invalide : " .. date_tp) end
     local decalage = (quand == "veille") and -1 or 0
     local t = os.time({ year = tonumber(a), month = tonumber(m),
       day = tonumber(j) + decalage, hour = 12 })
@@ -120,7 +120,7 @@ local function section_page()
   local fichier = (quarto.doc.input_file or ""):gsub("\\", "/")
   return fichier:match("/(exercices)/[^/]+$")
       or fichier:match("/(presentations)/[^/]+$")
-      or fichier:match("/(laboratoires)/[^/]+$")
+      or fichier:match("/(travaux%-pratiques)/[^/]+$")
 end
 
 local function lien_pdf_retenu(date_texte)
@@ -175,13 +175,13 @@ function Pandoc(doc)
     if section == "exercices" then
       enonce = champ(pub, "modules", n, "exercices")
       solution = champ(pub, "modules", n, "solutions")
-    elseif section == "laboratoires" then
-      local date_labo = champ(pub, "laboratoires", n, "date")
-      if date_labo then
-        enonce = resoudre(champ(pub, "laboratoires", n, "enonce")
-          or champ(pub, "defauts", "laboratoires", "enonce"), date_labo)
-        solution = resoudre(champ(pub, "laboratoires", n, "solution")
-          or champ(pub, "defauts", "laboratoires", "solution"), date_labo)
+    elseif section == "travaux-pratiques" then
+      local date_tp = champ(pub, "travaux_pratiques", n, "date")
+      if date_tp then
+        enonce = resoudre(champ(pub, "travaux_pratiques", n, "enonce")
+          or champ(pub, "defauts", "travaux_pratiques", "enonce"), date_tp)
+        solution = resoudre(champ(pub, "travaux_pratiques", n, "solution")
+          or champ(pub, "defauts", "travaux_pratiques", "solution"), date_tp)
       end
     elseif section == "presentations" then
       local diapos = champ(pub, "modules", n, "diapositives")

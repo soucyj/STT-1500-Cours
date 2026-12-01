@@ -1,5 +1,5 @@
 ---
-title: "Laboratoires"
+title: "Travaux pratiques"
 toc: false
 listing:
   contents: "*.qmd"
@@ -8,12 +8,12 @@ listing:
   fields: [numero, title, description]
   field-display-names:
     numero: "No"
-    title: "Laboratoire"
+    title: "Travaux pratiques"
     description: "En bref"
   sort-ui: false
   filter-ui: false
 ---
 
-Les laboratoires se font en classe, en équipe de deux. L'énoncé de
-chaque laboratoire est publié la veille, et ses solutions le jour même,
+Les travaux pratiques (TP) se font en classe, en équipe de deux.
+L'énoncé de chaque TP est publié la veille, et ses solutions le jour même,
 à la fin de la matinée.

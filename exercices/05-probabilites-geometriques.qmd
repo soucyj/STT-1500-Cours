@@ -364,7 +364,6 @@ b) $\mathbb{P}(M>500)=0{,}3\cdot\frac{500}{1\,000}=0{,}15$.
 c) $\mathbb{P}(M=0)=0{,}7>0$ : avec une densité, chaque point aurait
    probabilité nulle. Par ailleurs, les montants positifs forment un
    continuum dont chaque valeur a probabilité nulle : la loi n'est donc
-   pas discrète. C'est un mélange (au sens de l'exercice 8 du module 04)
-   d'une loi discrète et d'une loi à densité, comme pour le feu de
-   circulation vu en classe.
+   pas discrète. C'est un mélange d'une loi discrète et d'une loi à
+   densité, comme pour le feu de circulation vu en classe.
 :::

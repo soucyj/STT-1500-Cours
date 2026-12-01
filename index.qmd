@@ -5,7 +5,7 @@ toc: false
 
 Bienvenue sur le site du cours. Vous y trouverez le
 calendrier, les présentations des cours magistraux, des séries
-d'exercices avec solutions et les laboratoires.
+d'exercices avec solutions et les travaux pratiques.
 
 ## Accès rapide
 
@@ -28,18 +28,18 @@ Une série d'exercices par module, avec les solutions à déplier.
 [Voir les exercices](exercices/index.qmd){.bouton}
 :::
 
-::: {.carte .labo}
-Laboratoires
+::: {.carte .tp}
+Travaux pratiques
 
-Les activités en laboratoire : consignes, fichiers et solutions.
+Les séances de travaux pratiques : consignes, fichiers et solutions.
 
-[Voir les laboratoires](laboratoires/index.qmd){.bouton}
+[Voir les travaux pratiques](travaux-pratiques/index.qmd){.bouton}
 :::
 
 ::: {.carte}
 Calendrier
 
-Le déroulement de la session : cours, laboratoires et examens.
+Le déroulement de la session : cours, travaux pratiques et examens.
 
 [Calendrier](calendrier.qmd){.bouton}
 :::

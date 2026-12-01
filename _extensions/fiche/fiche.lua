@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════
---  fiche.lua — prépare une série d'exercices ou un laboratoire pour le
+--  fiche.lua — prépare une série d'exercices ou un TP pour le
 --  PDF tablette
 --
 --  - retire les solutions (.corrige) et les avis « Solution : disponible
@@ -8,7 +8,7 @@
 --    défaut, la description de l'en-tête) ;
 --  - exercices : chaque « ### Exercice n » commence une nouvelle page,
 --    coiffée du nom de la section (## …) dont il fait partie ;
---  - laboratoires (pas de ### ) : chaque « ## … » (Déroulement,
+--  - travaux pratiques (pas de ### ) : chaque « ## … » (Déroulement,
 --    Problème 1…) commence une nouvelle page ;
 --  - les liens deviennent du texte simple (ils pointent vers le site).
 -- ═══════════════════════════════════════════════════════════════════════
@@ -87,11 +87,11 @@ function Pandoc(doc)
     doc.meta.intro = pandoc.MetaBlocks(intro)
   end
 
-  -- Étiquette : « Module 01 · Exercices » ou « Laboratoire 1 »
+  -- Étiquette : « Module 01 · Exercices » ou « Travaux pratiques 1 »
   local fichier = (quarto.doc.input_file or ""):gsub("\\", "/")
   local n = doc.meta.numero and tonumber(pandoc.utils.stringify(doc.meta.numero))
-  if fichier:match("/laboratoires/[^/]+$") then
-    doc.meta.etiquette = "Laboratoire" .. (n and (" " .. n) or "")
+  if fichier:match("/travaux%-pratiques/[^/]+$") then
+    doc.meta.etiquette = "Travaux pratiques" .. (n and (" " .. n) or "")
   elseif n then
     doc.meta.etiquette = string.format("Module %02d · Exercices", n)
   else

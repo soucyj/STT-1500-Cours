@@ -1,363 +1,224 @@
 ---
 title: "Fondements"
 subtitle: "Module 04"
-description: "Tribus, boréliens, axiomes de Kolmogorov et leurs conséquences, continuité des probabilités."
+description: "Tribus (cas fini, dénombrable et boréliens), axiomes de Kolmogorov, continuité des probabilités."
 numero: "04"
 format:
   html: default
   fiche-typst: default
 ---
 
-Cette série demande surtout de *justifier* : vérifier qu'une famille est
-une tribu, déduire une propriété des axiomes, passer à la limite le long
-d'une suite monotone d'événements. Dans chaque démonstration, indiquez
-quel axiome ou quelle propriété vous utilisez.
+Cette série suit les diapositives du module : reconnaître une tribu,
+écrire des événements comme sous-ensembles de $\Omega$, vérifier les
+axiomes de Kolmogorov et passer à la limite le long d'une suite
+d'événements. Dans chaque justification, indiquez quel axiome ou quelle
+propriété vous utilisez.
 
-Les sommes de séries géométriques sont utiles :
-$\displaystyle\sum_{k=0}^\infty r^k=\frac{1}{1-r}$ pour $|r|<1$.
+La somme d'une série géométrique est utile :
+$\displaystyle\sum_{k=1}^\infty r^k=\frac{r}{1-r}$ pour $|r|<1$.
 
 ## Tribus
 
 ### Exercice 1
 
-Soit $\Omega=\{1,2,3,4\}$. Lesquelles des familles suivantes sont des
-tribus sur $\Omega$ ? Justifiez.
+Soit $\Omega=\{1,2,3,4\}$. Dites si chacune des familles suivantes est
+une tribu sur $\Omega$, en justifiant votre réponse.
 
 a) $\{\emptyset,\{1\},\{2,3,4\},\Omega\}$
 b) $\{\emptyset,\{1\},\{2\},\Omega\}$
 c) $\{\emptyset,\{1,2\},\{3,4\},\Omega\}$
-d) $\{\emptyset,\{1\},\{1,2\},\{3,4\},\{2,3,4\},\Omega\}$
 
 ::: {.corrige}
 Sur un ensemble fini, il suffit de vérifier que la famille contient
-$\Omega$ et qu'elle est stable par complément et par union de deux
-éléments.
+$\Omega$, qu'elle contient le complément de chacun de ses éléments et
+l'union de deux quelconques de ses éléments.
 
-a) Oui : c'est la tribu $\{\emptyset,A,A^c,\Omega\}$ avec $A=\{1\}$.
-b) Non : $\{1\}^c=\{2,3,4\}$ n'est pas dans la famille (et
-   $\{1\}\cup\{2\}=\{1,2\}$ non plus).
-c) Oui : c'est la tribu $\{\emptyset,A,A^c,\Omega\}$ avec $A=\{1,2\}$.
-d) Non : $\{1\}\cup\{3,4\}=\{1,3,4\}$ n'est pas dans la famille.
+a) Oui. Elle contient $\Omega$ ; les compléments sont
+   $\Omega^c=\emptyset$ et $\{1\}^c=\{2,3,4\}$, qui sont dans la famille ;
+   toute union de deux éléments redonne un élément de la famille (par
+   exemple $\{1\}\cup\{2,3,4\}=\Omega$).
+b) Non : $\{1\}^c=\{2,3,4\}$ n'est pas dans la famille.
+c) Oui, pour les mêmes raisons qu'en a), avec $\{1,2\}$ à la place de
+   $\{1\}$.
 :::
 
 ### Exercice 2
 
-Soit $\Omega=\{1,2,3,4\}$.
+On observe un titre boursier pendant trois séances : à chaque séance,
+il monte ($H$) ou il baisse ($B$). On prend $\mathcal{F}=\mathcal{P}(\Omega)$.
 
-a) Déterminez la plus petite tribu contenant les événements $\{1\}$ et
-   $\{2\}$.
-b) Combien cette tribu a-t-elle d'éléments ?
+a) Énumérez les éléments de $\Omega$.
+b) Combien d'événements la tribu $\mathcal{P}(\Omega)$ contient-elle ?
+c) Écrivez l'événement « le titre monte exactement deux fois » comme
+   sous-ensemble de $\Omega$.
+d) Écrivez l'événement « le titre ne monte jamais » comme sous-ensemble
+   de $\Omega$.
 
 ::: {.corrige}
-a) La tribu doit contenir $\{1\}$, $\{2\}$ et donc
-   $\{1\}^c\cap\{2\}^c=\{3,4\}$. Ces trois ensembles forment une
-   partition de $\Omega$. Toute union de certains d'entre eux doit être
-   dans la tribu, et la famille de ces unions est bien une tribu :
-   $$\{\emptyset,\{1\},\{2\},\{3,4\},\{1,2\},\{1,3,4\},\{2,3,4\},\Omega\}.$$
-b) Elle a $2^3=8$ éléments, un par choix de blocs de la partition.
+a) $\Omega=\{HHH,HHB,HBH,BHH,HBB,BHB,BBH,BBB\}$, soit 8 résultats.
+b) $2^8=256$ événements.
+c) $\{HHB,HBH,BHH\}$.
+d) $\{BBB\}$.
 :::
 
 ### Exercice 3
 
-Soit $\{E_1,\dots,E_n\}$ une partition d'un ensemble $\Omega$.
+On lance une pièce de monnaie jusqu'à l'obtention du premier pile et on
+note le nombre de lancers effectués. Ainsi $\Omega=\mathbb{N}^*=\{1,2,3,\dots\}$
+et $\mathcal{F}=\mathcal{P}(\Omega)$.
 
-a) Montrez que la famille $\mathcal{T}$ de toutes les unions de certains
-   des $E_i$ (y compris l'union vide, $\emptyset$) est une tribu.
-b) Combien d'éléments contient-elle ?
+a) Écrivez l'événement « le premier pile survient au plus tard au
+   troisième lancer » comme sous-ensemble de $\Omega$.
+b) Écrivez l'événement « le premier pile survient après le troisième
+   lancer » comme complément de l'événement de a).
+c) Écrivez l'événement « le nombre de lancers est un multiple de 3 »
+   comme une union de singletons.
 
 ::: {.corrige}
-a) Pour $I\subseteq\{1,\dots,n\}$, posons $E_I=\bigcup_{i\in I}E_i$.
-   Alors $\Omega=E_{\{1,\dots,n\}}\in\mathcal{T}$. Le complément de
-   $E_I$ est $E_{I^c}$, car les $E_i$ forment une partition. Une union
-   (même dénombrable) d'ensembles $E_{I_1},E_{I_2},\dots$ est $E_I$ avec
-   $I=\bigcup_kI_k$.
-b) Les $E_i$ étant non vides et disjoints, deux sous-ensembles $I\neq J$
-   donnent $E_I\neq E_J$. Il y a donc autant d'éléments que de
-   sous-ensembles de $\{1,\dots,n\}$, soit $2^n$.
+a) $\{1,2,3\}$.
+b) $\{1,2,3\}^c=\{4,5,6,\dots\}$.
+c) $\{3,6,9,\dots\}=\displaystyle\bigcup_{k=1}^{\infty}\{3k\}$. C'est une
+   union infinie : il faut que la tribu soit stable par union d'une
+   suite d'événements pour que cet ensemble soit un événement.
 :::
 
 ### Exercice 4
 
-Soit $\mathcal{T}$ une tribu sur $\Omega$ et $A,B\in\mathcal{T}$. Montrez,
-en n'utilisant que la définition d'une tribu et les propriétés vues en
-classe, que
+On note $x$ le rendement d'un titre sur une journée, en pourcentage :
+$\Omega=\mathbb{R}$, muni de la tribu des boréliens. Écrivez chacun des
+événements suivants comme un intervalle, une union d'intervalles ou le
+complément d'un intervalle.
 
-a) $A\setminus B\in\mathcal{T}$ ;
-b) $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)\in\mathcal{T}$ ;
-c) si $A_1,A_2,\ldots\in\mathcal{T}$, l'ensemble des $\omega$ qui
-   appartiennent à *tous les $A_n$ sauf peut-être $A_1$* est dans
-   $\mathcal{T}$.
-
-::: {.corrige}
-a) $A\setminus B=A\cap B^c$. On a $B^c\in\mathcal{T}$ (complément), et
-   une intersection de deux éléments d'une tribu est dans la tribu.
-b) Par a), $A\setminus B$ et $B\setminus A$ sont dans $\mathcal{T}$, et
-   leur union aussi.
-c) Cet ensemble est $\bigcap_{n\ge2}A_n$, une intersection dénombrable
-   d'éléments de $\mathcal{T}$, donc un élément de $\mathcal{T}$.
-:::
-
-### Exercice 5
-
-Soit $\Omega=\mathbb{N}$ et soit $\mathcal{C}$ la famille des
-sous-ensembles $A\subseteq\mathbb{N}$ tels que $A$ est fini ou $A^c$ est
-fini.
-
-a) Montrez que $\mathcal{C}$ contient $\Omega$, est stable par
-   complément et est stable par union de *deux* ensembles.
-b) Montrez que $\mathcal{C}$ n'est pas une tribu.
+a) Le rendement est positif ou nul.
+b) Le rendement est compris entre $-2\,\%$ et $2\,\%$, bornes incluses.
+c) Le rendement dépasse $2\,\%$ en valeur absolue.
+d) Le rendement n'est pas nul.
 
 ::: {.corrige}
-a) $\Omega^c=\emptyset$ est fini, donc $\Omega\in\mathcal{C}$. La
-   définition est symétrique en $A$ et $A^c$, donc $\mathcal{C}$ est
-   stable par complément. Pour $A,B\in\mathcal{C}$ : si $A$ et $B$ sont
-   finis, $A\cup B$ l'est. Sinon, l'un d'eux, disons $A$, a un
-   complément fini, et $(A\cup B)^c\subseteq A^c$ est fini.
-b) Chaque singleton $\{2k\}$ est fini, donc dans $\mathcal{C}$. Mais
-   $\bigcup_{k\ge0}\{2k\}$ est l'ensemble des nombres pairs, qui n'est
-   pas fini et dont le complément (les impairs) n'est pas fini. La
-   famille n'est pas stable par union dénombrable.
+a) $[0,+\infty[$.
+b) $[-2,2]$.
+c) $]-\infty,-2[\;\cup\;]2,+\infty[$, qui est aussi le complément
+   $[-2,2]^c$ de l'événement de b).
+d) $\{0\}^c=]-\infty,0[\;\cup\;]0,+\infty[$, où $\{0\}=[0,0]$.
 
-C'est précisément ce qui distingue une tribu d'une famille stable par
-opérations *finies* seulement.
-:::
-
-### Exercice 6
-
-Montrez que les ensembles suivants sont des boréliens, en les obtenant à
-partir d'intervalles par complément, union dénombrable ou intersection
-dénombrable.
-
-a) $[a,b[$ ;
-b) $]a,+\infty[$ ;
-c) $\mathbb{N}$ ;
-d) $\{1/n : n\in\mathbb{N}^*\}$ ;
-e) $[0{,}3\,;0{,}4[\;\cup\;\bigl([0,1]\setminus\mathbb{Q}\bigr)$, soit
-   les nombres de $[0,1]$ qui commencent par $0{,}3$ ou qui sont
-   irrationnels.
-
-::: {.corrige}
-a) $[a,b[=[a,b]\setminus\{b\}=[a,b]\cap\{b\}^c$, et $\{b\}=[b,b]$ est un
-   intervalle. On peut aussi écrire $[a,b[=\bigcup_{n\ge1}[a,b-\frac1n]$
-   (pour $b-\frac1n\ge a$).
-b) $]a,+\infty[=\bigcup_{n\ge1}]a,a+n[$.
-c) $\mathbb{N}=\bigcup_{k\ge0}\{k\}$, union dénombrable de points.
-d) Même raisonnement : union dénombrable des points $\{1/n\}$.
-e) $[0{,}3\,;0{,}4[$ est un borélien par a). L'ensemble des irrationnels
-   de $[0,1]$ est $[0,1]\setminus\mathbb{Q}$, et $\mathbb{Q}$ est un
-   borélien (union dénombrable de points). L'union de deux boréliens
-   est un borélien.
+Ce sont tous des boréliens.
 :::
 
 ## Axiomes de Kolmogorov
 
-### Exercice 7
+### Exercice 5
 
-Soit $\Omega=\{a,b,c\}$ et $\mathcal{T}=\mathcal{P}(\Omega)$. Pour chacune
-des fonctions suivantes, dites si c'est une mesure de probabilité.
+Soit $\Omega=\{a,b,c\}$ et $\mathcal{F}=\mathcal{P}(\Omega)$. Dites si
+chacune des fonctions suivantes est une mesure de probabilité, en
+justifiant votre réponse.
 
-a) $Q_1(A)=|A|/3$.
+a) $Q_1(A)=|A|/3$, où $|A|$ est le nombre d'éléments de $A$.
 b) $Q_2(A)=1$ si $A\neq\emptyset$, et $Q_2(\emptyset)=0$.
 c) $Q_3(A)=1$ si $a\in A$, et $Q_3(A)=0$ sinon.
 
 ::: {.corrige}
-Sur un ensemble fini, la $\sigma$-additivité se ramène à l'additivité
-finie (seul un nombre fini des $A_k$ peuvent être non vides).
+Sur un ensemble fini, la $\sigma$-additivité revient à l'additivité :
+la probabilité d'une union d'événements incompatibles est la somme de
+leurs probabilités.
 
-a) Oui : c'est la probabilité uniforme, de poids $1/3$.
+a) Oui : c'est la probabilité uniforme, avec les poids $1/3$.
 b) Non : $Q_2\ge0$ et $Q_2(\Omega)=1$, mais
-   $Q_2(\{a,b\})=1\neq Q_2(\{a\})+Q_2(\{b\})=2$.
+   $Q_2(\{a,b\})=1$ alors que $Q_2(\{a\})+Q_2(\{b\})=2$.
 c) Oui : c'est la probabilité donnée par les poids $p(a)=1$ et
    $p(b)=p(c)=0$. Elle décrit une expérience dont le résultat est
    toujours $a$.
 :::
 
-### Exercice 8
+### Exercice 6
 
-Soit $\mathbb{P}_1$, $\mathbb{P}_2$ et $\mathbb{P}_3$ trois mesures de
-probabilité sur $(\Omega,\mathcal{T})$, et $w_1,w_2,w_3\ge0$ des poids
-tels que $w_1+w_2+w_3=1$. Montrez que
-$$Q=w_1\,\mathbb{P}_1+w_2\,\mathbb{P}_2+w_3\,\mathbb{P}_3$$
-est une mesure de probabilité.
+Soit $A$ et $B$ deux événements tels que $A\subseteq B$. À partir des
+axiomes de Kolmogorov, démontrez les propriétés suivantes.
 
-*Interprétation : on commence par un tirage qui donne $i$ avec
-probabilité $w_i$ (par exemple, un dé : 1 ou 2 donne $i=1$, 3 donne
-$i=2$, 4, 5 ou 6 donne $i=3$) ; on réalise ensuite l'expérience décrite
-par $\mathbb{P}_i$. On parle d'un mélange. L'exemple du feu de
-circulation (module 05) est de ce type.*
+a) $\mathbb{P}(B\setminus A)=\mathbb{P}(B)-\mathbb{P}(A)$.
+   *Indice : $B=A\cup(B\setminus A)$.*
+b) $\mathbb{P}(A)\le\mathbb{P}(B)$.
+c) $\mathbb{P}(A)\le1$, pour tout événement $A$.
 
 ::: {.corrige}
-1. $Q(A)=\sum_iw_i\,\mathbb{P}_i(A)\ge0$, car chaque terme est un produit
-   de nombres positifs.
-2. $Q(\Omega)=w_1+w_2+w_3=1$.
-3. Si les $A_k$ sont deux à deux incompatibles,
-   $$Q\Bigl(\bigcup_kA_k\Bigr)=\sum_{i=1}^3w_i\sum_k\mathbb{P}_i(A_k)=\sum_k\sum_{i=1}^3w_i\,\mathbb{P}_i(A_k)=\sum_kQ(A_k),$$
-   en utilisant la $\sigma$-additivité de chaque $\mathbb{P}_i$ (on peut
-   additionner terme à terme un nombre fini de séries convergentes).
+a) $A$ et $B\setminus A$ sont incompatibles et leur union est $B$. Par
+   additivité, $\mathbb{P}(B)=\mathbb{P}(A)+\mathbb{P}(B\setminus A)$.
+b) Par a) et l'axiome 1,
+   $\mathbb{P}(B)-\mathbb{P}(A)=\mathbb{P}(B\setminus A)\ge0$.
+c) On applique b) avec $B=\Omega$, puis l'axiome 2 :
+   $\mathbb{P}(A)\le\mathbb{P}(\Omega)=1$.
 :::
 
-### Exercice 9
-
-Soit $(\Omega,\mathcal{T},\mathbb{P})$ un espace probabilisé et
-$B\in\mathcal{T}$ tel que $\mathbb{P}(B)>0$. Montrez que
-$Q(A)=\mathbb{P}(A\mid B)$ définit une mesure de probabilité sur
-$(\Omega,\mathcal{T})$.
-
-::: {.corrige}
-1. $Q(A)=\mathbb{P}(A\cap B)/\mathbb{P}(B)\ge0$.
-2. $Q(\Omega)=\mathbb{P}(B)/\mathbb{P}(B)=1$.
-3. Si les $A_k$ sont deux à deux incompatibles, les $A_k\cap B$ le sont
-   aussi, et $\bigl(\bigcup_kA_k\bigr)\cap B=\bigcup_k(A_k\cap B)$. Par
-   $\sigma$-additivité de $\mathbb{P}$,
-   $$Q\Bigl(\bigcup_kA_k\Bigr)=\frac{\sum_k\mathbb{P}(A_k\cap B)}{\mathbb{P}(B)}=\sum_kQ(A_k).$$
-
-Conséquence : toutes les propriétés d'une probabilité (complément,
-union, Boole, etc.) valent pour les probabilités conditionnelles.
-:::
-
-### Exercice 10
-
-À partir des axiomes de Kolmogorov et de l'additivité finie, démontrez
-que pour tous $A,B\in\mathcal{T}$ :
-
-a) si $A\subseteq B$, alors $\mathbb{P}(B\setminus A)=\mathbb{P}(B)-\mathbb{P}(A)$
-   et $\mathbb{P}(A)\le\mathbb{P}(B)$ ;
-b) $\mathbb{P}(A)\le1$ ;
-c) $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$.
-
-::: {.corrige}
-a) $B=A\cup(B\setminus A)$, union de deux événements incompatibles (et
-   $B\setminus A\in\mathcal{T}$ par l'exercice 4). Par additivité,
-   $\mathbb{P}(B)=\mathbb{P}(A)+\mathbb{P}(B\setminus A)$. Comme
-   $\mathbb{P}(B\setminus A)\ge0$ (axiome 1), on obtient
-   $\mathbb{P}(A)\le\mathbb{P}(B)$.
-b) On applique a) avec $B=\Omega$ et l'axiome 2.
-c) $A\cup B=A\cup(B\setminus(A\cap B))$, union incompatible, et
-   $A\cap B\subseteq B$. Par additivité puis par a),
-   $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)$.
-:::
-
-### Exercice 11
+### Exercice 7
 
 Soit $\Omega=\mathbb{N}^*=\{1,2,3,\dots\}$, avec les poids
 $p(n)=c\,(2/3)^n$.
 
 a) Déterminez la constante $c$.
-b) Calculez $\mathbb{P}(\{n : n\ge k\})$ pour $k\in\mathbb{N}^*$.
+b) Calculez $\mathbb{P}(\{1,2,3\})$.
 c) Calculez la probabilité que le résultat soit pair.
 
 ::: {.corrige}
-a) $\sum_{n\ge1}(2/3)^n=\dfrac{2/3}{1-2/3}=2$, donc $c=1/2$.
-b) $\displaystyle\sum_{n\ge k}\frac12\Bigl(\frac23\Bigr)^n=\frac12\cdot\frac{(2/3)^k}{1/3}=\Bigl(\frac23\Bigr)^{k-1}$.
-   Pour $k=1$, on retrouve bien 1.
-c) $\displaystyle\sum_{j\ge1}\frac12\Bigl(\frac23\Bigr)^{2j}=\frac12\cdot\frac{4/9}{1-4/9}=\frac12\cdot\frac45=\frac25$.
+a) Il faut $\sum_{n\ge1}c\,(2/3)^n=1$. Or
+   $\sum_{n\ge1}(2/3)^n=\dfrac{2/3}{1-2/3}=2$, donc $c=1/2$.
+b) $\frac12\Bigl(\frac23+\frac49+\frac{8}{27}\Bigr)=\frac12\cdot\frac{38}{27}=\frac{19}{27}$.
+c) L'événement est $\bigcup_{k\ge1}\{2k\}$. Par $\sigma$-additivité,
+   $$\sum_{k\ge1}\frac12\Bigl(\frac23\Bigr)^{2k}=\frac12\sum_{k\ge1}\Bigl(\frac49\Bigr)^{k}=\frac12\cdot\frac{4/9}{1-4/9}=\frac12\cdot\frac45=\frac25.$$
 :::
 
-### Exercice 12
+### Exercice 8
 
-Peut-on choisir un entier positif « au hasard », de façon que tous les
-entiers aient la même probabilité ? Plus précisément, montrez qu'il
-n'existe aucune mesure de probabilité sur $(\mathbb{N},\mathcal{P}(\mathbb{N}))$
-telle que $\mathbb{P}(\{n\})$ soit la même pour tous les $n$.
+Soit $B$ un événement tel que $\mathbb{P}(B)>0$. On pose
+$Q(A)=\mathbb{P}(A\mid B)=\mathbb{P}(A\cap B)/\mathbb{P}(B)$ pour tout
+événement $A$. On veut montrer que $Q$ est une mesure de probabilité.
+
+a) Vérifiez que $Q(A)\ge0$ pour tout événement $A$.
+b) Vérifiez que $Q(\Omega)=1$.
+c) Vérifiez la $\sigma$-additivité de $Q$.
+   *Indice : si les $A_k$ sont deux à deux incompatibles, les
+   $A_k\cap B$ le sont aussi, et
+   $\bigl(\bigcup_kA_k\bigr)\cap B=\bigcup_k(A_k\cap B)$.*
 
 ::: {.corrige}
-Supposons que $\mathbb{P}(\{n\})=c$ pour tout $n$. Par
-$\sigma$-additivité,
-$$1=\mathbb{P}(\mathbb{N})=\sum_{n=0}^\infty c,$$
-qui vaut $0$ si $c=0$ et $+\infty$ si $c>0$. Aucune valeur ne convient.
-Il n'y a donc pas d'analogue de l'équiprobabilité sur un ensemble infini
-dénombrable.
+a) $\mathbb{P}(A\cap B)\ge0$ (axiome 1) et $\mathbb{P}(B)>0$, donc
+   $Q(A)\ge0$.
+b) $Q(\Omega)=\mathbb{P}(\Omega\cap B)/\mathbb{P}(B)=\mathbb{P}(B)/\mathbb{P}(B)=1$.
+c) Par l'indice et la $\sigma$-additivité de $\mathbb{P}$,
+   $$Q\Bigl(\bigcup_kA_k\Bigr)=\frac{\mathbb{P}\bigl(\bigcup_k(A_k\cap B)\bigr)}{\mathbb{P}(B)}=\frac{\sum_k\mathbb{P}(A_k\cap B)}{\mathbb{P}(B)}=\sum_kQ(A_k).$$
+
+Conséquence : toutes les règles de calcul (complément, union, Boole,
+etc.) valent aussi pour les probabilités conditionnelles.
 :::
 
 ## Continuité des probabilités
 
-### Exercice 13
+### Exercice 9
 
 On tire indéfiniment une carte d'un jeu ordinaire de 52 cartes, en la
 remettant dans le jeu après chaque tirage. Les tirages sont
-indépendants.
-
-a) À l'aide de la continuité des probabilités, montrez que la
-   probabilité de ne jamais tirer d'as vaut 0.
-b) Calculez la probabilité que le premier as apparaisse à un tirage de
-   rang pair.
+indépendants. À l'aide de la continuité des probabilités, montrez que la
+probabilité de ne jamais tirer d'as vaut 0.
 
 ::: {.corrige}
-Chaque tirage donne un as avec probabilité $4/52=1/13$.
-
-a) Soit $A_n$ l'événement « aucun as lors des $n$ premiers tirages ».
-   Alors $\mathbb{P}(A_n)=(12/13)^n$, la suite est décroissante et
-   $\bigcap_nA_n$ est l'événement « jamais d'as ». Par continuité,
-   sa probabilité est $\lim_n(12/13)^n=0$.
-b) Le premier as apparaît au tirage $m$ avec probabilité
-   $(12/13)^{m-1}(1/13)$. Ces événements sont incompatibles, donc
-   $$\sum_{k\ge1}\Bigl(\frac{12}{13}\Bigr)^{2k-1}\frac1{13}=\frac{1}{13}\cdot\frac{12}{13}\cdot\frac{1}{1-144/169}=\frac{12}{169}\cdot\frac{169}{25}=\frac{12}{25}.$$
-   Comme la probabilité de ne jamais tirer d'as est nulle, le rang est
-   impair avec probabilité $13/25$.
+Chaque tirage donne un as avec probabilité $4/52=1/13$. Soit $A_n$
+l'événement « aucun as lors des $n$ premiers tirages ». Alors
+$\mathbb{P}(A_n)=(12/13)^n$. La suite $A_1\supseteq A_2\supseteq\cdots$
+est décroissante, et son intersection est l'événement « jamais d'as ».
+Par continuité, sa probabilité est $\lim_{n\to\infty}(12/13)^n=0$.
 :::
 
-### Exercice 14
-
-On choisit un nombre au hasard dans $[0,1]$ : $\mathbb{P}$ est une mesure
-de probabilité sur $(\mathbb{R},\mathcal{B})$ telle que
-$\mathbb{P}([a,b])=b-a$ pour $0\le a\le b\le1$.
-
-a) À l'aide d'une suite croissante d'intervalles fermés, montrez que
-   $\mathbb{P}(]0,\frac13])=\frac13$.
-b) Soit $D$ l'ensemble des nombres de $[0,1]$ qui ont un développement
-   décimal fini (comme $0{,}25$ ou $0{,}375$). Montrez que
-   $\mathbb{P}(D)=0$, en utilisant le fait que $\mathbb{P}(\{x\})=0$ pour
-   tout $x$.
-c) Quelle est la probabilité de choisir un nombre dont le développement
-   décimal est infini ?
-
-::: {.corrige}
-a) $A_n=[\frac1n,\frac13]$ (pour $n\ge3$) est une suite croissante dont
-   l'union est $]0,\frac13]$. Par continuité,
-   $\mathbb{P}(]0,\frac13])=\lim_n(\frac13-\frac1n)=\frac13$.
-b) $D$ est l'ensemble des nombres $k/10^n$ avec $n\ge0$ et
-   $0\le k\le10^n$ : c'est une union dénombrable d'ensembles finis, donc
-   un ensemble dénombrable $\{d_1,d_2,\dots\}$. Par
-   $\sigma$-additivité,
-   $\mathbb{P}(D)=\sum_k\mathbb{P}(\{d_k\})=0$.
-c) Par complément (dans $[0,1]$, de probabilité 1), la probabilité est
-   1. Pourtant, il y a des nombres de $D$ dans tout intervalle de
-   $[0,1]$, aussi petit soit-il.
-:::
-
-### Exercice 15
+### Exercice 10
 
 Soit $\mathbb{P}$ une mesure de probabilité quelconque sur
-$(\mathbb{R},\mathcal{B})$.
-
-a) Montrez que $\lim_{n\to\infty}\mathbb{P}([n,+\infty[)=0$.
-b) Montrez que $\lim_{n\to\infty}\mathbb{P}([-n,n])=1$.
-
-::: {.corrige}
-a) La suite $[n,+\infty[$ est décroissante et son intersection est vide
-   (aucun réel n'est plus grand que tous les entiers). Par continuité,
-   la limite vaut $\mathbb{P}(\emptyset)=0$.
-b) La suite $[-n,n]$ est croissante et son union est $\mathbb{R}$. Par
-   continuité, la limite vaut $\mathbb{P}(\mathbb{R})=1$.
-
-Ainsi, quelle que soit la probabilité sur $\mathbb{R}$, presque toute la
-masse se trouve dans un intervalle borné assez grand.
-:::
-
-### Exercice 16
-
-Démontrez l'inégalité de Boole pour une suite infinie d'événements :
-$$\mathbb{P}\Bigl(\bigcup_{k=1}^\infty A_k\Bigr)\le\sum_{k=1}^\infty\mathbb{P}(A_k).$$
-
-*Indice : posez $B_1=A_1$ et
-$B_k=A_k\setminus(A_1\cup\dots\cup A_{k-1})$ pour $k\ge2$.*
+$(\mathbb{R},\mathcal{B}(\mathbb{R}))$ ; on peut penser à la loi de la
+perte d'un portefeuille. À l'aide de la continuité des probabilités,
+montrez que $\lim_{n\to\infty}\mathbb{P}([n,+\infty[)=0$.
 
 ::: {.corrige}
-Les $B_k$ sont des événements (opérations finies sur des éléments de la
-tribu). Ils sont deux à deux incompatibles : $B_k$ ne contient que des
-points qui n'appartiennent à aucun $A_j$ pour $j<k$. Leur union est
-$\bigcup_kA_k$ : un point de cette union appartient au $B_k$ dont
-l'indice $k$ est le plus petit tel que le point soit dans $A_k$. Enfin,
-$B_k\subseteq A_k$. Par $\sigma$-additivité, puis par monotonicité,
-$$\mathbb{P}\Bigl(\bigcup_kA_k\Bigr)=\sum_k\mathbb{P}(B_k)\le\sum_k\mathbb{P}(A_k).$$
+Les intervalles $[n,+\infty[$ forment une suite décroissante, et leur
+intersection est vide : aucun réel n'est plus grand que tous les
+entiers. Par continuité, la limite vaut $\mathbb{P}(\emptyset)=0$.
+
+Autrement dit, quelle que soit la loi de la perte, la probabilité d'une
+perte d'au moins $n$ devient aussi petite que l'on veut lorsque $n$
+grandit.
 :::

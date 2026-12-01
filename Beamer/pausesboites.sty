@@ -1,0 +1,55 @@
+% pausesboites.sty — \pause à l'intérieur des boîtes tcolorbox (Beamer)
+%
+% Problème : un \pause placé dans une boîte tcolorbox (defn, thm, exs,
+% lumiere, cadre, etc.) ouvre une zone invisible qui n'est refermée qu'au
+% \pause suivant, hors de la boîte. L'ouverture et la fermeture se
+% retrouvent alors à des niveaux différents dans le PDF : le texte qui suit
+% la boîte s'affiche trop tôt (et le pied de page peut disparaître) tant
+% que la boîte contient encore des éléments cachés.
+%
+% Correctif : à l'entrée d'une boîte, on met de côté la zone invisible en
+% cours ; à la fin du contenu, on referme dans la boîte celle ouverte par
+% un \pause intérieur ; après la boîte, on rétablit la zone extérieure et,
+% s'il y a eu des \pause dans la boîte, on rouvre la zone voulue.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pausesboites}[2026/12/01 \string\pause\space dans les tcolorbox]
+\RequirePackage{etoolbox}
+
+\newcount\pausesboites@niveau
+\pausesboites@niveau=0
+
+\newcommand\pausesboites@entree{%
+	\global\advance\pausesboites@niveau by 1\relax
+	\expandafter\global\expandafter\let
+		\csname pausesboites@fin\the\pausesboites@niveau\endcsname\beamer@endpause
+	\expandafter\xdef\csname pausesboites@cpt\the\pausesboites@niveau\endcsname
+		{\the\value{beamerpauses}}%
+	\gdef\beamer@endpause{}%
+}
+\newcommand\pausesboites@fincontenu{%
+	\beamer@endpause\gdef\beamer@endpause{}%
+}
+\newcommand\pausesboites@sortie{%
+	\expandafter\global\expandafter\let\expandafter\beamer@endpause
+		\csname pausesboites@fin\the\pausesboites@niveau\endcsname
+	\edef\pausesboites@avant{\csname pausesboites@cpt\the\pausesboites@niveau\endcsname}%
+	\global\advance\pausesboites@niveau by -1\relax
+	\ifnum\pausesboites@avant=\value{beamerpauses}\else
+		\onslide<\value{beamerpauses}->\relax
+	\fi
+}
+
+% Accroches dans tcolorbox (toutes les boîtes \newtcolorbox, y compris
+% celles de BeamerJS, appellent \tcolorbox) :
+%  - à l'ouverture de la boîte : \pausesboites@entree, et la sortie est
+%    programmée (\aftergroup) pour la fin du groupe de l'environnement ;
+%  - à la fin du contenu (partie supérieure ou inférieure), encore dans la
+%    boîte : \pausesboites@fincontenu.
+\AtBeginDocument{%
+	\preto\tcolorbox{\pausesboites@entree\aftergroup\pausesboites@sortie}%
+	\appto\tcb@insert@after@upper@unskip{\pausesboites@fincontenu}%
+	\appto\tcb@insert@after@upper@nounskip{\pausesboites@fincontenu}%
+	\appto\tcb@insert@after@lower@unskip{\pausesboites@fincontenu}%
+	\appto\tcb@insert@after@lower@nounskip{\pausesboites@fincontenu}%
+}
+\endinput

@@ -115,7 +115,7 @@ c) On applique la formule de l'union aux événements $A\cap C$ et
    $(A\cap B)\cap C$, puis on divise par $\mathbb{P}(C)$.
 
 Plus généralement, $A\mapsto\mathbb{P}(A\mid C)$ est elle-même une
-probabilité (voir le module 04, exercice 9). Toutes les règles de calcul
+probabilité (voir le module 04, exercice 8). Toutes les règles de calcul
 s'appliquent donc aux probabilités conditionnelles.
 :::
 

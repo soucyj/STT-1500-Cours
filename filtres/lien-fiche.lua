@@ -1,8 +1,8 @@
 -- ═══════════════════════════════════════════════════════════════════════
 --  lien-fiche.lua — bouton vers la fiche PDF d'une série d'exercices ou
---  d'un laboratoire
+--  d'une séance de travaux pratiques
 --
---  Sur chaque page exercices/….qmd ou laboratoires/….qmd (en-tête
+--  Sur chaque page exercices/….qmd ou travaux-pratiques/….qmd (en-tête
 --  numero:) qui produit le format fiche-typst, ajoute sous
 --  l'introduction un bouton vers le PDF pour tablette produit par le
 --  format fiche-typst (_extensions/fiche/), qui porte le même nom que la
@@ -13,7 +13,7 @@ function Pandoc(doc)
   if not quarto.doc.is_format("html") or not doc.meta.numero then return nil end
   local fichier = (quarto.doc.input_file or ""):gsub("\\", "/")
   local nom = fichier:match("/exercices/([^/]+)%.qmd$")
-      or fichier:match("/laboratoires/([^/]+)%.qmd$")
+      or fichier:match("/travaux%-pratiques/([^/]+)%.qmd$")
   if not nom then return nil end
   -- Page retenue (filtres/solutions.lua n'a laissé qu'un avis)
   if #doc.blocks == 1 and doc.blocks[1].classes

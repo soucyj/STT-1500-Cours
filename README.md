@@ -1,7 +1,7 @@
 # STT-1500 — Probabilités : site du cours
 
 Site Quarto (type `website`) du cours STT-1500 :
-calendrier, présentations, exercices avec solutions et laboratoires.
+calendrier, présentations, exercices avec solutions et travaux pratiques.
 
 ## Travailler sur le site
 
@@ -28,7 +28,7 @@ presentations/pdf/         PDF des diapositives (copiés par copier-pdf.sh)
 exercices/                une série d'exercices par module, avec solutions
 exercices/_metadata.yml   réglages communs des séries d'exercices
 _extensions/fiche/        format « fiche » : PDF paysage pour tablette, sans solutions
-laboratoires/index.qmd    liste automatique des laboratoires
+travaux-pratiques/index.qmd  liste automatique des travaux pratiques (TP)
 ressources.qmd            outils et liens
 filtres/solutions.lua     publication à date et heure fixes
 _publication.yml          calendrier de publication (non publié sur le site)
@@ -54,9 +54,10 @@ Une page par module dans `exercices/` (en-tête : `title`, `description`,
 `numero`). Chaque solution est dans un bloc `::: {.corrige}` ; sans date,
 elle est publiée d'emblée, dans un encadré repliable.
 
-## Laboratoires
+## Travaux pratiques
 
-Une page `NN-sujet.qmd` par laboratoire dans `laboratoires/` (en-tête :
+Une page `NN-sujet.qmd` par séance de travaux pratiques (TP) dans
+`travaux-pratiques/` (en-tête :
 `title`, `description`, `numero`) : elle apparaît dans la liste. Chaque
 solution va dans un bloc `::: {.corrige}`. Pour la fiche PDF, ajouter
 le `format:` décrit à la section « Fiches PDF pour tablette ».
@@ -66,7 +67,7 @@ le `format:` décrit à la section « Fiches PDF pour tablette ».
 
 `_publication.yml` (racine, non publié sur le site) fixe le moment où
 chaque document devient visible : diapositives, exercices et solutions
-de chaque module ; énoncé et solutions de chaque laboratoire (par défaut,
+de chaque module ; énoncé et solutions de chaque TP (par défaut,
 la veille à 8 h et le jour même à 10 h 30). Le filtre
 `filtres/solutions.lua` le lit, et GitHub Actions régénère le site deux
 fois par heure (hh:01 et hh:31).
@@ -89,11 +90,11 @@ modifier les dates en tête du script, puis lancer
 
 ## Fiches PDF pour tablette
 
-Chaque série d'exercices et chaque laboratoire peut produire un PDF
+Chaque série d'exercices et chaque TP peut produire un PDF
 paysage (format 4:3, une question par page, sans solutions) pour
 l'annotation sur tablette : une page par « ### Exercice » dans les
 séries, une page par section « ## » (Déroulement, Problème 1…) dans les
-laboratoires. Dans l'en-tête de la page :
+travaux pratiques. Dans l'en-tête de la page :
 
 ```
 format:

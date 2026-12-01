@@ -435,7 +435,7 @@ details.corrige {
 
 // ── Calendrier (page générée par _outils/generer_calendrier.py) ───────────
 $cal-cours:  rgb(190, 226, 170);   // vert
-$cal-labo:   rgb(250, 226, 120);   // jaune
+$cal-tp:   rgb(250, 226, 120);   // jaune
 $cal-examen: rgb(232, 120, 110);   // rouge
 $cal-conge:  rgb(205, 205, 205);   // gris
 
@@ -476,7 +476,7 @@ $cal-conge:  rgb(205, 205, 205);   // gris
   overflow: hidden;
   &.hors { background: transparent; border-color: transparent; }
   &.cours  { background: $cal-cours; }
-  &.labo   { background: $cal-labo; }
+  &.tp     { background: $cal-tp; }
   &.examen { background: $cal-examen; color: #fff; }
   &.conge, &.fin-semaine { background: $cal-conge; color: rgba(0, 0, 0, 0.55); }
 }
@@ -500,7 +500,7 @@ $cal-conge:  rgb(205, 205, 205);   // gris
     height: 1rem;
     border-radius: 3px;
     &.cours  { background: $cal-cours; }
-    &.labo   { background: $cal-labo; }
+    &.tp     { background: $cal-tp; }
     &.examen { background: $cal-examen; }
     &.conge  { background: $cal-conge; }
   }

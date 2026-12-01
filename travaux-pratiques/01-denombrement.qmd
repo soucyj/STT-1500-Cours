@@ -13,12 +13,12 @@ format:
 - **En équipe de deux.** Discutez de chaque problème avant d'écrire quoi
   que ce soit : quel est l'espace fondamental $\Omega$ ? Les résultats
   sont-ils équiprobables ? Faut-il tenir compte de l'ordre ?
-- **Sans pression.** Le laboratoire n'est pas évalué. L'important est
+- **Sans pression.** Le TP n'est pas évalué. L'important est
   d'expliquer votre raisonnement à votre coéquipière ou coéquipier, et
   de comprendre le sien.
 - Les problèmes vont du plus simple au plus difficile. Les durées sont
   indicatives : si vous bloquez, passez au suivant et revenez-y.
-- Les solutions sont publiées à la fin de la matinée du laboratoire.
+- Les solutions sont publiées à la fin de la matinée du TP.
 
 ## Problème 1 — Plaques d'immatriculation (10 min)
 

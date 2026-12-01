@@ -68,8 +68,8 @@ website:
           - href: exercices/05-probabilites-geometriques.qmd
             text: "05 — Probabilités géométriques et densités"
           - exercices/sources.qmd
-      - href: laboratoires/index.qmd
-        text: Laboratoires
+      - href: travaux-pratiques/index.qmd
+        text: Travaux pratiques
       - href: ressources.qmd
         text: Ressources
   page-footer:

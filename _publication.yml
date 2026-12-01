@@ -14,27 +14,27 @@
 #
 #  Avant la date :
 #    - diapositives : le bouton PDF est remplacé par « disponibles le … » ;
-#    - exercices, laboratoires : la page n'affiche que « Disponible le … » ;
+#    - exercices, travaux pratiques : la page n'affiche que « Disponible le … » ;
 #    - solutions : chaque solution affiche « Solution : disponible le … ».
 #
 #  Pour tester : SOLUTIONS=toutes quarto preview      (tout afficher)
 #                MAINTENANT="2027-01-25 10:45" quarto preview   (simuler)
 # ═══════════════════════════════════════════════════════════════════════
 
-# ── Règles par défaut des laboratoires ─────────────────────────────────
-#  « veille HH:MM » : la veille du labo ; « jour HH:MM » : le jour même.
+# ── Règles par défaut des travaux pratiques (TP) ────────────────────────
+#  « veille HH:MM » : la veille du TP ; « jour HH:MM » : le jour même.
 #  Une date fixe ("AAAA-MM-JJ HH:MM") est aussi acceptée.
 defauts:
-  laboratoires:
+  travaux_pratiques:
     enonce: "veille 08:00"
     solution: "jour 10:30"
 
-# ── Laboratoires ───────────────────────────────────────────────────────
-#  La clé est le numéro du labo (champ numero: de sa page). Seule la date
-#  du labo est requise ; ajouter enonce: ou solution: pour déroger aux
+# ── Travaux pratiques ──────────────────────────────────────────────────
+#  La clé est le numéro du TP (champ numero: de sa page). Seule la date
+#  du TP est requise ; ajouter enonce: ou solution: pour déroger aux
 #  règles par défaut, par exemple :
 #    "1": { date: "2027-01-25", solution: "2027-01-25 16:00" }
-laboratoires:
+travaux_pratiques:
   "1": { date: "2026-01-25" }
   "2": { date: "2026-02-08" }
   "3": { date: "2026-02-24" }

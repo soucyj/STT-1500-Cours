@@ -20,7 +20,7 @@ curseur sur une journée pour en voir la description.
 ```{=html}
 <div class="cal-legende">
 <span><i class="cours"></i>Cours</span>
-<span><i class="labo"></i>Laboratoire</span>
+<span><i class="tp"></i>Travaux pratiques (TP)</span>
 <span><i class="examen"></i>Examen</span>
 <span><i class="conge"></i>Fins de semaine, semaine de lecture et congés de Pâques</span>
 </div>
@@ -63,7 +63,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour " title="vendredi 22 janvier"><span class="cal-num">22</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 23 janvier"><span class="cal-num">23</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 24 janvier"><span class="cal-num">24</span></div>
-<div class="cal-jour labo" title="lundi 25 janvier : Laboratoire 1"><span class="cal-num">25</span><span class="cal-etiquette">Labo&nbsp;1</span></div>
+<div class="cal-jour tp" title="lundi 25 janvier : Travaux pratiques 1"><span class="cal-num">25</span><span class="cal-etiquette">TP&nbsp;1</span></div>
 <div class="cal-jour " title="mardi 26 janvier"><span class="cal-num">26</span></div>
 <div class="cal-jour cours" title="mercredi 27 janvier : Cours"><span class="cal-num">27</span></div>
 <div class="cal-jour " title="jeudi 28 janvier"><span class="cal-num">28</span></div>
@@ -89,7 +89,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour " title="vendredi 5 février"><span class="cal-num">5</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 6 février"><span class="cal-num">6</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 7 février"><span class="cal-num">7</span></div>
-<div class="cal-jour labo" title="lundi 8 février : Laboratoire 2"><span class="cal-num">8</span><span class="cal-etiquette">Labo&nbsp;2</span></div>
+<div class="cal-jour tp" title="lundi 8 février : Travaux pratiques 2"><span class="cal-num">8</span><span class="cal-etiquette">TP&nbsp;2</span></div>
 <div class="cal-jour " title="mardi 9 février"><span class="cal-num">9</span></div>
 <div class="cal-jour examen" title="mercredi 10 février : Examen 1"><span class="cal-num">10</span><span class="cal-etiquette">Exam.&nbsp;1</span></div>
 <div class="cal-jour " title="jeudi 11 février"><span class="cal-num">11</span></div>
@@ -105,7 +105,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour  fin-semaine" title="dimanche 21 février"><span class="cal-num">21</span></div>
 <div class="cal-jour cours" title="lundi 22 février : Cours"><span class="cal-num">22</span></div>
 <div class="cal-jour " title="mardi 23 février"><span class="cal-num">23</span></div>
-<div class="cal-jour labo" title="mercredi 24 février : Laboratoire 3"><span class="cal-num">24</span><span class="cal-etiquette">Labo&nbsp;3</span></div>
+<div class="cal-jour tp" title="mercredi 24 février : Travaux pratiques 3"><span class="cal-num">24</span><span class="cal-etiquette">TP&nbsp;3</span></div>
 <div class="cal-jour " title="jeudi 25 février"><span class="cal-num">25</span></div>
 <div class="cal-jour " title="vendredi 26 février"><span class="cal-num">26</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 27 février"><span class="cal-num">27</span></div>
@@ -136,7 +136,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour " title="vendredi 12 mars"><span class="cal-num">12</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 13 mars"><span class="cal-num">13</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 14 mars"><span class="cal-num">14</span></div>
-<div class="cal-jour labo" title="lundi 15 mars : Laboratoire 4"><span class="cal-num">15</span><span class="cal-etiquette">Labo&nbsp;4</span></div>
+<div class="cal-jour tp" title="lundi 15 mars : Travaux pratiques 4"><span class="cal-num">15</span><span class="cal-etiquette">TP&nbsp;4</span></div>
 <div class="cal-jour " title="mardi 16 mars"><span class="cal-num">16</span></div>
 <div class="cal-jour examen" title="mercredi 17 mars : Examen 2"><span class="cal-num">17</span><span class="cal-etiquette">Exam.&nbsp;2</span></div>
 <div class="cal-jour " title="jeudi 18 mars"><span class="cal-num">18</span></div>
@@ -152,7 +152,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour conge fin-semaine" title="dimanche 28 mars : Pâques (congé)"><span class="cal-num">28</span></div>
 <div class="cal-jour conge" title="lundi 29 mars : Lundi de Pâques (congé de Pâques)"><span class="cal-num">29</span></div>
 <div class="cal-jour " title="mardi 30 mars"><span class="cal-num">30</span></div>
-<div class="cal-jour labo" title="mercredi 31 mars : Laboratoire 5"><span class="cal-num">31</span><span class="cal-etiquette">Labo&nbsp;5</span></div>
+<div class="cal-jour tp" title="mercredi 31 mars : Travaux pratiques 5"><span class="cal-num">31</span><span class="cal-etiquette">TP&nbsp;5</span></div>
 <div class="cal-jour hors"></div>
 <div class="cal-jour hors"></div>
 <div class="cal-jour hors"></div>
@@ -178,7 +178,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour  fin-semaine" title="dimanche 4 avril"><span class="cal-num">4</span></div>
 <div class="cal-jour cours" title="lundi 5 avril : Cours"><span class="cal-num">5</span></div>
 <div class="cal-jour " title="mardi 6 avril"><span class="cal-num">6</span></div>
-<div class="cal-jour labo" title="mercredi 7 avril : Laboratoire 6"><span class="cal-num">7</span><span class="cal-etiquette">Labo&nbsp;6</span></div>
+<div class="cal-jour tp" title="mercredi 7 avril : Travaux pratiques 6"><span class="cal-num">7</span><span class="cal-etiquette">TP&nbsp;6</span></div>
 <div class="cal-jour " title="jeudi 8 avril"><span class="cal-num">8</span></div>
 <div class="cal-jour " title="vendredi 9 avril"><span class="cal-num">9</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 10 avril"><span class="cal-num">10</span></div>
@@ -192,7 +192,7 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour  fin-semaine" title="dimanche 18 avril"><span class="cal-num">18</span></div>
 <div class="cal-jour cours" title="lundi 19 avril : Cours"><span class="cal-num">19</span></div>
 <div class="cal-jour " title="mardi 20 avril"><span class="cal-num">20</span></div>
-<div class="cal-jour labo" title="mercredi 21 avril : Laboratoire 7"><span class="cal-num">21</span><span class="cal-etiquette">Labo&nbsp;7</span></div>
+<div class="cal-jour tp" title="mercredi 21 avril : Travaux pratiques 7"><span class="cal-num">21</span><span class="cal-etiquette">TP&nbsp;7</span></div>
 <div class="cal-jour " title="jeudi 22 avril"><span class="cal-num">22</span></div>
 <div class="cal-jour " title="vendredi 23 avril"><span class="cal-num">23</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 24 avril"><span class="cal-num">24</span></div>
@@ -217,4 +217,4 @@ curseur sur une journée pour en voir la description.
 | Examen 2 | mercredi 17 mars |
 | Examen 3 | lundi 26 avril |
 
-Laboratoires : lundi 25 janvier, lundi 8 février, mercredi 24 février, lundi 15 mars, mercredi 31 mars, mercredi 7 avril, mercredi 21 avril.
+Travaux pratiques : lundi 25 janvier, lundi 8 février, mercredi 24 février, lundi 15 mars, mercredi 31 mars, mercredi 7 avril, mercredi 21 avril.

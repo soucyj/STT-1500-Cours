@@ -19,7 +19,7 @@ FIN_COURS = dt.date(2027, 4, 21)      # dernier cours
 JOURS_DE_COURS = {0, 2}               # lundi = 0, mercredi = 2
 MOIS = [(2027, 1), (2027, 2), (2027, 3), (2027, 4)]
 
-LABORATOIRES = [dt.date(2027, 1, 25), dt.date(2027, 2, 8),
+TRAVAUX_PRATIQUES = [dt.date(2027, 1, 25), dt.date(2027, 2, 8),
                 dt.date(2027, 2, 24), dt.date(2027, 3, 15),
                 dt.date(2027, 3, 31), dt.date(2027, 4, 7),
                 dt.date(2027, 4, 21)]
@@ -56,9 +56,9 @@ def journee(d):
         return "examen", court, nom
     if d in CONGES:
         return "conge", "", CONGES[d]
-    if d in LABORATOIRES:
-        n = LABORATOIRES.index(d) + 1
-        return "labo", f"Labo {n}", f"Laboratoire {n}"
+    if d in TRAVAUX_PRATIQUES:
+        n = TRAVAUX_PRATIQUES.index(d) + 1
+        return "tp", f"TP {n}", f"Travaux pratiques {n}"
     if DEBUT <= d <= FIN_COURS and d.weekday() in JOURS_DE_COURS:
         return "cours", "", "Cours"
     return "", "", ""
@@ -86,7 +86,7 @@ def mois_html(annee, mois):
 
 
 def page():
-    labos = ", ".join(date_fr(d) for d in LABORATOIRES)
+    tps = ", ".join(date_fr(d) for d in TRAVAUX_PRATIQUES)
     examens = "\n".join(f"| {nom} | {date_fr(d)} |" for d, nom in EXAMENS.items())
     grilles = "\n".join(mois_html(a, m) for a, m in MOIS)
     return f'''---
@@ -111,7 +111,7 @@ curseur sur une journée pour en voir la description.
 ```{{=html}}
 <div class="cal-legende">
 <span><i class="cours"></i>Cours</span>
-<span><i class="labo"></i>Laboratoire</span>
+<span><i class="tp"></i>Travaux pratiques (TP)</span>
 <span><i class="examen"></i>Examen</span>
 <span><i class="conge"></i>Fins de semaine, semaine de lecture et congés de Pâques</span>
 </div>
@@ -126,7 +126,7 @@ curseur sur une journée pour en voir la description.
 |:--|:--|
 {examens}
 
-Laboratoires : {labos}.
+Travaux pratiques : {tps}.
 '''
 
 
