@@ -1,0 +1,8 @@
+---
+title: "Variables aléatoires continues"
+subtitle: "Module 07"
+description: "Série à venir."
+numero: "07"
+---
+
+La série d'exercices de ce module sera publiée sous peu.

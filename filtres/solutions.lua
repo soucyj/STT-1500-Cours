@@ -32,9 +32,13 @@
 --  (.github/workflows/publish.yml) : prévoir jusqu'à une demi-heure de
 --  délai, parfois un peu plus.
 --
---  Pour tester localement :
---    SOLUTIONS=toutes quarto preview            tout afficher (aperçu)
+--  Les dates ne s'appliquent que sur GitHub Actions (variable
+--  GITHUB_ACTIONS). En local, tout est affiché, avec un bandeau
+--  « aperçu » sur ce qui n'est pas encore publié. Pour appliquer les
+--  dates en local :
+--    PUBLICATION=dates quarto preview               dates appliquées, maintenant
 --    MAINTENANT="2026-12-05 19:00" quarto preview   simuler un moment
+--  SOLUTIONS=toutes force l'affichage de tout, même sur GitHub.
 -- ═══════════════════════════════════════════════════════════════════════
 
 local mois = { "janvier", "février", "mars", "avril", "mai", "juin",
@@ -46,7 +50,12 @@ if maintenant and maintenant ~= "" then
 else
   maintenant = os.date("%Y-%m-%d %H:%M")
 end
-local tout_montrer = os.getenv("SOLUTIONS") == "toutes"
+-- Les dates s'appliquent sur GitHub Actions, ou en local sur demande
+-- (PUBLICATION=dates, ou MAINTENANT pour simuler un moment).
+local appliquer_dates = os.getenv("GITHUB_ACTIONS") == "true"
+  or os.getenv("PUBLICATION") == "dates"
+  or (os.getenv("MAINTENANT") or "") ~= ""
+local tout_montrer = os.getenv("SOLUTIONS") == "toutes" or not appliquer_dates
 
 -- "2026-12-05" ou "2026-12-05 18:00" → clé comparable et texte français
 local function lire_date(texte, ou)

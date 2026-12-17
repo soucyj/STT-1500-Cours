@@ -2,6 +2,7 @@
 title: "Compter pour calculer des probabilités"
 description: "Modules 01 et 02 : espace fondamental, complément, union, dénombrement."
 numero: 1
+seance: "2027-01-25"
 format:
   html: default
   fiche-typst: default

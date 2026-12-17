@@ -1,0 +1,9 @@
+---
+title: "Travaux pratiques 5"
+description: "Sujet à venir."
+numero: 5
+seance: "2027-03-31"
+---
+
+Le TP 5 a lieu le 31 mars 2027. L'énoncé sera publié ici le jour même à 8 h,
+et ses solutions à 10 h 30.

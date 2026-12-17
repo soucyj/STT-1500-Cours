@@ -1,0 +1,9 @@
+---
+title: "Travaux pratiques 3"
+description: "Sujet à venir."
+numero: 3
+seance: "2027-02-24"
+---
+
+Le TP 3 a lieu le 24 février 2027. L'énoncé sera publié ici le jour même à 8 h,
+et ses solutions à 10 h 30.

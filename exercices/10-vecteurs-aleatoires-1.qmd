@@ -1,0 +1,8 @@
+---
+title: "Vecteurs aléatoires (partie 1)"
+subtitle: "Module 10"
+description: "Série à venir."
+numero: "10"
+---
+
+La série d'exercices de ce module sera publiée sous peu.

@@ -3,6 +3,7 @@ title: "Probabilité conditionnelle et indépendance"
 subtitle: "Module 03"
 description: "Probabilité conditionnelle, règle de multiplication, probabilités totales, théorème de Bayes, indépendance."
 numero: "03"
+version: "2026-12-01"
 ---
 
 Une information partielle sur le résultat d'une expérience modifie les

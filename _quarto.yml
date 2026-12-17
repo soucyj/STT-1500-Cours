@@ -25,8 +25,6 @@ website:
         text: Accueil
       - href: calendrier.qmd
         text: Calendrier
-      - href: livre.qmd
-        text: Notes de cours
       - section: Présentation de la matière
         href: presentations/index.qmd
         contents:
@@ -67,6 +65,20 @@ website:
             text: "04 — Fondements"
           - href: exercices/05-probabilites-geometriques.qmd
             text: "05 — Probabilités géométriques et densités"
+          - href: exercices/06-va-discretes.qmd
+            text: "06 — Variables aléatoires discrètes"
+          - href: exercices/07-va-continues.qmd
+            text: "07 — Variables aléatoires continues"
+          - href: exercices/08-esperance-1.qmd
+            text: "08 — Espérance mathématique (partie 1)"
+          - href: exercices/09-esperance-2.qmd
+            text: "09 — Espérance mathématique (partie 2)"
+          - href: exercices/10-vecteurs-aleatoires-1.qmd
+            text: "10 — Vecteurs aléatoires (partie 1)"
+          - href: exercices/11-vecteurs-aleatoires-2.qmd
+            text: "11 — Vecteurs aléatoires (partie 2)"
+          - href: exercices/12-normale-gamma.qmd
+            text: "12 — La normale, la loi gamma et la loi de Cauchy"
           - exercices/sources.qmd
       - href: travaux-pratiques/index.qmd
         text: Travaux pratiques

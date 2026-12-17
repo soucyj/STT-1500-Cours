@@ -1,0 +1,9 @@
+---
+title: "Travaux pratiques 6"
+description: "Sujet à venir."
+numero: 6
+seance: "2027-04-07"
+---
+
+Le TP 6 a lieu le 7 avril 2027. L'énoncé sera publié ici le jour même à 8 h,
+et ses solutions à 10 h 30.

@@ -1,0 +1,8 @@
+---
+title: "Variables aléatoires discrètes"
+subtitle: "Module 06"
+description: "Série à venir."
+numero: "06"
+---
+
+La série d'exercices de ce module sera publiée sous peu.

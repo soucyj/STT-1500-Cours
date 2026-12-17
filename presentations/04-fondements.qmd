@@ -3,6 +3,7 @@ title: "Fondements des probabilités"
 subtitle: "Module 04"
 description: "Tribus (cas fini, dénombrable et boréliens), axiomes de Kolmogorov, continuité des probabilités."
 numero: "04"
+version: "2026-12-01"
 ---
 
 Les poids du module 01 ne permettent pas de choisir un nombre au hasard

@@ -3,6 +3,7 @@ title: "Combinatoire énumérative"
 subtitle: "Module 02"
 description: "Principe de multiplication, permutations, dérangements, combinaisons, coefficients multinomiaux, formule de Stirling."
 numero: "02"
+version: "2026-12-01"
 ---
 
 Dans le cas équiprobable, calculer une probabilité revient à compter :

@@ -17,16 +17,21 @@
 #    - exercices, travaux pratiques : la page n'affiche que « Disponible le … » ;
 #    - solutions : chaque solution affiche « Solution : disponible le … ».
 #
-#  Pour tester : SOLUTIONS=toutes quarto preview      (tout afficher)
+#  Ces dates ne s'appliquent que sur GitHub (GitHub Actions). En local,
+#  quarto preview et quarto render affichent tout, avec un bandeau
+#  « aperçu » sur ce qui n'est pas encore publié.
+#  Pour appliquer les dates en local :
+#                PUBLICATION=dates quarto preview               (maintenant)
 #                MAINTENANT="2027-01-25 10:45" quarto preview   (simuler)
 # ═══════════════════════════════════════════════════════════════════════
 
 # ── Règles par défaut des travaux pratiques (TP) ────────────────────────
 #  « veille HH:MM » : la veille du TP ; « jour HH:MM » : le jour même.
+#  Énoncé à 8 h et solutions à 10 h 30, le jour même du TP.
 #  Une date fixe ("AAAA-MM-JJ HH:MM") est aussi acceptée.
 defauts:
   travaux_pratiques:
-    enonce: "veille 08:00"
+    enonce: "jour 08:00"
     solution: "jour 10:30"
 
 # ── Travaux pratiques ──────────────────────────────────────────────────
@@ -35,13 +40,13 @@ defauts:
 #  règles par défaut, par exemple :
 #    "1": { date: "2027-01-25", solution: "2027-01-25 16:00" }
 travaux_pratiques:
-  "1": { date: "2026-01-25" }
-  "2": { date: "2026-02-08" }
-  "3": { date: "2026-02-24" }
-  "4": { date: "2026-03-15" }
-  "5": { date: "2026-03-31" }
-  "6": { date: "2026-04-07" }
-  "7": { date: "2026-04-21" }
+  "1": { date: "2027-01-25" }
+  "2": { date: "2027-02-08" }
+  "3": { date: "2027-02-24" }
+  "4": { date: "2027-03-15" }
+  "5": { date: "2027-03-31" }
+  "6": { date: "2027-04-07" }
+  "7": { date: "2027-04-21" }
 
 # ── Modules ────────────────────────────────────────────────────────────
 #  diapositives : le PDF du Beamer (page « Présentation de la matière ») ;
@@ -50,15 +55,15 @@ travaux_pratiques:
 #  Une date passée signifie « déjà publié ». Pour retenir un document,
 #  mettre une date future.
 modules:
-  "01": { diapositives: "2026-11-23", exercices: "2026-11-23", solutions: "2026-11-23" }
-  "02": { diapositives: "2026-11-23", exercices: "2026-11-23", solutions: "2026-11-23" }
-  "03": { diapositives: "2026-11-23", exercices: "2026-11-23", solutions: "2026-11-23" }
-  "04": { diapositives: "2026-11-23", exercices: "2026-11-23", solutions: "2026-11-23" }
-  "05": { diapositives: "2026-11-23", exercices: "2026-11-23", solutions: "2026-11-23" }
-  "06": { diapositives: "2026-11-23" }
-  "07": { diapositives: "2026-11-23" }
-  "08": { diapositives: "2026-11-23" }
-  "09": { diapositives: "2026-11-23" }
-  "10": { diapositives: "2026-11-23" }
-  "11": { diapositives: "2026-11-23" }
-  "12": { diapositives: "2026-11-23" }
+  "01": { diapositives: "2027-01-11", exercices: "2027-01-11", solutions: "2027-01-11" }
+  "02": { diapositives: "2027-01-18", exercices: "2027-01-18", solutions: "2027-01-18" }
+  "03": { diapositives: "2027-01-27", exercices: "2027-01-27", solutions: "2027-01-27" }
+  "04": { diapositives: "2027-02-01", exercices: "2027-02-01", solutions: "2027-02-01" }
+  "05": { diapositives: "2027-02-15", exercices: "2027-02-15", solutions: "2027-02-15" }
+  "06": { diapositives: "2027-02-15", exercices: "2027-02-15", solutions: "2027-02-15" }
+  "07": { diapositives: "2027-02-22", exercices: "2027-02-22", solutions: "2027-02-22" }
+  "08": { diapositives: "2027-03-08", exercices: "2027-03-08", solutions: "2027-03-08" }
+  "09": { diapositives: "2027-03-22", exercices: "2027-03-22", solutions: "2027-03-22" }
+  "10": { diapositives: "2027-03-29", exercices: "2027-03-29", solutions: "2027-03-29" }
+  "11": { diapositives: "2027-04-05", exercices: "2027-04-05", solutions: "2027-04-05" }
+  "12": { diapositives: "2027-04-12", exercices: "2027-04-12", solutions: "2027-04-12" }

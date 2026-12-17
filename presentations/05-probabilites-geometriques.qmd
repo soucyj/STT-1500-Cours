@@ -3,6 +3,7 @@ title: "Probabilités géométriques et distributions continues"
 subtitle: "Module 05"
 description: "Probabilité uniforme sur une région, longueurs et aires, densités de probabilité, lois mixtes."
 numero: "05"
+version: "2026-12-01"
 ---
 
 Choisir un point au hasard dans un intervalle, un disque ou un carré :

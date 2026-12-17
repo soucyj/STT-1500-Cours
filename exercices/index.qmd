@@ -2,7 +2,9 @@
 title: "Exercices"
 toc: false
 listing:
-  contents: "0*.qmd"
+  contents:
+    - "0*.qmd"
+    - "1*.qmd"
   type: table
   sort: "numero"
   fields: [numero, title, description]

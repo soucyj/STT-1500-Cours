@@ -1,0 +1,9 @@
+---
+title: "Travaux pratiques 2"
+description: "Sujet à venir."
+numero: 2
+seance: "2027-02-08"
+---
+
+Le TP 2 a lieu le 8 février 2027. L'énoncé sera publié ici le jour même à 8 h,
+et ses solutions à 10 h 30.

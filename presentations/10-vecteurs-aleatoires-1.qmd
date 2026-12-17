@@ -3,6 +3,7 @@ title: "Vecteurs aléatoires (partie 1)"
 subtitle: "Module 10"
 description: "Distributions conjointes, fonctions de masse et de densité marginales, indépendance, distributions conditionnelles."
 numero: "10"
+version: "2026-12-01"
 ---
 
 Lorsque plusieurs quantités aléatoires sont observées en même temps, on

@@ -5,15 +5,19 @@ listing:
   contents: "*.qmd"
   type: table
   sort: "numero"
-  fields: [numero, title, description]
+  fields: [numero, seance, title, description]
   field-display-names:
     numero: "No"
+    seance: "Date"
     title: "Travaux pratiques"
     description: "En bref"
+  field-types:
+    seance: date
+  date-format: "D MMMM YYYY"
   sort-ui: false
   filter-ui: false
 ---
 
 Les travaux pratiques (TP) se font en classe, en équipe de deux.
-L'énoncé de chaque TP est publié la veille, et ses solutions le jour même,
-à la fin de la matinée.
+L'énoncé de chaque TP est publié le jour même à 8 h, et ses solutions
+à 10 h 30.

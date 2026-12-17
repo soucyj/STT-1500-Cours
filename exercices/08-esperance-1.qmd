@@ -1,0 +1,8 @@
+---
+title: "Espérance mathématique (partie 1)"
+subtitle: "Module 08"
+description: "Série à venir."
+numero: "08"
+---
+
+La série d'exercices de ce module sera publiée sous peu.

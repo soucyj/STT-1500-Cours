@@ -7,11 +7,15 @@ listing:
     - "1*.qmd"
   type: table
   sort: "numero"
-  fields: [numero, title, description]
+  fields: [numero, title, description, version]
   field-display-names:
     numero: "Module"
     title: "Titre"
     description: "En bref"
+    version: "Dernière version"
+  field-types:
+    version: date
+  date-format: "D MMMM YYYY"
   sort-ui: false
   filter-ui: false
 ---
@@ -19,3 +23,9 @@ listing:
 La matière du cours est divisée en 12 modules. La page de chaque module
 en donne une courte présentation et renvoie aux diapositives des cours
 magistraux (PDF) et à la série d'exercices correspondante.
+
+::: {.callout-note}
+Les documents sont sujets à changement au cours de la session. La
+colonne « Dernière version » indique la date de la version en ligne ;
+la même date figure sur la page titre des diapositives.
+:::

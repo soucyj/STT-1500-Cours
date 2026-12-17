@@ -1,0 +1,9 @@
+---
+title: "Travaux pratiques 7"
+description: "Sujet à venir."
+numero: 7
+seance: "2027-04-21"
+---
+
+Le TP 7 a lieu le 21 avril 2027. L'énoncé sera publié ici le jour même à 8 h,
+et ses solutions à 10 h 30.

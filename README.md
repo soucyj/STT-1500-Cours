@@ -22,7 +22,6 @@ _quarto.yml               barre latérale, thème, pied de page
 _variables.yml            renseignements réutilisés dans les pages
 index.qmd                 accueil et accès rapides
 calendrier.qmd            calendrier de la session (coquille)
-livre.qmd                 notes de cours
 presentations/             « Présentation de la matière » : une page par module
 presentations/pdf/         PDF des diapositives (copiés par copier-pdf.sh)
 exercices/                une série d'exercices par module, avec solutions
@@ -68,17 +67,21 @@ le `format:` décrit à la section « Fiches PDF pour tablette ».
 `_publication.yml` (racine, non publié sur le site) fixe le moment où
 chaque document devient visible : diapositives, exercices et solutions
 de chaque module ; énoncé et solutions de chaque TP (par défaut,
-la veille à 8 h et le jour même à 10 h 30). Le filtre
+le jour même à 8 h et à 10 h 30). Le filtre
 `filtres/solutions.lua` le lit, et GitHub Actions régénère le site deux
 fois par heure (hh:01 et hh:31).
+
+Ces dates ne s'appliquent que sur GitHub. En local, `quarto preview` et
+`quarto render` affichent tous les documents, avec un bandeau « aperçu »
+sur ce qui n'est pas encore publié.
 
 Attention : le dépôt étant public, ce fichier et les sources des
 solutions restent lisibles sur GitHub.
 
-Pour tester :
+Pour voir en local le site tel qu'il sera publié :
 
 ```
-SOLUTIONS=toutes quarto preview                  # tout afficher
+PUBLICATION=dates quarto preview                 # dates appliquées, maintenant
 MAINTENANT="2027-01-25 10:45" quarto preview     # simuler un moment
 ```
 
