@@ -433,6 +433,28 @@ details.corrige {
   p:last-child { margin-bottom: 0; }
 }
 
+// ── Réflexion : explication suivie, hors exercices ──────────────────────
+//   ::: {.reflexion}
+//   ### Réflexion : …
+//   …
+//   :::
+.reflexion {
+  background: rgba($secboxbg, 0.55);
+  border: 1px solid rgba($coveraccent, 0.45);
+  border-left: 4px solid $coveraccent;
+  border-radius: 0 6px 6px 0;
+  padding: 0.8rem 1.3rem;
+  margin: 2rem 0 1.5rem;
+
+  > h3 {
+    margin-top: 0.2rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba($coveraccent, 0.35);
+  }
+  h4 { font-size: 1.05rem; margin-top: 1.4rem; }
+  > :last-child { margin-bottom: 0; }
+}
+
 // ── Calendrier (page générée par _outils/generer_calendrier.py) ───────────
 $cal-cours:  rgb(190, 226, 170);   // vert
 $cal-tp:   rgb(250, 226, 120);   // jaune

@@ -2,8 +2,8 @@
 --  fiche.lua — prépare une série d'exercices ou un TP pour le
 --  PDF tablette
 --
---  - retire les solutions (.corrige) et les avis « Solution : disponible
---    le … » ;
+--  - retire les solutions (.corrige), les réflexions (.reflexion) et les
+--    avis « Solution : disponible le … » ;
 --  - le texte placé avant le premier titre va sur la page couverture (à
 --    défaut, la description de l'en-tête) ;
 --  - exercices : chaque « ### Exercice n » commence une nouvelle page,
@@ -26,7 +26,7 @@ function Pandoc(doc)
 
   doc.blocks = doc.blocks:walk({
     Div = function(el)
-      if el.classes:includes("corrige")
+      if el.classes:includes("corrige") or el.classes:includes("reflexion")
           or (el.classes:includes("corrige-a-venir") and not sole) then
         return {}
       end

@@ -957,3 +957,188 @@ importante. Si la grand-mère remettait plutôt chaque bon, un à la fois,
 serait beaucoup moins probable que les autres, et la réponse serait
 différente.
 :::
+
+### Exercice 35
+
+Cet exercice est une variante de l'exercice 34. La grand-mère distribue
+encore ses 20 bons du Trésor identiques parmi ses 10 petits-enfants,
+mais cette fois elle remet les bons un à la fois : pour chaque bon, elle
+choisit au hasard le petit-enfant qui le reçoit, chacun ayant la même
+chance d'être choisi, indépendamment des bons déjà remis.
+
+a) Quelle est la probabilité que l'enfant 1 reçoive les 20 bons ?
+
+b) Quelle est la probabilité que chaque enfant reçoive exactement 2
+   bons ?
+
+c) Quelle est la probabilité que chaque enfant reçoive au moins un bon ?
+
+::: {.corrige}
+Numérotons les bons de 1 à 20, dans l'ordre où ils sont remis. Même si
+les bons sont identiques, cela ne change rien à l'expérience et nous
+permet de décrire un résultat par la suite $(e_1, e_2, \ldots, e_{20})$,
+où $e_j\in\{1,2,\ldots,10\}$ est l'enfant qui reçoit le $j$-ième bon.
+L'espace fondamental contient $10^{20}$ suites, et ces événements
+élémentaires sont équiprobables.
+
+a) Une seule suite est favorable, soit $(1,1,\ldots,1)$. La probabilité
+cherchée est donc
+$$\frac{1}{10^{20}}=10^{-20}.$$
+
+b) Il faut choisir les 2 bons de l'enfant 1 parmi les 20, puis les 2 bons
+de l'enfant 2 parmi les 18 restants, et ainsi de suite. Le nombre de cas
+favorables est le coefficient multinomial
+$$\binom{20}{2,2,\ldots,2}=\frac{20!}{(2!)^{10}}\approx 2{,}38\times 10^{15}.$$
+La probabilité cherchée est donc
+$$\frac{20!}{(2!)^{10}\,10^{20}}\approx 2{,}38\times 10^{-5}.$$
+Avec des répartitions équiprobables comme à l'exercice 34, ces deux
+répartitions auraient eu la même probabilité, soit
+$1/\binom{29}{9}\approx 10^{-7}$. Ici, la répartition « 2 bons
+chacun » est environ $2\times 10^{15}$ fois plus probable que la
+répartition « tout à l'enfant 1 ». C'est que la première peut se
+produire de très nombreuses façons, alors que la seconde ne se produit
+que d'une seule.
+
+c) Considérons les événements suivants :
+$$A_i = \text{« l'enfant } i \text{ ne reçoit aucun bon »},\qquad i\in\{1,2,\ldots,10\}.$$
+Nous devons calculer $1-\mathbb{P}(A_1\cup A_2\cup\cdots\cup A_{10})$.
+Pour $k$ enfants donnés, l'intersection des $A_i$ correspondants
+signifie que les 20 bons vont tous aux $10-k$ autres enfants, ce qui
+se produit de $(10-k)^{20}$ façons. Ainsi,
+$$\mathbb{P}(A_{i_1}\cap\cdots\cap A_{i_k})=\left(\frac{10-k}{10}\right)^{20}.$$
+Comme il y a $\binom{10}{k}$ façons de choisir ces $k$ enfants,
+l'identité de Poincaré donne
+$$\begin{aligned}
+\mathbb{P}(\text{chacun reçoit au moins un bon})
+&=\sum_{k=0}^{10}(-1)^k\binom{10}{k}\left(1-\frac{k}{10}\right)^{20}\\
+&\approx 1-1{,}2158+0{,}5188-0{,}0958+0{,}0077-0{,}0002\\
+&\approx 0{,}2147.
+\end{aligned}$$
+Les termes suivants sont inférieurs à $10^{-5}$ et ne changent pas le
+résultat.
+
+Par conséquent, la probabilité que chaque enfant reçoive au moins un
+bon est d'environ 21,5 %, soit plus de 20 fois la réponse de
+l'exercice 34 (environ 0,9 %). Les répartitions où chaque enfant reçoit
+au moins un bon sont peu nombreuses, mais chacune peut se produire d'un
+très grand nombre de façons.
+:::
+
+::: {.reflexion}
+### Réflexion : deux façons d'être équiprobable
+
+Aux exercices 34 et 35, nous avons calculé une probabilité en comptant
+des événements élémentaires équiprobables, et pourtant les réponses
+sont très différentes (environ 0,9 % et 21,5 %). Pour y voir plus clair,
+prenons un cas plus petit : la grand-mère distribue 6 bons du Trésor
+identiques parmi ses 3 petits-enfants. Une répartition est un triplet
+$(x_1,x_2,x_3)$, où $x_i$ est le nombre de bons reçus par l'enfant $i$.
+
+#### Les répartitions possibles
+
+Le nombre de répartitions est le nombre de solutions dans $\mathbb{N}$
+de l'équation $x_1+x_2+x_3=6$. Il faut placer 2 séparateurs parmi
+$6+2=8$ positions, ce qui donne
+$$\binom{8}{2}=28$$
+répartitions. On peut les représenter par les points d'un triangle :
+le sommet du haut correspond à $(6,0,0)$, celui du bas à gauche à
+$(0,6,0)$ et celui du bas à droite à $(0,0,6)$. En descendant d'une
+rangée, l'enfant 1 reçoit un bon de moins. Les dessins ci-dessous
+indiquent la position de quelques répartitions, comme $(2,3,1)$,
+$(1,1,4)$ et $(0,2,4)$. Les points situés sur un côté du triangle sont
+ceux où l'un des enfants ne reçoit aucun bon.
+
+#### Premier modèle : les répartitions sont équiprobables
+
+Si la grand-mère choisit la répartition au hasard, de sorte que toutes
+les répartitions soient équiprobables (comme à l'exercice 34), chacune
+a probabilité $1/28$. Dans le dessin ci-dessous, chaque disque
+représente une répartition, et tous les disques ont le même poids.
+
+![Premier modèle : les 28 répartitions, toutes de même probabilité.](images/reflexion-02-equiprobable-a.svg){fig-alt="Triangle formé de 28 disques bleus de même taille, disposés en 7 rangées de 1 à 7 disques. Chaque disque porte le nombre 1. Les sommets sont étiquetés (6, 0, 0) en haut, (0, 6, 0) en bas à gauche et (0, 0, 6) en bas à droite. Trois autres points sont étiquetés : (2, 3, 1) dans la cinquième rangée, (1, 1, 4) dans la sixième et (0, 2, 4) dans la rangée du bas." width="60%"}
+
+Pour que chaque enfant reçoive au moins un bon, on donne d'abord un bon
+à chacun, puis on distribue les 3 bons restants sans contrainte. Il y a
+$\binom{5}{2}=10$ façons de le faire. Ce sont les 10 points à
+l'intérieur du triangle (ceux qui ne sont pas sur un côté). Dans ce
+modèle, la probabilité que chaque enfant reçoive au moins un bon est
+donc
+$$\frac{10}{28}=\frac{5}{14}\approx 0{,}357.$$
+
+#### Second modèle : les suites sont équiprobables
+
+Si la grand-mère remet plutôt les bons un à la fois, chacun à un
+petit-enfant choisi au hasard (comme à l'exercice 35), numérotons les
+bons dans l'ordre où ils sont remis. Un résultat est une suite
+$(e_1,\ldots,e_6)$, où $e_j\in\{1,2,3\}$ est l'enfant qui reçoit le
+$j$-ième bon. Il y a donc $3^6=729$ résultats possibles, et ce sont eux
+qui sont équiprobables.
+
+La répartition $(x_1,x_2,x_3)$ est obtenue par toutes les suites qui
+contiennent $x_1$ fois le 1, $x_2$ fois le 2 et $x_3$ fois le 3. Il y en
+a
+$$\binom{6}{x_1,x_2,x_3}=\frac{6!}{x_1!\,x_2!\,x_3!}.$$
+Par conséquent,
+$$\mathbb{P}\big((x_1,x_2,x_3)\big)=\frac{6!}{x_1!\,x_2!\,x_3!\;3^6}.$$
+Par exemple, la répartition $(6,0,0)$ n'est obtenue que par la suite
+$(1,1,1,1,1,1)$, alors que la répartition $(2,2,2)$ est obtenue par
+$6!/(2!\,2!\,2!)=90$ suites, comme $(1,1,2,2,3,3)$, $(1,2,3,1,2,3)$ ou
+$(3,2,1,1,2,3)$. Dans le dessin ci-dessous, chaque disque porte le
+nombre de suites qui mènent à la répartition correspondante, et sa
+taille est proportionnelle à ce nombre. On vérifie que la somme des
+nombres inscrits dans les disques vaut bien $3^6=729$.
+
+![Second modèle : les mêmes 28 répartitions, avec un poids égal au nombre de suites qui y mènent.](images/reflexion-02-equiprobable-b.svg){fig-alt="Le même triangle de 28 répartitions, mais les disques orangés ont des tailles différentes. Les trois sommets portent le nombre 1 et sont minuscules. Les points voisins des sommets sur les côtés portent 6, puis 15 et 20 au milieu des côtés. À l'intérieur, les disques portent 30, 60 et, au centre, 90 pour la répartition (2, 2, 2), qui est le plus gros disque. Les répartitions (2, 3, 1), (1, 1, 4) et (0, 2, 4) sont étiquetées et portent respectivement 60, 30 et 15." width="60%"}
+
+Calculons maintenant la probabilité que chaque enfant reçoive au moins
+un bon. Considérons les événements suivants :
+$$A_i = \text{« l'enfant } i \text{ ne reçoit aucun bon »},\qquad i\in\{1,2,3\}.$$
+D'après l'identité de Poincaré,
+$$\begin{aligned}
+\mathbb{P}(A_1\cup A_2\cup A_3)
+&=3\left(\frac{2}{3}\right)^6-3\left(\frac{1}{3}\right)^6+0\\
+&=\frac{192-3}{729}=\frac{189}{729}.
+\end{aligned}$$
+Dans ce modèle, la probabilité que chaque enfant reçoive au moins un
+bon est donc
+$$1-\frac{189}{729}=\frac{540}{729}=\frac{20}{27}\approx 0{,}741.$$
+On retrouve ce résultat avec le dessin : la somme des nombres inscrits
+dans les 10 disques intérieurs est
+$$3\times 30+6\times 60+90=540.$$
+
+#### Pourquoi les réponses diffèrent-elles ?
+
+Les deux modèles ne rendent pas équiprobables les mêmes choses.
+
+* Dans le premier modèle, les événements élémentaires sont les
+  répartitions elles-mêmes : les 28 points du triangle ont tous le même
+  poids.
+* Dans le second modèle, les événements élémentaires sont les suites
+  qui disent qui reçoit le premier bon, qui reçoit le deuxième, et ainsi
+  de suite. Une répartition n'est alors plus un événement élémentaire,
+  mais un événement qui regroupe plusieurs suites : une seule pour
+  $(6,0,0)$, mais 90 pour $(2,2,2)$.
+
+Les deux modèles sont des modèles de probabilité tout à fait valables,
+mais ils décrivent deux expériences différentes. Les dessins le montrent
+bien. Le premier triangle est « plat », alors que le second concentre
+la probabilité au centre, là où les bons sont bien partagés. C'est pour
+cela que la probabilité que chacun reçoive au moins un bon est plus
+grande dans le second modèle. Le fait que les bons soient identiques ne
+suffit pas à rendre les répartitions équiprobables : si la grand-mère
+remet les bons un à un, on peut très bien les numéroter dans l'ordre où
+ils sont remis, et ce sont les suites qui sont équiprobables.
+
+**Remarque :** d'Alembert est tombé dans un piège semblable en 1754,
+dans l'article « Croix ou pile » de l'*Encyclopédie*. Pour la
+probabilité d'obtenir au moins une fois face en deux lancers, il
+comptait trois cas, qu'il supposait équiprobables : face au premier
+lancer (inutile alors de lancer de nouveau), pile puis face, et pile
+puis pile. Il obtenait ainsi $2/3$ plutôt que $3/4$. Plus surprenant
+encore, les deux modèles se retrouvent en physique : des particules
+qu'on peut distinguer se répartissent comme dans le second modèle
+(statistique de Maxwell-Boltzmann), alors que certaines particules
+identiques, comme les photons, se répartissent comme dans le premier
+(statistique de Bose-Einstein). La nature ne semble pas avoir lu le
+même manuel pour toutes ses particules !
+:::
