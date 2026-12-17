@@ -13,7 +13,9 @@
 #  jusqu'à une demi-heure de délai.
 #
 #  Avant la date :
-#    - diapositives : le bouton PDF est remplacé par « disponibles le … » ;
+#    - diapositives : le module n'apparaît ni dans le menu ni dans le
+#      tableau de « Présentation de la matière », et sa page et son PDF
+#      ne sont pas publiés (_outils/retenir_presentations.py) ;
 #    - exercices, travaux pratiques : la page n'affiche que « Disponible le … » ;
 #    - solutions : chaque solution affiche « Solution : disponible le … ».
 #

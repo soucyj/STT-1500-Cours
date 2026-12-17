@@ -22,7 +22,8 @@ listing:
 
 La matière du cours est divisée en 12 modules. La page de chaque module
 en donne une courte présentation et renvoie aux diapositives des cours
-magistraux (PDF) et à la série d'exercices correspondante.
+magistraux (PDF) et à la série d'exercices correspondante. Chaque module
+apparaît ici et dans le menu à sa date de publication.
 
 ::: {.callout-note}
 Les documents sont sujets à changement au cours de la session. La

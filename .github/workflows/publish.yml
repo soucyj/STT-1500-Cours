@@ -28,6 +28,11 @@ jobs:
       - name: Installer Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      - name: Retirer les modules pas encore publiés
+        run: python3 _outils/retenir_presentations.py
+        env:
+          TZ: America/Toronto
+
       - name: Générer le site
         run: quarto render
         env:
