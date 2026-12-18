@@ -284,7 +284,8 @@ référence.
 <div class="seance-corps">
 <div class="seance-titre"><span class="seance-type tp">Travaux pratiques 1</span></div>
 <div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
-<div class="seance-liens"><a href="travaux-pratiques/01-denombrement.html">Travaux pratiques 1</a></div>
+<div class="seance-liens"><a href="exercices/01-introduction.html">Série d'exercices 01</a> · <a href="travaux-pratiques/01-denombrement.html">Travaux pratiques 1</a></div>
+<div class="seance-a-faire"><strong>À préparer</strong> <span class="corrige-apercu">aperçu — affiché le 18 janvier</span><ul><li>Compléter les exercices de la série 01</li></ul></div>
 </div>
 </div>
 <div class="seance cours" id="j-2027-01-27" data-date="2027-01-27">
@@ -506,12 +507,3 @@ référence.
 </script>
 ```
 
-## Dates importantes
-
-| Évaluation | Date |
-|:--|:--|
-| Examen 1 | mercredi 10 février |
-| Examen 2 | mercredi 17 mars |
-| Examen 3 | lundi 26 avril |
-
-Travaux pratiques : lundi 25 janvier, lundi 8 février, mercredi 24 février, lundi 15 mars, mercredi 31 mars, mercredi 7 avril, mercredi 21 avril.

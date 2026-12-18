@@ -281,8 +281,6 @@ def mois_de_la_session():
 
 def page():
     jours = " et les ".join(NOMS_JOURS[k] + "s" for k in sorted(HORAIRE))
-    examens = "\n".join(f"| {x.get('nom', 'Examen')} | {date_fr(d)} |"
-                        for d, x in sorted(EXAMENS.items()))
     grilles = "\n".join(mois_html(a, m) for a, m in mois_de_la_session())
     abonnement = SITE.replace("https://", "webcal://").replace("http://", "webcal://") + "stt-1500.ics"
     return f'''---
@@ -376,13 +374,6 @@ référence.
 </script>
 ```
 
-## Dates importantes
-
-| Évaluation | Date |
-|:--|:--|
-{examens}
-
-Travaux pratiques : {", ".join(date_fr(d) for d in sorted(TP))}.
 '''
 
 

@@ -69,3 +69,7 @@ seances:
     a_faire:
       - "Lire le chapitre 1 du livre Introduction à la théorie des ensembles (l'annexe, sur les fondements de la théorie des ensembles, est facultative)"
       - "Faire les exercices du chapitre 1 (voir la série 00)"
+  "2027-01-25":
+    module: "01"
+    a_faire:
+      - "Compléter les exercices de la série 01"
