@@ -16,7 +16,3 @@ title: "Ressources"
 
 - [Le problème de Monty Hall](https://fr.wikipedia.org/wiki/Problème_de_Monty_Hall)
 - [Les dérangements et le problème des rencontres](https://fr.wikipedia.org/wiki/Dérangement)
-
-::: {.a-completer}
-À compléter : autres ressources recommandées aux étudiants.
-:::
