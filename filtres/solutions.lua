@@ -27,6 +27,11 @@
 --     solution de chaque séance de travaux pratiques. Une date donnée dans l'en-tête d'une
 --     page l'emporte sur _publication.yml.
 --
+--  4. Une section dont le titre porte un module, par exemple
+--       ### L'erreur de Leibniz {#leibniz module="01"}
+--     n'est publiée qu'à la date « exercices » de ce module (page
+--     Sources et attributions).
+--
 --  Dates : "AAAA-MM-JJ" (minuit) ou "AAAA-MM-JJ HH:MM", heure de Québec.
 --  Le site est régénéré deux fois par heure par GitHub Actions
 --  (.github/workflows/publish.yml) : prévoir jusqu'à une demi-heure de
@@ -209,6 +214,27 @@ function Pandoc(doc)
     if solution and not doc.meta.corrige then
       doc.meta.corrige = pandoc.MetaString(solution)
     end
+  end
+
+  -- Titre marqué d'un module ({module="03"}) : la section (le titre et
+  -- tout ce qui le suit jusqu'au prochain titre de même niveau ou de
+  -- niveau supérieur) n'est publiée qu'à la date « exercices » de ce
+  -- module. Sert à la page Sources et attributions.
+  if pub and not tout_montrer then
+    local garde, retenue = pandoc.Blocks({}), nil
+    for _, b in ipairs(doc.blocks) do
+      if b.t == "Header" and retenue and b.level <= retenue then
+        retenue = nil
+      end
+      if not retenue and b.t == "Header" and b.attributes["module"] then
+        local date = champ(pub, "modules", b.attributes["module"], "exercices")
+        if date and lire_date(date, "_publication.yml") > maintenant then
+          retenue = b.level
+        end
+      end
+      if not retenue then garde:insert(b) end
+    end
+    doc.blocks = garde
   end
 
   -- Page entière pas encore disponible : on ne garde qu'un avis

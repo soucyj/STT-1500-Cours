@@ -8,9 +8,10 @@ toc: true
 Quelques exercices reprennent des problèmes historiques, dont certains
 ont d'abord été résolus de façon erronée. Voici des sources fiables sur
 leur origine. Les autres exercices des séries sont des problèmes
-classiques ou originaux.
+classiques ou originaux. Chaque source apparaît ici une fois publiée
+la série d'exercices du module correspondant.
 
-### L'erreur de Leibniz (module 01, exercice 8) {#leibniz}
+### L'erreur de Leibniz (module 01, exercice 8) {#leibniz module="01"}
 
 Leibniz affirme qu'avec deux dés, une somme de 12 est aussi facile à
 obtenir qu'une somme de 11, chacune ne pouvant, selon lui, se faire que
@@ -21,7 +22,7 @@ $(6,5)$.
 - P. Gorroochurn, *Classic Problems of Probability*, Hoboken, Wiley,
   2012, problème « Leibniz's Error (1768) ».
 
-### D'Alembert et l'article « Croix ou pile » (module 01, exercice 9) {#dalembert}
+### D'Alembert et l'article « Croix ou pile » (module 01, exercice 9) {#dalembert module="01"}
 
 Dans l'*Encyclopédie*, d'Alembert soutient qu'en deux lancers, la
 probabilité d'obtenir au moins une fois « croix » est $2/3$ et non
@@ -35,7 +36,7 @@ qu'il croit à tort équiprobables.
 - P. Gorroochurn, *Classic Problems of Probability*, Wiley, 2012,
   problème « d'Alembert and the "Croix ou Pile" Article (1754) ».
 
-### Le chevalier de Méré (module 03, exercice 22) {#mere}
+### Le chevalier de Méré (module 03, exercice 22) {#mere module="03"}
 
 Le chevalier de Méré pensait que les deux paris étaient équivalents,
 par une règle de proportion ($4/6=24/36$). Il en fit part à Pascal, ce
@@ -50,7 +51,7 @@ probabilités.
   problème « The Chevalier de Méré Problem I: The Problem of Dice
   (1654) ».
 
-### Le problème de Monty Hall (module 03, exercice 15) {#monty-hall}
+### Le problème de Monty Hall (module 03, exercice 15) {#monty-hall module="03"}
 
 Le problème a été publié par le biostatisticien Steve Selvin en 1975.
 La réponse intuitive, mais fausse, selon laquelle les deux portes
@@ -65,13 +66,13 @@ popularisation du problème en 1990.
 - P. Gorroochurn, *Classic Problems of Probability*, Wiley, 2012,
   problème « Monty-Hall, Cars, and Goats (1975) ».
 
-### L'aiguille de Buffon (module 05, exercice 11) {#buffon}
+### L'aiguille de Buffon (module 05, exercice 11) {#buffon module="05"}
 
 - G.-L. Leclerc de Buffon, « Essai d'arithmétique morale », dans
   *Histoire naturelle, générale et particulière*, Supplément, t. IV,
   Paris, Imprimerie royale, 1777.
 
-### Autre référence
+### Autre référence {module="03"}
 
 - J. M. Stoyanov, *Counterexamples in Probability*, Wiley. Source de
   l'exemple de Bernstein vu en classe, auquel renvoie l'exercice 23 du
