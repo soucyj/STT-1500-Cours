@@ -28,6 +28,9 @@ jobs:
       - name: Installer Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      - name: Installer PyYAML (calendrier)
+        run: python3 -c "import yaml" 2>/dev/null || sudo apt-get install -y python3-yaml
+
       - name: Retirer les modules pas encore publiés
         run: python3 _outils/retenir_modules.py
         env:

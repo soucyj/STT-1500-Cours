@@ -1,0 +1,35 @@
+---
+title: "Rappel de la théorie des ensembles"
+subtitle: "Module 00"
+description: "Notations, opérations ensemblistes, lois de De Morgan, produit cartésien, partitions, cardinalité. Exercices du livre numérique."
+numero: "00"
+fiche: false
+format:
+  html: default
+---
+
+Le calcul des probabilités repose sur le langage des ensembles : un
+événement est un ensemble de résultats, « A ou B » est une union, « A et
+B » une intersection, et ainsi de suite. Avant d'entreprendre le module
+01, prenez le temps de revoir ces notions.
+
+## À faire
+
+- **Lire le chapitre 1** du livre numérique *Introduction à la théorie
+  des ensembles* : [Théorie des
+  ensembles](https://soucyj.github.io/NDC-Ensembles/01-ensembles.html).
+- **Faire les exercices** à la fin de ce chapitre. Les
+  [solutions](https://soucyj.github.io/NDC-Ensembles/solutions.html)
+  sont dans le livre.
+
+Le chapitre couvre les notations de base, l'union, l'intersection, le
+complément et la différence, les lois de De Morgan, le produit
+cartésien, les partitions et la cardinalité (ensembles finis, principe
+d'inclusion-exclusion, ensembles dénombrables et non dénombrables).
+
+## Pour aller plus loin (facultatif)
+
+L'annexe du livre, [Qu'est-ce qu'un
+ensemble ?](https://soucyj.github.io/NDC-Ensembles/02-zfc.html), porte
+sur les fondements de la théorie des ensembles. Sa lecture est
+facultative.

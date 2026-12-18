@@ -121,3 +121,13 @@ Actions) : il suit toujours les exercices. Mise en page :
 `_extensions/fiche/typst-template.typ` ; découpage et retrait des
 solutions : `_extensions/fiche/fiche.lua`. Les polices (Fira Sans,
 STIX Two, licence OFL) sont incluses dans `_extensions/fiche/polices/`.
+
+## Calendrier
+
+La page `calendrier.qmd` et le fichier `stt-1500.ics` (abonnement des
+étudiants) sont générés à chaque rendu par
+`_outils/generer_calendrier.py`, à partir de `_seances.yml` (horaire,
+examens, congés, sujets et travaux à préparer de chaque séance) et des
+dates des TP de `_publication.yml`. Modifier `_seances.yml`, jamais
+`calendrier.qmd`. Les travaux à préparer s'affichent au plus 7 jours
+avant la séance (`delai_a_faire`), ou à partir de `afficher_des`.

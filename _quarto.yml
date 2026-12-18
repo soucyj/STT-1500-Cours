@@ -6,6 +6,10 @@
 project:
   type: website
   output-dir: _site
+  # Calendrier (page et fichier .ics) régénéré à partir de _seances.yml
+  pre-render: python3 _outils/generer_calendrier.py
+  resources:
+    - stt-1500.ics
 
 lang: fr
 
@@ -25,6 +29,8 @@ website:
         text: Accueil
       - href: calendrier.qmd
         text: Calendrier
+      - href: https://soucyj.github.io/NDC-Ensembles/
+        text: Notes sur la théorie des ensembles
       - section: Présentation de la matière
         href: presentations/index.qmd
         contents:
@@ -55,6 +61,8 @@ website:
       - section: Exercices
         href: exercices/index.qmd
         contents:
+          - href: exercices/00-ensembles.qmd
+            text: "00 — Rappel de la théorie des ensembles"
           - href: exercices/01-introduction.qmd
             text: "01 — Introduction aux probabilités discrètes"
           - href: exercices/02-denombrement.qmd

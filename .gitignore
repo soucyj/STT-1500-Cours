@@ -5,3 +5,6 @@
 **/*.quarto_ipynb
 
 /.luarc.json
+
+# Généré à chaque rendu par _outils/generer_calendrier.py
+/stt-1500.ics

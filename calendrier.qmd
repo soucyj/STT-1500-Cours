@@ -4,8 +4,8 @@ subtitle: "Hiver 2027"
 toc: false
 ---
 
-<!-- Page générée par _outils/generer_calendrier.py : modifier le script,
-     puis le relancer, plutôt que d'éditer cette page à la main. -->
+<!-- Page générée par _outils/generer_calendrier.py à partir de
+     _seances.yml : modifier _seances.yml plutôt que cette page. -->
 
 ::: {.callout-important}
 En cas de disparité entre ce calendrier et le site du cours sur Brio, ce
@@ -14,8 +14,44 @@ sont les dates indiquées sur Brio qui prévalent.
 
 Les cours ont lieu les lundis et les mercredis, du lundi 11 janvier au
 mercredi 21 avril. Il n'y a pas de cours durant la semaine du 1er mars
-(semaine de lecture) ni le lundi 29 mars (lundi de Pâques). Passez le
-curseur sur une journée pour en voir la description.
+(semaine de lecture) ni le lundi 29 mars (lundi de Pâques). Touchez une
+journée pour voir la séance et les travaux à préparer.
+
+```{=html}
+<div class="cal-abonnement">
+<a class="btn btn-primary btn-sm" href="webcal://stt-1500.mathematiques.art/stt-1500.ics">Ajouter à mon calendrier (iPhone, Mac)</a>
+<a class="btn btn-outline-primary btn-sm" href="stt-1500.ics" download>Télécharger le fichier .ics</a>
+</div>
+```
+
+::: {.callout-note collapse="true"}
+## S'abonner au calendrier du cours
+
+Les séances, les travaux pratiques et les examens s'ajoutent à votre
+calendrier, avec les travaux à préparer. Il s'agit d'un abonnement : les
+modifications apparaissent d'elles-mêmes, avec un certain délai (de
+quelques heures à une journée, selon l'application).
+
+- **iPhone, iPad ou Mac :** touchez « Ajouter à mon calendrier », puis
+  confirmez l'abonnement.
+- **Google Agenda (Android) :** sur un ordinateur, ouvrez Google Agenda,
+  cliquez sur « + » à côté de « Autres agendas », puis « À partir de
+  l'URL », et collez l'adresse `https://stt-1500.mathematiques.art/stt-1500.ics`. L'agenda apparaît
+  ensuite sur votre téléphone.
+- **Outlook :** « Ajouter un calendrier », puis « S'abonner à partir du
+  web », avec la même adresse.
+
+Pour une annonce de dernière minute, Brio et le courriel restent la
+référence.
+:::
+
+## Prochaines séances
+
+```{=html}
+<div id="prochaines" class="seances"></div>
+```
+
+## Toute la session
 
 ```{=html}
 <div class="cal-legende">
@@ -49,23 +85,23 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour " title="vendredi 8 janvier"><span class="cal-num">8</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 9 janvier"><span class="cal-num">9</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 10 janvier"><span class="cal-num">10</span></div>
-<div class="cal-jour cours" title="lundi 11 janvier : Cours"><span class="cal-num">11</span></div>
+<a class="cal-jour cours" href="#j-2027-01-11" title="lundi 11 janvier : Cours"><span class="cal-num">11</span></a>
 <div class="cal-jour " title="mardi 12 janvier"><span class="cal-num">12</span></div>
-<div class="cal-jour cours" title="mercredi 13 janvier : Cours"><span class="cal-num">13</span></div>
+<a class="cal-jour cours" href="#j-2027-01-13" title="mercredi 13 janvier : Cours"><span class="cal-num">13</span></a>
 <div class="cal-jour " title="jeudi 14 janvier"><span class="cal-num">14</span></div>
 <div class="cal-jour " title="vendredi 15 janvier"><span class="cal-num">15</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 16 janvier"><span class="cal-num">16</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 17 janvier"><span class="cal-num">17</span></div>
-<div class="cal-jour cours" title="lundi 18 janvier : Cours"><span class="cal-num">18</span></div>
+<a class="cal-jour cours" href="#j-2027-01-18" title="lundi 18 janvier : Cours"><span class="cal-num">18</span></a>
 <div class="cal-jour " title="mardi 19 janvier"><span class="cal-num">19</span></div>
-<div class="cal-jour cours" title="mercredi 20 janvier : Cours"><span class="cal-num">20</span></div>
+<a class="cal-jour cours" href="#j-2027-01-20" title="mercredi 20 janvier : Cours"><span class="cal-num">20</span></a>
 <div class="cal-jour " title="jeudi 21 janvier"><span class="cal-num">21</span></div>
 <div class="cal-jour " title="vendredi 22 janvier"><span class="cal-num">22</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 23 janvier"><span class="cal-num">23</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 24 janvier"><span class="cal-num">24</span></div>
-<div class="cal-jour tp" title="lundi 25 janvier : Travaux pratiques 1"><span class="cal-num">25</span><span class="cal-etiquette">TP&nbsp;1</span></div>
+<a class="cal-jour tp" href="#j-2027-01-25" title="lundi 25 janvier : Travaux pratiques 1"><span class="cal-num">25</span><span class="cal-etiquette">TP&nbsp;1</span></a>
 <div class="cal-jour " title="mardi 26 janvier"><span class="cal-num">26</span></div>
-<div class="cal-jour cours" title="mercredi 27 janvier : Cours"><span class="cal-num">27</span></div>
+<a class="cal-jour cours" href="#j-2027-01-27" title="mercredi 27 janvier : Cours"><span class="cal-num">27</span></a>
 <div class="cal-jour " title="jeudi 28 janvier"><span class="cal-num">28</span></div>
 <div class="cal-jour " title="vendredi 29 janvier"><span class="cal-num">29</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 30 janvier"><span class="cal-num">30</span></div>
@@ -82,30 +118,30 @@ curseur sur une journée pour en voir la description.
 <div class="cal-entete">V</div>
 <div class="cal-entete">S</div>
 <div class="cal-entete">D</div>
-<div class="cal-jour cours" title="lundi 1er février : Cours"><span class="cal-num">1</span></div>
+<a class="cal-jour cours" href="#j-2027-02-01" title="lundi 1er février : Cours"><span class="cal-num">1</span></a>
 <div class="cal-jour " title="mardi 2 février"><span class="cal-num">2</span></div>
-<div class="cal-jour cours" title="mercredi 3 février : Cours"><span class="cal-num">3</span></div>
+<a class="cal-jour cours" href="#j-2027-02-03" title="mercredi 3 février : Cours"><span class="cal-num">3</span></a>
 <div class="cal-jour " title="jeudi 4 février"><span class="cal-num">4</span></div>
 <div class="cal-jour " title="vendredi 5 février"><span class="cal-num">5</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 6 février"><span class="cal-num">6</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 7 février"><span class="cal-num">7</span></div>
-<div class="cal-jour tp" title="lundi 8 février : Travaux pratiques 2"><span class="cal-num">8</span><span class="cal-etiquette">TP&nbsp;2</span></div>
+<a class="cal-jour tp" href="#j-2027-02-08" title="lundi 8 février : Travaux pratiques 2"><span class="cal-num">8</span><span class="cal-etiquette">TP&nbsp;2</span></a>
 <div class="cal-jour " title="mardi 9 février"><span class="cal-num">9</span></div>
-<div class="cal-jour examen" title="mercredi 10 février : Examen 1"><span class="cal-num">10</span><span class="cal-etiquette">Exam.&nbsp;1</span></div>
+<a class="cal-jour examen" href="#j-2027-02-10" title="mercredi 10 février : Examen 1"><span class="cal-num">10</span><span class="cal-etiquette">Exam.&nbsp;1</span></a>
 <div class="cal-jour " title="jeudi 11 février"><span class="cal-num">11</span></div>
 <div class="cal-jour " title="vendredi 12 février"><span class="cal-num">12</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 13 février"><span class="cal-num">13</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 14 février"><span class="cal-num">14</span></div>
-<div class="cal-jour cours" title="lundi 15 février : Cours"><span class="cal-num">15</span></div>
+<a class="cal-jour cours" href="#j-2027-02-15" title="lundi 15 février : Cours"><span class="cal-num">15</span></a>
 <div class="cal-jour " title="mardi 16 février"><span class="cal-num">16</span></div>
-<div class="cal-jour cours" title="mercredi 17 février : Cours"><span class="cal-num">17</span></div>
+<a class="cal-jour cours" href="#j-2027-02-17" title="mercredi 17 février : Cours"><span class="cal-num">17</span></a>
 <div class="cal-jour " title="jeudi 18 février"><span class="cal-num">18</span></div>
 <div class="cal-jour " title="vendredi 19 février"><span class="cal-num">19</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 20 février"><span class="cal-num">20</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 21 février"><span class="cal-num">21</span></div>
-<div class="cal-jour cours" title="lundi 22 février : Cours"><span class="cal-num">22</span></div>
+<a class="cal-jour cours" href="#j-2027-02-22" title="lundi 22 février : Cours"><span class="cal-num">22</span></a>
 <div class="cal-jour " title="mardi 23 février"><span class="cal-num">23</span></div>
-<div class="cal-jour tp" title="mercredi 24 février : Travaux pratiques 3"><span class="cal-num">24</span><span class="cal-etiquette">TP&nbsp;3</span></div>
+<a class="cal-jour tp" href="#j-2027-02-24" title="mercredi 24 février : Travaux pratiques 3"><span class="cal-num">24</span><span class="cal-etiquette">TP&nbsp;3</span></a>
 <div class="cal-jour " title="jeudi 25 février"><span class="cal-num">25</span></div>
 <div class="cal-jour " title="vendredi 26 février"><span class="cal-num">26</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 27 février"><span class="cal-num">27</span></div>
@@ -129,30 +165,30 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour conge" title="vendredi 5 mars : Semaine de lecture"><span class="cal-num">5</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 6 mars"><span class="cal-num">6</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 7 mars"><span class="cal-num">7</span></div>
-<div class="cal-jour cours" title="lundi 8 mars : Cours"><span class="cal-num">8</span></div>
+<a class="cal-jour cours" href="#j-2027-03-08" title="lundi 8 mars : Cours"><span class="cal-num">8</span></a>
 <div class="cal-jour " title="mardi 9 mars"><span class="cal-num">9</span></div>
-<div class="cal-jour cours" title="mercredi 10 mars : Cours"><span class="cal-num">10</span></div>
+<a class="cal-jour cours" href="#j-2027-03-10" title="mercredi 10 mars : Cours"><span class="cal-num">10</span></a>
 <div class="cal-jour " title="jeudi 11 mars"><span class="cal-num">11</span></div>
 <div class="cal-jour " title="vendredi 12 mars"><span class="cal-num">12</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 13 mars"><span class="cal-num">13</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 14 mars"><span class="cal-num">14</span></div>
-<div class="cal-jour tp" title="lundi 15 mars : Travaux pratiques 4"><span class="cal-num">15</span><span class="cal-etiquette">TP&nbsp;4</span></div>
+<a class="cal-jour tp" href="#j-2027-03-15" title="lundi 15 mars : Travaux pratiques 4"><span class="cal-num">15</span><span class="cal-etiquette">TP&nbsp;4</span></a>
 <div class="cal-jour " title="mardi 16 mars"><span class="cal-num">16</span></div>
-<div class="cal-jour examen" title="mercredi 17 mars : Examen 2"><span class="cal-num">17</span><span class="cal-etiquette">Exam.&nbsp;2</span></div>
+<a class="cal-jour examen" href="#j-2027-03-17" title="mercredi 17 mars : Examen 2"><span class="cal-num">17</span><span class="cal-etiquette">Exam.&nbsp;2</span></a>
 <div class="cal-jour " title="jeudi 18 mars"><span class="cal-num">18</span></div>
 <div class="cal-jour " title="vendredi 19 mars"><span class="cal-num">19</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 20 mars"><span class="cal-num">20</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 21 mars"><span class="cal-num">21</span></div>
-<div class="cal-jour cours" title="lundi 22 mars : Cours"><span class="cal-num">22</span></div>
+<a class="cal-jour cours" href="#j-2027-03-22" title="lundi 22 mars : Cours"><span class="cal-num">22</span></a>
 <div class="cal-jour " title="mardi 23 mars"><span class="cal-num">23</span></div>
-<div class="cal-jour cours" title="mercredi 24 mars : Cours"><span class="cal-num">24</span></div>
+<a class="cal-jour cours" href="#j-2027-03-24" title="mercredi 24 mars : Cours"><span class="cal-num">24</span></a>
 <div class="cal-jour " title="jeudi 25 mars"><span class="cal-num">25</span></div>
 <div class="cal-jour conge" title="vendredi 26 mars : Vendredi saint (congé de Pâques)"><span class="cal-num">26</span></div>
 <div class="cal-jour conge fin-semaine" title="samedi 27 mars : Congé de Pâques"><span class="cal-num">27</span></div>
-<div class="cal-jour conge fin-semaine" title="dimanche 28 mars : Pâques (congé)"><span class="cal-num">28</span></div>
+<div class="cal-jour conge fin-semaine" title="dimanche 28 mars : Congé de Pâques"><span class="cal-num">28</span></div>
 <div class="cal-jour conge" title="lundi 29 mars : Lundi de Pâques (congé de Pâques)"><span class="cal-num">29</span></div>
 <div class="cal-jour " title="mardi 30 mars"><span class="cal-num">30</span></div>
-<div class="cal-jour tp" title="mercredi 31 mars : Travaux pratiques 5"><span class="cal-num">31</span><span class="cal-etiquette">TP&nbsp;5</span></div>
+<a class="cal-jour tp" href="#j-2027-03-31" title="mercredi 31 mars : Travaux pratiques 5"><span class="cal-num">31</span><span class="cal-etiquette">TP&nbsp;5</span></a>
 <div class="cal-jour hors"></div>
 <div class="cal-jour hors"></div>
 <div class="cal-jour hors"></div>
@@ -176,28 +212,28 @@ curseur sur une journée pour en voir la description.
 <div class="cal-jour " title="vendredi 2 avril"><span class="cal-num">2</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 3 avril"><span class="cal-num">3</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 4 avril"><span class="cal-num">4</span></div>
-<div class="cal-jour cours" title="lundi 5 avril : Cours"><span class="cal-num">5</span></div>
+<a class="cal-jour cours" href="#j-2027-04-05" title="lundi 5 avril : Cours"><span class="cal-num">5</span></a>
 <div class="cal-jour " title="mardi 6 avril"><span class="cal-num">6</span></div>
-<div class="cal-jour tp" title="mercredi 7 avril : Travaux pratiques 6"><span class="cal-num">7</span><span class="cal-etiquette">TP&nbsp;6</span></div>
+<a class="cal-jour tp" href="#j-2027-04-07" title="mercredi 7 avril : Travaux pratiques 6"><span class="cal-num">7</span><span class="cal-etiquette">TP&nbsp;6</span></a>
 <div class="cal-jour " title="jeudi 8 avril"><span class="cal-num">8</span></div>
 <div class="cal-jour " title="vendredi 9 avril"><span class="cal-num">9</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 10 avril"><span class="cal-num">10</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 11 avril"><span class="cal-num">11</span></div>
-<div class="cal-jour cours" title="lundi 12 avril : Cours"><span class="cal-num">12</span></div>
+<a class="cal-jour cours" href="#j-2027-04-12" title="lundi 12 avril : Cours"><span class="cal-num">12</span></a>
 <div class="cal-jour " title="mardi 13 avril"><span class="cal-num">13</span></div>
-<div class="cal-jour cours" title="mercredi 14 avril : Cours"><span class="cal-num">14</span></div>
+<a class="cal-jour cours" href="#j-2027-04-14" title="mercredi 14 avril : Cours"><span class="cal-num">14</span></a>
 <div class="cal-jour " title="jeudi 15 avril"><span class="cal-num">15</span></div>
 <div class="cal-jour " title="vendredi 16 avril"><span class="cal-num">16</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 17 avril"><span class="cal-num">17</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 18 avril"><span class="cal-num">18</span></div>
-<div class="cal-jour cours" title="lundi 19 avril : Cours"><span class="cal-num">19</span></div>
+<a class="cal-jour cours" href="#j-2027-04-19" title="lundi 19 avril : Cours"><span class="cal-num">19</span></a>
 <div class="cal-jour " title="mardi 20 avril"><span class="cal-num">20</span></div>
-<div class="cal-jour tp" title="mercredi 21 avril : Travaux pratiques 7"><span class="cal-num">21</span><span class="cal-etiquette">TP&nbsp;7</span></div>
+<a class="cal-jour tp" href="#j-2027-04-21" title="mercredi 21 avril : Travaux pratiques 7"><span class="cal-num">21</span><span class="cal-etiquette">TP&nbsp;7</span></a>
 <div class="cal-jour " title="jeudi 22 avril"><span class="cal-num">22</span></div>
 <div class="cal-jour " title="vendredi 23 avril"><span class="cal-num">23</span></div>
 <div class="cal-jour  fin-semaine" title="samedi 24 avril"><span class="cal-num">24</span></div>
 <div class="cal-jour  fin-semaine" title="dimanche 25 avril"><span class="cal-num">25</span></div>
-<div class="cal-jour examen" title="lundi 26 avril : Examen 3"><span class="cal-num">26</span><span class="cal-etiquette">Exam.&nbsp;3</span></div>
+<a class="cal-jour examen" href="#j-2027-04-26" title="lundi 26 avril : Examen 3"><span class="cal-num">26</span><span class="cal-etiquette">Exam.&nbsp;3</span></a>
 <div class="cal-jour " title="mardi 27 avril"><span class="cal-num">27</span></div>
 <div class="cal-jour " title="mercredi 28 avril"><span class="cal-num">28</span></div>
 <div class="cal-jour " title="jeudi 29 avril"><span class="cal-num">29</span></div>
@@ -207,6 +243,267 @@ curseur sur une journée pour en voir la description.
 </div>
 </div>
 </div>
+<div id="toutes" class="seances">
+<div class="semaine"><h3 class="anchored">Semaine du 11 janvier</h3>
+<div class="seance cours" id="j-2027-01-11" data-date="2027-01-11">
+<div class="seance-date">Lundi 11 janvier</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-01-13" data-date="2027-01-13">
+<div class="seance-date">Mercredi 13 janvier</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 18 janvier</h3>
+<div class="seance cours" id="j-2027-01-18" data-date="2027-01-18">
+<div class="seance-date">Lundi 18 janvier</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+<div class="seance-liens"><a href="exercices/00-ensembles.html">Série d'exercices 00</a></div>
+<div class="seance-a-faire"><strong>À préparer</strong> <span class="corrige-apercu">aperçu — affiché le 11 janvier</span><ul><li>Lire le chapitre 1 du livre Introduction à la théorie des ensembles (l&#x27;annexe, sur les fondements de la théorie des ensembles, est facultative)</li><li>Faire les exercices du chapitre 1 (voir la série 00)</li></ul></div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-01-20" data-date="2027-01-20">
+<div class="seance-date">Mercredi 20 janvier</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 25 janvier</h3>
+<div class="seance tp" id="j-2027-01-25" data-date="2027-01-25">
+<div class="seance-date">Lundi 25 janvier</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 1</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+<div class="seance-liens"><a href="travaux-pratiques/01-denombrement.html">Travaux pratiques 1</a></div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-01-27" data-date="2027-01-27">
+<div class="seance-date">Mercredi 27 janvier</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 1er février</h3>
+<div class="seance cours" id="j-2027-02-01" data-date="2027-02-01">
+<div class="seance-date">Lundi 1er février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-02-03" data-date="2027-02-03">
+<div class="seance-date">Mercredi 3 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 8 février</h3>
+<div class="seance tp" id="j-2027-02-08" data-date="2027-02-08">
+<div class="seance-date">Lundi 8 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 2</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+<div class="seance-liens"><a href="travaux-pratiques/02-tp.html">Travaux pratiques 2</a></div>
+</div>
+</div>
+<div class="seance examen" id="j-2027-02-10" data-date="2027-02-10">
+<div class="seance-date">Mercredi 10 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type examen">Examen 1</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · local communiqué par courriel</div>
+<div class="seance-note">L&#x27;heure de fin peut être différente pour les étudiants qui bénéficient de mesures d&#x27;accommodement.</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 15 février</h3>
+<div class="seance cours" id="j-2027-02-15" data-date="2027-02-15">
+<div class="seance-date">Lundi 15 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-02-17" data-date="2027-02-17">
+<div class="seance-date">Mercredi 17 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 22 février</h3>
+<div class="seance cours" id="j-2027-02-22" data-date="2027-02-22">
+<div class="seance-date">Lundi 22 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance tp" id="j-2027-02-24" data-date="2027-02-24">
+<div class="seance-date">Mercredi 24 février</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 3</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+<div class="seance-liens"><a href="travaux-pratiques/03-tp.html">Travaux pratiques 3</a></div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 8 mars</h3>
+<div class="seance cours" id="j-2027-03-08" data-date="2027-03-08">
+<div class="seance-date">Lundi 8 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-03-10" data-date="2027-03-10">
+<div class="seance-date">Mercredi 10 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 15 mars</h3>
+<div class="seance tp" id="j-2027-03-15" data-date="2027-03-15">
+<div class="seance-date">Lundi 15 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 4</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+<div class="seance-liens"><a href="travaux-pratiques/04-tp.html">Travaux pratiques 4</a></div>
+</div>
+</div>
+<div class="seance examen" id="j-2027-03-17" data-date="2027-03-17">
+<div class="seance-date">Mercredi 17 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type examen">Examen 2</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · local communiqué par courriel</div>
+<div class="seance-note">L&#x27;heure de fin peut être différente pour les étudiants qui bénéficient de mesures d&#x27;accommodement.</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 22 mars</h3>
+<div class="seance cours" id="j-2027-03-22" data-date="2027-03-22">
+<div class="seance-date">Lundi 22 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-03-24" data-date="2027-03-24">
+<div class="seance-date">Mercredi 24 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 29 mars</h3>
+<div class="seance tp" id="j-2027-03-31" data-date="2027-03-31">
+<div class="seance-date">Mercredi 31 mars</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 5</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+<div class="seance-liens"><a href="travaux-pratiques/05-tp.html">Travaux pratiques 5</a></div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 5 avril</h3>
+<div class="seance cours" id="j-2027-04-05" data-date="2027-04-05">
+<div class="seance-date">Lundi 5 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance tp" id="j-2027-04-07" data-date="2027-04-07">
+<div class="seance-date">Mercredi 7 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 6</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+<div class="seance-liens"><a href="travaux-pratiques/06-tp.html">Travaux pratiques 6</a></div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 12 avril</h3>
+<div class="seance cours" id="j-2027-04-12" data-date="2027-04-12">
+<div class="seance-date">Lundi 12 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance cours" id="j-2027-04-14" data-date="2027-04-14">
+<div class="seance-date">Mercredi 14 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 19 avril</h3>
+<div class="seance cours" id="j-2027-04-19" data-date="2027-04-19">
+<div class="seance-date">Lundi 19 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type cours">Cours</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
+</div>
+</div>
+<div class="seance tp" id="j-2027-04-21" data-date="2027-04-21">
+<div class="seance-date">Mercredi 21 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type tp">Travaux pratiques 7</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · PLT-2551</div>
+<div class="seance-liens"><a href="travaux-pratiques/07-tp.html">Travaux pratiques 7</a></div>
+</div>
+</div>
+</div>
+<div class="semaine"><h3 class="anchored">Semaine du 26 avril</h3>
+<div class="seance examen" id="j-2027-04-26" data-date="2027-04-26">
+<div class="seance-date">Lundi 26 avril</div>
+<div class="seance-corps">
+<div class="seance-titre"><span class="seance-type examen">Examen 3</span></div>
+<div class="seance-details">8 h 30 à 10 h 20 · local communiqué par courriel</div>
+<div class="seance-note">L&#x27;heure de fin peut être différente pour les étudiants qui bénéficient de mesures d&#x27;accommodement.</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  // Les trois prochaines séances (à partir d'aujourd'hui), copiées en haut
+  var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
+  var auj = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  var cible = document.getElementById("prochaines");
+  var toutes = document.querySelectorAll("#toutes .seance");
+  var n = 0;
+  for (var i = 0; i < toutes.length && n < 3; i++) {
+    if (toutes[i].getAttribute("data-date") >= auj) {
+      var c = toutes[i].cloneNode(true);
+      c.removeAttribute("id");
+      cible.appendChild(c);
+      n++;
+    }
+  }
+  if (n === 0) {
+    cible.innerHTML = "<p>La session est terminée. Bon été !</p>";
+  }
+})();
+</script>
 ```
 
 ## Dates importantes

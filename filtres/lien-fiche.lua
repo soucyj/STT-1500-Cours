@@ -11,6 +11,8 @@
 
 function Pandoc(doc)
   if not quarto.doc.is_format("html") or not doc.meta.numero then return nil end
+  -- Page sans fiche PDF (en-tête fiche: false)
+  if doc.meta.fiche == false then return nil end
   local fichier = (quarto.doc.input_file or ""):gsub("\\", "/")
   local nom = fichier:match("/exercices/([^/]+)%.qmd$")
       or fichier:match("/travaux%-pratiques/([^/]+)%.qmd$")

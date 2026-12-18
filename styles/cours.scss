@@ -527,3 +527,58 @@ $cal-conge:  rgb(205, 205, 205);   // gris
     &.conge  { background: $cal-conge; }
   }
 }
+
+// Journées cliquables de la grille
+a.cal-jour { color: inherit; text-decoration: none; }
+a.cal-jour:hover { outline: 2px solid rgba($sectioncolor, 0.45); }
+a.cal-jour.examen { color: #fff; }
+
+.cal-abonnement {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin: 0.8rem 0 0.4rem;
+  font-family: $font-family-sans-serif;
+}
+
+// Liste des séances (prochaines séances et toute la session)
+.seances { margin: 0.6rem 0 1.4rem; }
+.semaine > h3 { font-size: 1rem; margin: 1.4rem 0 0.5rem; }
+.seance {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.2rem 1rem;
+  padding: 0.6rem 0.9rem;
+  margin: 0.4rem 0;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba($sectioncolor, 0.1);
+  border-left: 4px solid $cal-cours;
+  border-radius: 0 6px 6px 0;
+  scroll-margin-top: 5rem;
+  &.tp     { border-left-color: $cal-tp; }
+  &.examen { border-left-color: $cal-examen; }
+  &:target { box-shadow: 0 0 0 2px rgba($sectioncolor, 0.35); }
+  @media (max-width: 576px) { grid-template-columns: 1fr; }
+}
+.seance-date {
+  font-family: $font-family-sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: $sectioncolor;
+}
+.seance-type {
+  font-family: $font-family-sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.seance-sujet::before { content: "— "; }
+.seance-details, .seance-liens {
+  font-family: $font-family-sans-serif;
+  font-size: 0.8rem;
+  color: rgba($body-color, 0.7);
+}
+.seance-note { font-size: 0.92rem; font-style: italic; }
+.seance-a-faire {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  strong { font-family: $font-family-sans-serif; font-size: 0.85rem; }
+  ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+}

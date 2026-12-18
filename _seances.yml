@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Séances de la session — réservé à l'enseignant
+#
+#  Ce fichier commence par un tiret bas : Quarto ne le publie pas sur le
+#  site (il reste lisible sur GitHub, le dépôt étant public).
+#
+#  À chaque génération du site, _outils/generer_calendrier.py le lit et
+#  produit :
+#    - calendrier.qmd : la grille mensuelle et la liste des séances ;
+#    - stt-1500.ics   : le calendrier auquel les étudiants s'abonnent.
+#  Les dates des travaux pratiques et des séries d'exercices viennent de
+#  _publication.yml.
+#
+#  Heures : "HH:MM". Dates : "AAAA-MM-JJ". Un champ vide ("") est ignoré :
+#  sans heures, les événements du calendrier durent « toute la journée ».
+# ═══════════════════════════════════════════════════════════════════════
+
+session: "Hiver 2027"
+site: "https://stt-1500.mathematiques.art/"
+
+debut: "2027-01-11"        # premier cours
+fin_cours: "2027-04-21"    # dernier cours
+
+# ── Horaire régulier : cours et travaux pratiques ───────────────────────
+#  Un TP a lieu à l'heure et au local du cours de ce jour-là.
+horaire:
+  lundi:    { debut: "08:30", fin: "10:20", local: "VCH-2860" }
+  mercredi: { debut: "08:30", fin: "10:20", local: "PLT-2551" }
+
+# ── Examens ─────────────────────────────────────────────────────────────
+#  heure: "HH:MM-HH:MM" et local: "…" sont facultatifs. Sans local, la
+#  page et le calendrier indiquent « local communiqué par courriel ».
+examens:
+  "2027-02-10": { nom: "Examen 1", heure: "08:30-10:20" }
+  "2027-03-17": { nom: "Examen 2", heure: "08:30-10:20" }
+  "2027-04-26": { nom: "Examen 3", heure: "08:30-10:20" }
+# Note ajoutée à chaque examen (page et calendrier)
+note_examens: "L'heure de fin peut être différente pour les étudiants qui bénéficient de mesures d'accommodement."
+
+# ── Journées sans cours (grisées) ───────────────────────────────────────
+conges:
+  - { du: "2027-03-01", au: "2027-03-05", nom: "Semaine de lecture" }
+  - { du: "2027-03-26", au: "2027-03-26", nom: "Vendredi saint (congé de Pâques)" }
+  - { du: "2027-03-27", au: "2027-03-28", nom: "Congé de Pâques" }
+  - { du: "2027-03-29", au: "2027-03-29", nom: "Lundi de Pâques (congé de Pâques)" }
+
+# ── Travaux à préparer ──────────────────────────────────────────────────
+#  Les travaux d'une séance s'affichent (page et calendrier) au plus
+#  « delai_a_faire » jours avant elle. Pour une séance donnée,
+#  afficher_des: "AAAA-MM-JJ" permet de les afficher plus tôt.
+delai_a_faire: 7
+
+# ── Séances ─────────────────────────────────────────────────────────────
+#  Une entrée par journée de cours, de TP ou d'examen à préciser ; tous
+#  les champs sont facultatifs et peuvent être ajoutés au fil de la
+#  session. Exemple :
+#
+#  "2027-01-13":
+#    module: "01"                 # lien vers la série d'exercices, une fois publiée
+#    sujet: "Axiomes et premières propriétés"
+#    a_faire:                     # à préparer POUR cette séance
+#      - "Lire la section 1.2 des notes de cours"
+#      - "Exercices 1 à 6 de la série 01"
+#    afficher_des: "2027-01-04"   # facultatif : plus tôt que le délai
+#    note: "Le cours aura lieu au local …"   # facultatif, toujours affichée
+seances:
+  "2027-01-18":
+    module: "00"
+    a_faire:
+      - "Lire le chapitre 1 du livre Introduction à la théorie des ensembles (l'annexe, sur les fondements de la théorie des ensembles, est facultative)"
+      - "Faire les exercices du chapitre 1 (voir la série 00)"
