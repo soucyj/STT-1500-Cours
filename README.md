@@ -73,9 +73,11 @@ fois par heure (hh:01 et hh:31).
 
 Sur le site en ligne, un module dont les diapositives ne sont pas encore
 publiées n'apparaît ni dans le menu ni dans le tableau de « Présentation
-de la matière » : `_outils/retenir_presentations.py`, lancé par GitHub
-Actions avant `quarto render`, retire sa page, son PDF et son entrée de
-menu de la copie de travail de GitHub (le dépôt n'est pas modifié).
+de la matière ». De même, une série d'exercices pas encore publiée
+n'apparaît ni dans le menu ni dans le tableau des exercices :
+`_outils/retenir_modules.py`, lancé par GitHub Actions avant `quarto
+render`, retire ces pages, leurs PDF et leurs entrées de menu de la
+copie de travail de GitHub (le dépôt n'est pas modifié).
 
 Ces dates ne s'appliquent que sur GitHub. En local, `quarto preview` et
 `quarto render` affichent tous les documents, avec un bandeau « aperçu »

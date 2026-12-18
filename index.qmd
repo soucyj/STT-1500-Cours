@@ -49,5 +49,5 @@ Le déroulement de la session : cours, travaux pratiques et examens.
 ## Annonces
 
 ::: {.a-completer}
-Les informations importantes (par exemple l'annonc des locaux pour les examens) vous seront communiquées par courriel.
+Les informations importantes (par exemple l'annonce des locaux pour les examens) vous seront communiquées par courriel.
 :::

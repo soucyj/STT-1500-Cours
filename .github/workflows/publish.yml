@@ -29,7 +29,7 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Retirer les modules pas encore publiés
-        run: python3 _outils/retenir_presentations.py
+        run: python3 _outils/retenir_modules.py
         env:
           TZ: America/Toronto
 

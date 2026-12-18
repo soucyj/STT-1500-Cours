@@ -15,8 +15,10 @@
 #  Avant la date :
 #    - diapositives : le module n'apparaît ni dans le menu ni dans le
 #      tableau de « Présentation de la matière », et sa page et son PDF
-#      ne sont pas publiés (_outils/retenir_presentations.py) ;
-#    - exercices, travaux pratiques : la page n'affiche que « Disponible le … » ;
+#      ne sont pas publiés (_outils/retenir_modules.py) ;
+#    - exercices : la série n'apparaît ni dans le menu ni dans le tableau
+#      des exercices, et sa page n'est pas publiée (même script) ;
+#    - travaux pratiques : la page n'affiche que « Disponible le … » ;
 #    - solutions : chaque solution affiche « Solution : disponible le … ».
 #
 #  Ces dates ne s'appliquent que sur GitHub (GitHub Actions). En local,
