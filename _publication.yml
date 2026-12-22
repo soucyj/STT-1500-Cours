@@ -60,7 +60,7 @@ travaux_pratiques:
 #  mettre une date future.
 modules:
   "00": { exercices: "2026-12-18" }
-  "01": { diapositives: "2027-01-11", exercices: "2027-01-11", solutions: "2027-01-11" }
+  "01": { diapositives: "2027-01-11", exercices: "2026-12-22", solutions: "2027-01-11" }
   "02": { diapositives: "2027-01-18", exercices: "2027-01-18", solutions: "2027-01-18" }
   "03": { diapositives: "2027-01-27", exercices: "2027-01-27", solutions: "2027-01-27" }
   "04": { diapositives: "2027-02-01", exercices: "2027-02-01", solutions: "2027-02-01" }
