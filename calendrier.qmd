@@ -267,7 +267,7 @@ référence.
 <div class="seance-titre"><span class="seance-type cours">Cours</span></div>
 <div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
 <div class="seance-liens"><a href="exercices/00-ensembles.html">Série d'exercices 00</a></div>
-<div class="seance-a-faire"><strong>À préparer</strong> <span class="corrige-apercu">aperçu — affiché le 11 janvier</span><ul><li>Lire le chapitre 1 du livre Introduction à la théorie des ensembles (l&#x27;annexe, sur les fondements de la théorie des ensembles, est facultative)</li><li>Faire les exercices du chapitre 1 (voir la série 00)</li></ul></div>
+<div class="seance-a-faire"><strong>À préparer</strong><ul><li>Lire le chapitre 1 du livre Introduction à la théorie des ensembles (l&#x27;annexe, sur les fondements de la théorie des ensembles, est facultative)</li><li>Faire les exercices du chapitre 1 (voir la série 00)</li></ul></div>
 </div>
 </div>
 <div class="seance cours" id="j-2027-01-20" data-date="2027-01-20">
@@ -285,7 +285,7 @@ référence.
 <div class="seance-titre"><span class="seance-type tp">Travaux pratiques 1</span></div>
 <div class="seance-details">8 h 30 à 10 h 20 · VCH-2860</div>
 <div class="seance-liens"><a href="exercices/01-introduction.html">Série d'exercices 01</a> · <a href="travaux-pratiques/01-denombrement.html">Travaux pratiques 1</a></div>
-<div class="seance-a-faire"><strong>À préparer</strong> <span class="corrige-apercu">aperçu — affiché le 18 janvier</span><ul><li>Compléter les exercices de la série 01</li></ul></div>
+<div class="seance-a-faire"><strong>À préparer</strong><ul><li>Compléter les exercices de la série 01</li></ul></div>
 </div>
 </div>
 <div class="seance cours" id="j-2027-01-27" data-date="2027-01-27">

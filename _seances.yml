@@ -66,10 +66,12 @@ delai_a_faire: 7
 seances:
   "2027-01-18":
     module: "00"
+    afficher_des: "2026-12-22"
     a_faire:
       - "Lire le chapitre 1 du livre Introduction à la théorie des ensembles (l'annexe, sur les fondements de la théorie des ensembles, est facultative)"
       - "Faire les exercices du chapitre 1 (voir la série 00)"
   "2027-01-25":
     module: "01"
+    afficher_des: "2026-12-22"
     a_faire:
       - "Compléter les exercices de la série 01"
